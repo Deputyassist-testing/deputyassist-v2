@@ -1,0 +1,2833 @@
+{
+	"meta": {
+		"title": "Check if it fits — functional flow specification",
+		"source": "FigJam functional-flow board (docs/form-flow/source.md narrates the same extraction)",
+		"figmaFile": "y7STezTDpPOsr2AtyBMsQL",
+		"figmaFileName": "What users see at each step",
+		"sectionNodeId": "1:5146",
+		"sectionUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5146",
+		"extractedOn": "2026-11-11",
+		"lastExtendedOn": "2026-11-13",
+		"scope": "Check if it fits (S04-1 to S05-v3) plus the preceding Before-you-start gate, Step 2: Get the medical report (S06), Step 3: Relevant persons, Orders, and Documents (S07-S09), and Steps 4 and 5: Fill in and submit (A1-A7) — see meta.sections for per-section node ranges.",
+		"sections": [
+			{
+				"id": "check-if-it-fits",
+				"label": "Check if it fits (S04-1 to S05-v3), plus the preceding Before-you-start gate",
+				"sectionNodeId": "1:5146",
+				"sectionUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5146",
+				"extractedOn": "2026-11-11"
+			},
+			{
+				"id": "step-2-medical-report",
+				"label": "Step 2 · Get the medical report (S06)",
+				"sectionNodeId": "1:5292",
+				"sectionUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5292",
+				"extractedOn": "2026-11-12",
+				"framingNote": "Board's own framing (node 1:5294): \"Users get a 4-step guide to the medical report (Form 61), then say what the doctor said. That answer sends them down 1 of 3 paths. They can start Step 3 at any time while they wait. After each button press, the label shows as the user's message, then 'Working on your answer'. After 5 seconds: 'Still working… This can take up to a minute. You can stay on this page.'\""
+			},
+			{
+				"id": "step-3-relevant-persons-orders-documents",
+				"label": "Step 3 · Relevant persons (S07), Orders (S08), Documents (S09)",
+				"sectionNodeId": "1:5332",
+				"sectionUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5332",
+				"extractedOn": "2026-11-12",
+				"framingNote": "Board draws this as 3 adjacent sections sharing one node range (1:5332-1:5546): \"Step 3 · Relevant persons\" (1:5332), \"Step 3 · Orders\" (1:5352), and \"Step 3 · Documents\" (1:5517). All 3 are reachable independently from step2-my-plan, in any order, per that hub's own 3-item action list."
+			},
+			{
+				"id": "step-4-5-fill-in-and-submit",
+				"label": "Steps 4 and 5 · Fill in and submit (A1 to A7)",
+				"sectionNodeId": "1:5547",
+				"sectionUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5547",
+				"extractedOn": "2026-11-13",
+				"framingNote": "Board's own framing (node 1:5549): \"DeputyAssist fills in the court's 6-part form from earlier answers; the user checks each part in the chat, previews it, then submits on iFAMS themselves. 'Nothing is sent to the court until you select Submit on iFAMS.' shows throughout. Every row with Edit opens a side drawer for that one answer ('Your other answers stay the same.' Buttons: Cancel · Save answer).\" This is the final section of the board — no further sections follow node 1:5622."
+			}
+		],
+		"globalRules": [
+			"Nothing is pre-selected on any question by default.",
+			"Back navigation preserves previously entered answers, including reveal/sub-answers.",
+			"Answers save as they go (no explicit save step).",
+			"\"Get help from a person\" is present on every screen and opens an inline chat reply; it never navigates to a different screen (one confirmed current exception — see resolutions.OQ-13)."
+		],
+		"flowAuthority": "The FigJam task board (y7STezTDpPOsr2AtyBMsQL) is the source of truth for FORM FLOW ONLY — which steps exist, their order, transitions/branching, required-ness, and validation presence. Where the board's flow conflicts with, or is silent versus, the separate redesign specs (docs/specs/2026-11-09-check-if-it-fits-redesign-design.md, built against Figma file OWswPa7C38vncOl8RZRWow), the board wins, unless explicitly overridden below (see resolutions). Decided 2026-11-11.",
+		"copyAuthority": "Exact UI copy/text (titles, option labels, error strings, why-we-ask bodies) is sourced from the design Figma file used for screen implementation (OWswPa7C38vncOl8RZRWow), pulled via get_design_context at build time — not from this FigJam board's paraphrased annotations. Where the design file has not yet authored a given piece of copy, this board's wording is used as an interim placeholder and must stay flagged non-final until confirmed. Decided 2026-11-11.",
+		"livingDocument": "The FigJam task board is expected to change over time. This spec is a point-in-time extraction, not a live mirror. See meta.syncProcess.",
+		"syncProcess": "No automated sync exists yet. Proposed approach (pending user go-ahead, not yet built): a repeatable skill that re-runs get_figjam against this section, diffs each node's text against the copy embedded in this file (via figmaNodeId), and reports a changed-node list for human review — it must not auto-rewrite flow-spec.json, since applying a flow change still requires the same kind of judgment call captured in resolutions below.",
+		"openQuestionsFile": "./open-questions.md",
+		"entryStep": "gate-requirements"
+	},
+	"steps": [
+		{
+			"stepId": "gate-requirements",
+			"id": "meets-requirements",
+			"figmaNodeId": "1:5196",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5196",
+			"stepType": "gate",
+			"screenTitle": "4 requirements before you apply",
+			"intro": "Read each one. Then tell us if you meet all 4.",
+			"type": "single-select",
+			"required": true,
+			"options": [
+				{
+					"value": "yes",
+					"label": "Yes, I meet all 4 requirements"
+				},
+				{
+					"value": "no",
+					"label": "No, I do not meet 1 or more of them"
+				}
+			],
+			"transitions": [
+				{
+					"when": {
+						"answerIn": [
+							"yes"
+						]
+					},
+					"next": "q1-relationship"
+				},
+				{
+					"when": {
+						"answerIn": [
+							"no"
+						]
+					},
+					"next": "outcome-requirements-not-met"
+				}
+			],
+			"errorMessage": "Select if you meet all 4 requirements.",
+			"whyWeAsk": null,
+			"note": "DeputyAssist does not check if you meet these 4 requirements. The court will check this after you apply.",
+			"back": null,
+			"screenEntry": "First screen in the section; no assistant greeting on canvas for this gate.",
+			"screenExit": "Continue validates single-select required; Back is out of section scope (entry point).",
+			"secondaryActions": [
+				{
+					"id": "get-help",
+					"figmaNodeId": "1:5200",
+					"behavior": "Opens inline chat reply, does not navigate."
+				},
+				{
+					"id": "glossary-tooltip-mental-capacity",
+					"figmaNodeId": "1:5202",
+					"behavior": "Opens tooltip with glossary definition; see appendix A in source.md."
+				}
+			],
+			"implementation": {
+				"status": "implemented",
+				"appRoute": "/eligibility",
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "outcome-requirements-not-met",
+			"id": null,
+			"figmaNodeId": "1:5198",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5198",
+			"stepType": "info",
+			"screenTitle": "What you can do next",
+			"intro": "You do not meet 1 or more of the requirements. Here is what you can do.",
+			"type": "static",
+			"required": false,
+			"branchingRequired": false,
+			"renderAs": "static-informational-page",
+			"resolutionNote": "Resolved 2026-11-11 (OQ-13/OQ-14): this screen is not conditionally branched per failed requirement — it renders as one static page. The 4 contentVariants below are retained as reference copy (what the board shows), not a selection the implementation must make.",
+			"contentVariants": [
+				{
+					"condition": "Under 21 or bankrupt",
+					"message": "You cannot be the deputy. Someone else in the family can apply if they meet all 4.",
+					"link": null
+				},
+				{
+					"condition": "Doctor says the person can still decide",
+					"message": "They may not need a deputy now. They may be able to make their own LPA.",
+					"link": {
+						"label": "Make an LPA",
+						"url": "https://opg-eservice.msf.gov.sg/"
+					}
+				},
+				{
+					"condition": "Person has a valid LPA",
+					"message": "The person named in the LPA may be able to act for them. Check what the LPA covers.",
+					"link": {
+						"label": "How an LPA works",
+						"url": "https://www.msf.gov.sg/what-we-do/opg/lasting-power-of-attorney/what-is-a-lasting-power-of-attorney"
+					}
+				},
+				{
+					"condition": "A court already gave them a deputy",
+					"message": "Ask the court to change the order they have. This is called a variation.",
+					"link": {
+						"label": "How to apply for a variation",
+						"url": "https://ask.gov.sg/sgcourts/questions/cmjtd4rpk00dk8sfxxnwyoeht"
+					}
+				}
+			],
+			"note": "Not sure which one applies? A person can help you.",
+			"transitions": [],
+			"back": "gate-requirements",
+			"buttons": [
+				{
+					"label": "Back to the requirements",
+					"action": "navigate",
+					"target": "gate-requirements"
+				},
+				{
+					"label": "Get help from a person",
+					"action": "open-chat",
+					"currentImplementationStatus": "No-op placeholder — confirmed intentional for now (OQ-13 resolution, 2026-11-11), not a bug."
+				}
+			],
+			"screenEntry": "No assistant line on canvas for this dead end.",
+			"screenExit": "Dead end — no Continue; only Back-to-requirements or Get-help (currently a no-op).",
+			"implementation": {
+				"status": "implemented",
+				"appRoute": "/check-if-it-fits/s04-2e",
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "q1-relationship",
+			"id": "relationship",
+			"figmaNodeId": "1:5149",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5149",
+			"stepType": "question",
+			"screenTitle": "How are you related to the patient?",
+			"copyNote": "Title/options use the applicant-framed wording already implemented, per OQ-6 resolution (follow the design Figma file's copy, not the board's patient-framed phrasing). The board's own phrasing for the same question is \"Who are you applying to be a deputy for?\" — kept here only as the board-sourced alternative, not shipped copy.",
+			"type": "single-select",
+			"required": true,
+			"progressLabel": "Question 1 of 7",
+			"options": [
+				{
+					"value": "child",
+					"label": "I am their child",
+					"boardEquivalent": "A parent"
+				},
+				{
+					"value": "parent",
+					"label": "I am their parent",
+					"boardEquivalent": "A child"
+				},
+				{
+					"value": "spouse",
+					"label": "I am their husband or wife",
+					"boardEquivalent": "A spouse"
+				},
+				{
+					"value": "sibling",
+					"label": "I am their brother or sister",
+					"boardEquivalent": "A brother or sister"
+				},
+				{
+					"value": "other-relative",
+					"label": "I am another relative",
+					"boardEquivalent": "Another relative, such as a grandparent, grandchild, aunt, uncle, niece, nephew or cousin"
+				},
+				{
+					"value": "other",
+					"label": "I am their friend, in-law or someone else",
+					"boardEquivalent": "A friend, an in-law or someone else"
+				}
+			],
+			"errorMessage": "Select who you are applying for.",
+			"whyWeAsk": "This tells us which close family members the court needs to know about. Only some relatives can make the simplified application.",
+			"reveals": [
+				{
+					"id": "q1-reveal-child",
+					"figmaNodeId": "1:5150",
+					"triggerWhen": {
+						"answerIn": [
+							"child"
+						]
+					},
+					"title": "Which parent?",
+					"type": "single-select",
+					"required": true,
+					"copySource": "confirmed — already matches both board and design-file implementation",
+					"options": [
+						{
+							"value": "mother",
+							"label": "My mother"
+						},
+						{
+							"value": "father",
+							"label": "My father"
+						}
+					]
+				},
+				{
+					"id": "q1-reveal-parent",
+					"figmaNodeId": "1:5230",
+					"triggerWhen": {
+						"answerIn": [
+							"parent"
+						]
+					},
+					"title": "Are you the son or daughter?",
+					"type": "single-select",
+					"required": true,
+					"copySource": "Interim placeholder from the FigJam board, not yet pulled from the design Figma file — flow confirmed required (OQ-7), copy non-final.",
+					"options": [
+						{
+							"value": "son",
+							"label": "I'm the son"
+						},
+						{
+							"value": "daughter",
+							"label": "I'm the daughter"
+						}
+					]
+				},
+				{
+					"id": "q1-reveal-spouse",
+					"figmaNodeId": "1:5228",
+					"triggerWhen": {
+						"answerIn": [
+							"spouse"
+						]
+					},
+					"title": "Is this your wife or your husband?",
+					"type": "single-select",
+					"required": true,
+					"copySource": "Interim placeholder from the FigJam board, not yet pulled from the design Figma file — flow confirmed required (OQ-7), copy non-final.",
+					"options": [
+						{
+							"value": "wife",
+							"label": "My wife"
+						},
+						{
+							"value": "husband",
+							"label": "My husband"
+						}
+					]
+				},
+				{
+					"id": "q1-reveal-sibling",
+					"figmaNodeId": "1:5152",
+					"triggerWhen": {
+						"answerIn": [
+							"sibling"
+						]
+					},
+					"title": "Which sibling?",
+					"type": "single-select",
+					"required": true,
+					"copySource": "confirmed — already matches both board and design-file implementation",
+					"options": [
+						{
+							"value": "brother",
+							"label": "My brother"
+						},
+						{
+							"value": "sister",
+							"label": "My sister"
+						}
+					]
+				},
+				{
+					"id": "q1-reveal-other-relative",
+					"figmaNodeId": "1:5232",
+					"triggerWhen": {
+						"answerIn": [
+							"other-relative"
+						]
+					},
+					"title": "Which relative?",
+					"type": "single-select",
+					"required": true,
+					"copySource": "Resolved (OQ-8): use the already-implemented, design-file-confirmed 6-option set, superseding the board's 8-option gender-specific list. Cousin intentionally excluded (no longer open).",
+					"options": [
+						{
+							"value": "grandchild",
+							"label": "Grandchild"
+						},
+						{
+							"value": "grandparent",
+							"label": "Grandparent"
+						},
+						{
+							"value": "niece",
+							"label": "Niece"
+						},
+						{
+							"value": "nephew",
+							"label": "Nephew"
+						},
+						{
+							"value": "aunt",
+							"label": "Aunt"
+						},
+						{
+							"value": "uncle",
+							"label": "Uncle"
+						}
+					]
+				},
+				{
+					"id": "q1-reveal-other",
+					"figmaNodeId": "1:5234",
+					"triggerWhen": {
+						"answerIn": [
+							"other"
+						]
+					},
+					"title": "I am the...",
+					"type": "single-select",
+					"required": true,
+					"copySource": "Interim placeholder from the FigJam board, not yet pulled from the design Figma file — flow confirmed required (OQ-8), copy non-final.",
+					"options": [
+						{
+							"value": "professional-deputy",
+							"label": "Professional Deputy"
+						},
+						{
+							"value": "others",
+							"label": "Others"
+						}
+					],
+					"reveals": [
+						{
+							"id": "q1-reveal-other-freetext",
+							"triggerWhen": {
+								"answerIn": [
+									"others"
+								]
+							},
+							"title": "Others (free-text field)",
+							"type": "text",
+							"required": true
+						}
+					]
+				}
+			],
+			"errorMessageReveal": "Select which relative you are.",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "q2-tasks"
+				}
+			],
+			"back": "gate-requirements",
+			"screenEntry": "Cold-start only: plays a typing-dots animation before showing the greeting \"Hello, Rachel. I will ask you 7 short questions. Then you check your answers and choose how to apply.\"; revisits show a plain reactive line instead.",
+			"screenExit": "Continue requires the top-level select plus its reveal (if any); Back returns to gate-requirements, preserving the top-level and reveal answers.",
+			"implementation": {
+				"status": "implemented_with_gaps",
+				"appRoute": "/check-if-it-fits",
+				"answerIds": [
+					"s04-1-relationship",
+					"s04-1-child-relationship",
+					"s04-1-sibling-relationship",
+					"s04-1-other-relative"
+				],
+				"gapsToClose": [
+					"Add q1-reveal-parent (son/daughter)",
+					"Add q1-reveal-spouse (wife/husband)",
+					"Add q1-reveal-other (professional deputy / free-text)"
+				]
+			}
+		},
+		{
+			"stepId": "q2-tasks",
+			"id": "tasks",
+			"figmaNodeId": "1:5154",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5154",
+			"stepType": "question",
+			"screenTitle": "What do you need to do for [the patient]?",
+			"intro": "Select all that apply.",
+			"type": "multi-select",
+			"required": true,
+			"minSelected": 1,
+			"progressLabel": "Question 2 of 7",
+			"options": [
+				{
+					"value": "pay-bills",
+					"label": "Pay bills or care costs"
+				},
+				{
+					"value": "manage-bank-accounts",
+					"label": "Manage bank accounts"
+				},
+				{
+					"value": "receive-cpf",
+					"label": "Receive money from CPF"
+				},
+				{
+					"value": "sell-shares-or-car",
+					"label": "Sell shares or car"
+				},
+				{
+					"value": "rent-out-property",
+					"label": "Rent out property"
+				},
+				{
+					"value": "something-else",
+					"label": "Something else"
+				}
+			],
+			"errorMessage": "Select at least 1 thing you need to do.",
+			"whyWeAsk": "This helps us show the orders that match what you need. You will choose them in step 3.",
+			"laterEffect": "Matching orders show as \"Also linked\" in Step 3's order-picker (informational, no screen effect here).",
+			"optionalLinks": [
+				{
+					"label": "Preview the orders (optional)",
+					"target": "info-preview-orders"
+				}
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "q3-assets"
+				}
+			],
+			"back": "q1-relationship",
+			"screenEntry": "No reveal/conditional content on this screen.",
+			"screenExit": "Continue requires at least 1 checkbox; unconditional next step.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "q3-assets",
+			"id": "assets",
+			"figmaNodeId": "1:5156",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5156",
+			"stepType": "question",
+			"screenTitle": "What is the total value of the assets you will manage for [the patient]?",
+			"intro": "Count the money you will take from their bank. Add any insurance you will claim, and the value of any shares or car you will sell. Leave out their CPF. We ask about it next.",
+			"type": "single-select",
+			"required": true,
+			"progressLabel": "Question 3 of 7",
+			"options": [
+				{
+					"value": "80k-or-less",
+					"label": "$80,000 or less"
+				},
+				{
+					"value": "more-than-80k",
+					"label": "More than $80,000"
+				},
+				{
+					"value": "not-sure",
+					"label": "I am not sure"
+				}
+			],
+			"errorMessage": "Select the total value of the assets.",
+			"whyWeAsk": "The simplified application covers up to $80,000 in total. If you need more later, you can apply again.",
+			"canvasAnnotationSuperseded": "[SUPERSEDED 2026-11-11 per OQ-2 resolution] Board originally said: \"Check this: all 3 answers go to Q4. 'More than $80,000' and 'I am not sure' lead to no different screen... Same for Q4.\" Confirmed stale — see resolutions.OQ-2.",
+			"transitions": [
+				{
+					"when": {
+						"answerIn": [
+							"more-than-80k"
+						]
+					},
+					"next": "outcome-s04-4e",
+					"params": {
+						"from": "s04-4"
+					}
+				},
+				{
+					"when": {
+						"default": true
+					},
+					"next": "q4-cpf"
+				}
+			],
+			"back": "q2-tasks",
+			"screenEntry": "No reveal/conditional content on this screen.",
+			"screenExit": "Continue branches per resolutions.OQ-2 — \"more-than-80k\" detours to S04-4E, other answers continue.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "q4-cpf",
+			"id": "cpf",
+			"figmaNodeId": "1:5160",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5160",
+			"stepType": "question",
+			"screenTitle": "Apart from their regular payouts, how much do you plan to get from [the patient]'s CPF?",
+			"type": "single-select",
+			"required": true,
+			"progressLabel": "Question 4 of 7",
+			"options": [
+				{
+					"value": "60k-or-less",
+					"label": "$60,000 or less"
+				},
+				{
+					"value": "more-than-60k",
+					"label": "More than $60,000"
+				},
+				{
+					"value": "not-sure",
+					"label": "I am not sure"
+				}
+			],
+			"errorMessage": "Select how much you plan to get from [the patient]'s CPF.",
+			"whyWeAsk": "With the simplified application, you can get their regular CPF payouts, plus up to $60,000 more. This is on top of the $80,000 for other assets.",
+			"canvasAnnotationSuperseded": "[SUPERSEDED 2026-11-11 per OQ-2 resolution] See q3-assets — same board annotation covered this screen too.",
+			"transitions": [
+				{
+					"when": {
+						"answerIn": [
+							"more-than-60k"
+						],
+						"priorAnswerNotIn": {
+							"stepId": "q3-assets",
+							"values": [
+								"more-than-80k"
+							]
+						}
+					},
+					"next": "outcome-s04-4e",
+					"params": {
+						"from": "s04-5"
+					},
+					"note": "Double-detour guard, carried over from the redesign plan: if S04-4E already fired for the assets answer, a CPF answer over the limit does not trigger it a second time."
+				},
+				{
+					"when": {
+						"default": true
+					},
+					"next": "q5-consent"
+				}
+			],
+			"back": "q3-assets",
+			"screenEntry": "No reveal/conditional content on this screen.",
+			"screenExit": "Continue branches per resolutions.OQ-2, with the double-detour guard above.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "outcome-s04-4e",
+			"id": null,
+			"figmaNodeId": null,
+			"figmaUrl": null,
+			"figmaSourceNote": "Not present on the FigJam flow board at all (that board states no such screen exists — see resolutions.OQ-2). Originates from the separate design Figma file (OWswPa7C38vncOl8RZRWow); its specific node id was not captured in this extraction pass.",
+			"stepType": "interstitial",
+			"screenTitle": "The simplified application may not fit",
+			"progressLabel": "Question 3 of 7",
+			"progressLabelNote": "Fixed regardless of which trigger (assets or CPF) fired this screen, per the design doc's own confirmed pull.",
+			"type": "confirm",
+			"required": false,
+			"bodyVariants": [
+				{
+					"triggeredBy": "s04-4",
+					"copyStatus": "confirmed from the design Figma file",
+					"eyebrow": "CHECK IF IT FITS",
+					"body": "You said the assets you will manage are more than $80,000. The simplified application covers up to $80,000 in total. For more than this, you need the standard application. You apply through the court, and many people use a lawyer.",
+					"alert": "You can still continue. You choose how to apply after the last question. Nothing is sent to the court yet."
+				},
+				{
+					"triggeredBy": "s04-5",
+					"copyStatus": "NOT confirmed by any Figma source — invented by the redesign doc's author as a direct parallel to the assets copy. See resolutions.OQ-16 (open).",
+					"eyebrow": "CHECK IF IT FITS",
+					"body": "You said the money you plan to get from their CPF is more than $60,000. The simplified application covers up to $60,000 on top of the $80,000 for other assets. For more than this, you need the standard application. You apply through the court, and many people use a lawyer.",
+					"alert": "You can still continue. You choose how to apply after the last question. Nothing is sent to the court yet."
+				}
+			],
+			"buttons": [
+				{
+					"label": "Change my answer",
+					"action": "navigate",
+					"targetWhen": {
+						"s04-4": "q3-assets",
+						"s04-5": "q4-cpf"
+					}
+				},
+				{
+					"label": "Continue",
+					"action": "navigate",
+					"targetWhen": {
+						"s04-4": "q4-cpf",
+						"s04-5": "q5-consent"
+					}
+				}
+			],
+			"back": null,
+			"screenEntry": "Reached only via q3-assets or q4-cpf's conditional transitions, never directly.",
+			"screenExit": "Change my answer returns to the triggering question; Continue resumes forward past it.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": [
+					"OQ-16"
+				]
+			}
+		},
+		{
+			"stepId": "q5-consent",
+			"id": "close-family-consent",
+			"figmaNodeId": "1:5162",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5162",
+			"stepType": "question",
+			"screenTitle": "Will the person's close family give consent for you to apply?",
+			"intro": "The court calls them relevant persons. For example, their husband or wife, parents, and children and siblings aged 21 or older.",
+			"copyNote": "Resolved 2026-11-11 (OQ-11): title/options/error/why-we-ask use the design Figma file's confirmed \"give consent\" wording, not the board's \"agree\" paraphrase.",
+			"type": "single-select",
+			"required": true,
+			"progressLabel": "Question 5 of 7",
+			"options": [
+				{
+					"value": "all-agree",
+					"label": "Yes, they will all give consent"
+				},
+				{
+					"value": "someone-disagrees",
+					"label": "Someone will not give consent"
+				},
+				{
+					"value": "someone-unreachable",
+					"label": "Someone cannot be reached"
+				},
+				{
+					"value": "not-asked-yet",
+					"label": "I have not asked them yet"
+				},
+				{
+					"value": "no-close-family",
+					"label": "They have no close family"
+				}
+			],
+			"errorMessage": "Select if the person's close family will give consent.",
+			"whyWeAsk": "For the simplified application, everyone must give consent within 3 months after you file. If someone says no or does not reply in time: you need the standard application instead. If you cannot reach someone: you can still go ahead. Tell the court why. The court may contact them later.",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "q6-other-deputy"
+				}
+			],
+			"back": "q4-cpf",
+			"screenEntry": "No reveal/conditional content on this screen.",
+			"screenExit": "Continue is unconditional regardless of answer.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "q6-other-deputy",
+			"id": "other-deputy",
+			"figmaNodeId": "1:5164",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5164",
+			"stepType": "question",
+			"screenTitle": "Will anyone else be a deputy with you?",
+			"type": "single-select",
+			"required": true,
+			"progressLabel": "Question 6 of 7",
+			"options": [
+				{
+					"value": "no",
+					"label": "No, only me"
+				},
+				{
+					"value": "yes",
+					"label": "Yes"
+				}
+			],
+			"errorMessage": "Select if anyone else will be a deputy with you.",
+			"whyWeAsk": "With 2 deputies, the court needs to know how you will decide. We will ask about this later. The other deputy must also meet the 4 requirements. For the simplified application, they must also be one of the relatives who can apply.",
+			"reveals": [
+				{
+					"id": "q6-reveal-second-applicant",
+					"figmaNodeId": "1:5166",
+					"triggerWhen": {
+						"answerIn": [
+							"yes"
+						]
+					},
+					"title": "Second applicant's details",
+					"type": "field-group",
+					"required": true,
+					"fields": [
+						{
+							"id": "q6-second-applicant-id-number",
+							"label": "2nd Applicant's Identification No. (NRIC/FIN/Passport/Others)",
+							"type": "text"
+						},
+						{
+							"id": "q6-decision-mode",
+							"label": "Jointly or jointly and severally",
+							"type": "single-select",
+							"options": [
+								{
+									"value": "jointly",
+									"label": "Jointly (all decisions made unanimously)"
+								},
+								{
+									"value": "jointly-and-severally",
+									"label": "Jointly and severally (decisions can be made together or individually)"
+								}
+							]
+						},
+						{
+							"id": "q6-second-applicant-details",
+							"label": "2nd Applicant's details (same as 1st Applicant's)",
+							"type": "field-group",
+							"fields": [
+								{
+									"id": "salutation",
+									"type": "select"
+								},
+								{
+									"id": "name",
+									"type": "text"
+								},
+								{
+									"id": "date-of-birth",
+									"type": "date"
+								},
+								{
+									"id": "nationality",
+									"type": "select"
+								},
+								{
+									"id": "relationship-with-patient",
+									"type": "select"
+								},
+								{
+									"id": "is-donee-or-deputy-elsewhere",
+									"type": "single-select"
+								},
+								{
+									"id": "residential-address",
+									"type": "text"
+								},
+								{
+									"id": "email-address",
+									"type": "text"
+								},
+								{
+									"id": "mobile-no",
+									"type": "tel"
+								}
+							]
+						},
+						{
+							"id": "q6-second-applicant-birth-certificate",
+							"label": "2nd Applicant's Birth Certificate",
+							"type": "file"
+						}
+					]
+				}
+			],
+			"transitions": [
+				{
+					"when": {
+						"answerIn": [
+							"no"
+						]
+					},
+					"next": "q7-medical-report"
+				},
+				{
+					"when": {
+						"answerIn": [
+							"yes"
+						]
+					},
+					"next": "q7-medical-report",
+					"temporary": true,
+					"note": "Interim resolution 2026-11-11 (OQ-9, same treatment as OQ-4): both branches continue to Q7 for now so the main sequence isn't blocked. The second-applicant field group's real post-submit destination is still open."
+				}
+			],
+			"back": "q5-consent",
+			"screenEntry": "No reveal unless Yes is picked.",
+			"screenExit": "Continue is unconditional to Q7 for both answers (temporary, see OQ-9).",
+			"implementation": {
+				"status": "implemented_with_gaps",
+				"appRoute": "/check-if-it-fits/s04-7",
+				"gapsToClose": [
+					"Second-applicant field group (q6-reveal-second-applicant) not built — current app only shows a static explainer paragraph on Yes."
+				]
+			}
+		},
+		{
+			"stepId": "q7-medical-report",
+			"id": "medical-report",
+			"figmaNodeId": "1:5170",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5170",
+			"stepType": "question",
+			"screenTitle": "Do you have [the patient]'s medical report yet?",
+			"leadIn": "Thank you. This is the last question. Next, you will look at the orders and choose how to apply.",
+			"type": "single-select",
+			"required": true,
+			"progressLabel": "Question 7 of 7",
+			"options": [
+				{
+					"value": "have-it",
+					"label": "Yes, I have it"
+				},
+				{
+					"value": "doctor-preparing",
+					"label": "A doctor is preparing it"
+				},
+				{
+					"value": "not-yet",
+					"label": "No, not yet"
+				}
+			],
+			"errorMessage": "Select if you have the medical report.",
+			"whyWeAsk": "This tells us where to start you in step 2: Get the medical report. It does not change which application you can make. If you have the report, check it is less than 6 months old.",
+			"forwardEffect": {
+				"appliesWhen": {
+					"answerIn": [
+						"have-it",
+						"doctor-preparing"
+					]
+				},
+				"description": "Affects a later, out-of-section screen (Step 2 S06a): its button changes from \"Start here\" to \"See status\"."
+			},
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "outcome-compare-choose"
+				}
+			],
+			"transitionNote": "Resolved 2026-11-11 (OQ-3): Continue goes straight to Compare-then-choose. Preview-the-orders is reachable only as an optional link, not inserted here.",
+			"back": "q6-other-deputy",
+			"screenEntry": "No reveal/conditional content on this screen.",
+			"screenExit": "Continue is unconditional for all 3 answers.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "info-preview-orders",
+			"id": null,
+			"figmaNodeId": "1:5176",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5176",
+			"stepType": "info",
+			"screenTitle": "Preview the orders (read only)",
+			"intro": "An order is written permission from the court. It says what you can do for [the patient]. For example, close their bank account. You ask the court for each thing you need to do. Here are all the orders you can ask the court for. They are grouped by topic, the same way as on iFAMS. Pick a topic, then open a group to see its orders. You do not need to choose now. You will choose your orders later, in step 3: Family and orders.",
+			"type": "static",
+			"required": false,
+			"accessNote": "Resolved 2026-11-11 (OQ-3): optional-link only, never a forced step. Confirmed entry from Compare-then-choose; also entered from Q2/tasks per the redesign plan's already-established \"Preview the orders (optional)\" link, not contradicted here.",
+			"entryPoints": [
+				{
+					"from": "q2-tasks",
+					"linkLabel": "Preview the orders (optional)"
+				},
+				{
+					"from": "outcome-compare-choose",
+					"linkLabel": "Preview the orders"
+				}
+			],
+			"tabs": [
+				{
+					"id": "money-and-property",
+					"label": "Money and property",
+					"default": true,
+					"groups": [
+						{
+							"label": "Bank accounts",
+							"orderCount": 7,
+							"figmaNodeId": "1:5180"
+						},
+						{
+							"label": "Home and property",
+							"orderCount": 5,
+							"figmaNodeId": "1:5266"
+						},
+						{
+							"label": "CPF",
+							"orderCount": 1,
+							"figmaNodeId": "1:5268"
+						},
+						{
+							"label": "Insurance and trust",
+							"orderCount": 8,
+							"figmaNodeId": "1:5270"
+						},
+						{
+							"label": "Credit card, shares and car",
+							"orderCount": 3,
+							"figmaNodeId": "1:5272"
+						},
+						{
+							"label": "Debts",
+							"orderCount": 1,
+							"figmaNodeId": "1:5274"
+						},
+						{
+							"label": "Government benefits and agencies",
+							"orderCount": 1,
+							"figmaNodeId": "1:5276"
+						},
+						{
+							"label": "Tax and work",
+							"orderCount": 1,
+							"figmaNodeId": "1:5278"
+						}
+					]
+				},
+				{
+					"id": "care-and-daily-life",
+					"label": "Care and daily life",
+					"groups": [
+						{
+							"label": "Where the patient lives",
+							"orderCount": 1,
+							"figmaNodeId": "1:5280"
+						},
+						{
+							"label": "Care services",
+							"orderCount": 1,
+							"figmaNodeId": "1:5282"
+						},
+						{
+							"label": "Medical and dental treatment",
+							"orderCount": 1,
+							"figmaNodeId": "1:5285"
+						},
+						{
+							"label": "Overseas travel",
+							"orderCount": 1,
+							"figmaNodeId": "1:5284"
+						}
+					]
+				},
+				{
+					"id": "court-cases-and-others",
+					"label": "Court cases and others",
+					"groups": [
+						{
+							"label": "Court cases",
+							"orderCount": 1,
+							"figmaNodeId": "1:5288"
+						},
+						{
+							"label": "Something not listed",
+							"orderCount": 1,
+							"figmaNodeId": "1:5289"
+						}
+					]
+				},
+				{
+					"id": "good-to-know",
+					"label": "Good to know",
+					"groups": [
+						{
+							"label": "Added to every application",
+							"orderCount": 11,
+							"note": "Fully listed on canvas, see source.md"
+						},
+						{
+							"label": "Not on the simplified form",
+							"orderCount": 0,
+							"note": "Resolved 2026-11-11 (OQ-10): intentionally left empty for now. Do not fabricate the 9-order list the board itself never drew."
+						}
+					]
+				}
+			],
+			"footer": "Money you take out plus what you sell must add up to $80,000 or less. To do something not on this list, such as sell their flat, you need the standard application.",
+			"transitions": [],
+			"back": "launcher",
+			"backNote": "Returns to whichever screen launched it (board's confirmed copy for the S05-v3 case: \"'Back to compare' returns to S05-v3 with answers kept.\"). Behavior when launched from Q2/tasks is not specified on canvas — not treated as blocking, just not confirmed.",
+			"screenEntry": "No assistant line on canvas for this info screen.",
+			"screenExit": "No forward Continue in the main sequence — only a return-to-launcher action.",
+			"implementation": {
+				"status": "implemented",
+				"appRoute": "/check-if-it-fits/s04-9",
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "outcome-compare-choose",
+			"id": "application-type",
+			"figmaNodeId": "1:5188",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5188",
+			"stepType": "question",
+			"screenTitle": "Compare the 2 ways to apply, next to what you told us",
+			"intro": "Then choose one below.",
+			"comparisonTable": {
+				"copyNote": "Resolved 2026-11-11 (OQ-12): follow the design Figma file's 7-row version (adds \"Read more\"), not the board's 6-row summary.",
+				"columns": [
+					"You said",
+					"Simplified",
+					"Standard"
+				],
+				"rows": [
+					{
+						"label": "Who can apply",
+						"youSaid": "For your mother",
+						"simplified": "Some relatives only. For example, a parent, spouse, child, sibling, grandparent, grandchild, aunt, uncle, niece, nephew or cousin",
+						"standard": "Any family member or friend aged 21 or older"
+					},
+					{
+						"label": "Consent",
+						"youSaid": "Someone cannot be reached",
+						"simplified": "All relevant persons give consent within 3 months. If you cannot reach someone, tell the court why. The court may contact them later.",
+						"standard": "Needed if someone says no, or does not reply in 3 months"
+					},
+					{
+						"label": "Orders",
+						"youSaid": "Pay bills or care costs",
+						"simplified": "Only orders on the simplified list",
+						"standard": "Any orders, including those not on the list"
+					},
+					{
+						"label": "Assets you plan to manage",
+						"youSaid": "$80,000 or less",
+						"simplified": "$80,000 or less in total",
+						"standard": "More than $80,000"
+					},
+					{
+						"label": "Money from CPF",
+						"youSaid": "$60,000 or less",
+						"simplified": "Up to $60,000",
+						"standard": "More than $60,000"
+					},
+					{
+						"label": "How you apply",
+						"youSaid": null,
+						"simplified": "Online on iFAMS, on your own",
+						"standard": "Through the court. Many people use a lawyer"
+					},
+					{
+						"label": "Read more",
+						"youSaid": null,
+						"simplified": {
+							"label": "Read more",
+							"url": "https://www.judiciary.gov.sg/family/file-simplified-deputyship-application"
+						},
+						"standard": {
+							"label": "Read more",
+							"url": "https://www.judiciary.gov.sg/family/file-deputyship-application-standard"
+						}
+					}
+				]
+			},
+			"type": "single-select",
+			"required": true,
+			"progressLabel": "Choose your application",
+			"options": [
+				{
+					"value": "simplified",
+					"label": "Simplified application"
+				},
+				{
+					"value": "standard",
+					"label": "Standard application"
+				},
+				{
+					"value": "help-deciding",
+					"label": "I need help deciding"
+				}
+			],
+			"errorMessage": "Select which application you want to make.",
+			"whyWeAsk": null,
+			"note": "You choose which application to make. The court decides if it can go ahead. If you cannot reach someone, you tell the court why in step 3: Family and orders.",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "EXTERNAL:family-consent",
+					"note": "Interim resolution 2026-11-11 (OQ-4, kept open): all 3 answers route to the same destination for now (matches current app behavior — /family-consent). The board's own rule (simplified → Step 2/S06a, standard/help-deciding → undrawn) and the real long-term routing are not implemented by this transition."
+				}
+			],
+			"back": "info-preview-orders",
+			"screenEntry": "No assistant line beyond the intro text on canvas.",
+			"screenExit": "Continue requires a selected application type; no recommendation given by the product.",
+			"implementation": {
+				"status": "implemented_with_gaps",
+				"appRoute": "/check-if-it-fits/s05-v3",
+				"knownDiscrepancies": [
+					"OQ-4",
+					"OQ-12"
+				]
+			}
+		},
+		{
+			"stepId": "step2-my-plan",
+			"id": "my-plan",
+			"figmaNodeId": "1:5295",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5295",
+			"figmaLabelInferred": "S06a — inferred, not captured as a literal label on this node; cross-referenced from q7-medical-report's existing forwardEffect note (\"Step 2 S06a: its button changes from 'Start here' to 'See status'\"), which already names S06a and describes exactly this screen's medical-report item button.",
+			"stepType": "hub",
+			"screenTitle": "My plan: You have 3 things to prepare",
+			"intro": "Start with the medical report. It takes the longest. Do the other 2 while you wait.",
+			"type": "action-list",
+			"required": false,
+			"items": [
+				{
+					"id": "medical-report",
+					"label": "Mental Capacity Assessment Report (Form 61)",
+					"tag": "Suggested first",
+					"description": "A doctor checks if the person can make their own decisions. The court needs this report.",
+					"time": "A few days to a few weeks",
+					"cta": "Start here",
+					"ctaNote": "Changes to \"See status\" once Q7 (medical-report) was answered have-it or doctor-preparing, per q7-medical-report's forwardEffect — not independently re-confirmed in this capture.",
+					"target": "step2-medical-report-guide",
+					"states": {
+						"waitingForDoctor": {
+							"resolutionNote": "Resolved 2026-11-12 (OQ-17, user decision): \"My doctor will file it on iFAMS\" returns here to step2-my-plan, not to a separate screen. This item switches into this state rather than the board's node 1:5300 being a distinct step — see note on step2-medical-report-guide's doctor-will-file transition.",
+							"tag": "In progress",
+							"description": "You started the guide. Next: see the doctor. After the visit, come back and tell us what the doctor said.",
+							"cta": "Continue",
+							"ctaBehavior": "Reopens the guide at the last step seen.",
+							"target": "step2-medical-report-guide",
+							"panel": {
+								"label": "Your medical report guide is saved",
+								"body": "Select Continue on the medical report to go back to the guide. Or tell us what the doctor said. The report is valid for 6 months.",
+								"source": "Board node 1:5300 (\"My plan, back while waiting\")."
+							},
+							"knownGaps": [
+								"OQ-17 (narrowed): what happens when Continue is clicked on this already-waiting tile — i.e. a second pass through the guide/terminal prompt while already in this state — is not drawn anywhere on the board. User's own words: \"screen for if user click continue on the same tile (after user already choose to wait for doctor to upload) is not drawn yet.\""
+							]
+						}
+					}
+				},
+				{
+					"id": "relevant-persons",
+					"label": "Relevant persons",
+					"description": "Tell us about the person's close family. The court will ask them to give consent.",
+					"time": "About 10 minutes",
+					"cta": "Start",
+					"target": "step3-relevant-persons",
+					"targetNote": "Step 3: Relevant persons (S07a). Now in scope (section 11 of source.md). The app's /family-consent route already exists structurally; not re-verified against this node in this pass."
+				},
+				{
+					"id": "orders-and-documents",
+					"label": "Orders and documents",
+					"description": "Choose what you need to do for the person. Then get the documents.",
+					"time": "20 minutes, plus finding documents",
+					"cta": "Start",
+					"target": "step3-deputy-duties",
+					"targetNote": "A deputy's duties (S08a). Now in scope (section 11 of source.md)."
+				}
+			],
+			"panel": {
+				"label": "While you wait for the doctor",
+				"body": "You can start the other 2 items. The medical report is valid for 6 months. Start early so you can submit in time."
+			},
+			"transitions": [
+				{
+					"when": {
+						"answerIn": [
+							"medical-report"
+						]
+					},
+					"next": "step2-medical-report-guide"
+				},
+				{
+					"when": {
+						"answerIn": [
+							"relevant-persons"
+						]
+					},
+					"next": "step3-relevant-persons"
+				},
+				{
+					"when": {
+						"answerIn": [
+							"orders-and-documents"
+						]
+					},
+					"next": "step3-deputy-duties"
+				}
+			],
+			"back": null,
+			"screenEntry": "Entry point for Step 2; reached from Check if it fits' outcome-compare-choose per the board's own Simplified-application routing (see resolutions.OQ-4 — not the currently-implemented interim destination).",
+			"screenExit": "No single Continue — each of the 3 items has its own Start/Continue/See-status action, independently clickable.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step2-medical-report-guide",
+			"id": "medical-report-guide",
+			"figmaNodeId": "1:5298",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5298",
+			"stepType": "guide",
+			"screenTitle": "How to get the medical report",
+			"intro": "Here is how to get the medical report (Form 61). There are 4 steps. Go through them one at a time.",
+			"guideSteps": [
+				{
+					"step": 1,
+					"title": "Ask the right doctor",
+					"body": "See a specialist, such as a doctor for older people, mental health or the brain. A family doctor's memo is not enough. Some hospitals ask for a lawyer's letter first. If so, ask their medical social worker for help.",
+					"link": {
+						"label": "Find hospitals and clinics",
+						"url": null
+					}
+				},
+				{
+					"step": 2,
+					"title": "Say what you need",
+					"body": "Tell the doctor: \"I need a Mental Capacity Assessment Report, Form 61, for a deputyship application.\""
+				},
+				{
+					"step": 3,
+					"title": "Go to the visit",
+					"body": "The person must go with you. Bring their: NRIC, medical letters, list of medicines. Cannot travel? Ask if the doctor can visit them. The doctor must have seen the person in the 12 months before the report."
+				},
+				{
+					"step": 4,
+					"title": "File the report on iFAMS",
+					"body": "Ask the doctor to file it on iFAMS. You will get an SMS with the report number. The report must be less than 6 months old when you apply."
+				}
+			],
+			"guideNavigation": "Next and Back move between the 4 guide steps internally — this is in-screen pagination, not a flow-level step transition.",
+			"sidePanel": {
+				"label": "You do not need to wait here",
+				"body": "Start the other 2 things now. We saved your place. Come back any time from My plan.",
+				"actions": [
+					{
+						"label": "Start Relevant persons",
+						"target": "step3-relevant-persons"
+					},
+					{
+						"label": "Start Orders and documents",
+						"target": "step3-deputy-duties"
+					}
+				],
+				"note": "Shown on every one of the 4 guide steps, per the board's own text."
+			},
+			"terminalPrompt": {
+				"label": "After the visit, tell us what the doctor said",
+				"type": "single-select",
+				"required": true,
+				"errorMessage": null,
+				"errorMessageNote": "Not drawn on canvas for this prompt — flagging rather than inventing one.",
+				"options": [
+					{
+						"value": "doctor-will-file",
+						"label": "My doctor will file it on iFAMS"
+					},
+					{
+						"value": "will-file-myself",
+						"label": "I will file it myself on iFAMS"
+					},
+					{
+						"value": "doctor-says-can-still-decide",
+						"label": "The doctor says the person can still decide"
+					}
+				]
+			},
+			"asyncBehavior": "Board's own global note for this section (node 1:5294): after each button press, the label shows as the user's message, then \"Working on your answer\". After 5 seconds: \"Still working… This can take up to a minute. You can stay on this page.\"",
+			"transitions": [
+				{
+					"when": {
+						"answerIn": [
+							"doctor-will-file"
+						]
+					},
+					"next": "step2-my-plan",
+					"note": "Resolved 2026-11-12 (OQ-17, user decision): returns to step2-my-plan with its medical-report item switched into the \"waitingForDoctor\" state (see step2-my-plan.items[0].states.waitingForDoctor), not to a separate waiting-hub step."
+				},
+				{
+					"when": {
+						"answerIn": [
+							"will-file-myself"
+						]
+					},
+					"next": "step2-file-it-myself-guide"
+				},
+				{
+					"when": {
+						"answerIn": [
+							"doctor-says-can-still-decide"
+						]
+					},
+					"next": "step2-may-not-need-deputy"
+				}
+			],
+			"back": "step2-my-plan",
+			"screenEntry": "Reached via step2-my-plan's \"Start here\"/\"Continue\" action on the medical-report item.",
+			"screenExit": "Continue requires completing all 4 guide steps, then answering the terminal single-select prompt.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step2-file-it-myself-guide",
+			"id": "file-it-myself-guide",
+			"figmaNodeId": "1:5302",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5302",
+			"stepType": "guide",
+			"screenTitle": "File the report yourself",
+			"guideSteps": [
+				{
+					"step": 1,
+					"title": "Get the signed report",
+					"body": "Ask the doctor for the signed Form 61. Check it has: the person's name and NRIC, the date, the doctor's signature."
+				},
+				{
+					"step": 2,
+					"title": "The doctor gets it sworn",
+					"body": "The doctor must swear the report before a Commissioner for Oaths. Ask the doctor to arrange this. You cannot swear it for them. This takes 1 visit. A fee applies.",
+					"link": {
+						"label": "Find a Commissioner for Oaths",
+						"url": null
+					}
+				},
+				{
+					"step": 3,
+					"title": "Upload it on iFAMS",
+					"body": "Upload the sworn report on iFAMS. We show you where it goes, step by step. It costs about $10 to upload on iFAMS."
+				},
+				{
+					"step": 4,
+					"title": "Wait for the report number",
+					"body": "iFAMS gives the report a number. You need it to start the application. The report is valid for 6 months. Get it sworn and uploaded soon after the doctor signs it."
+				}
+			],
+			"guideNavigation": "Next and Back move between the 4 guide steps internally — this is in-screen pagination, not a flow-level step transition.",
+			"button": {
+				"label": "Upload medical report",
+				"target": "step2-upload-medical-report"
+			},
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step2-upload-medical-report"
+				}
+			],
+			"back": "step2-medical-report-guide",
+			"screenEntry": "Reached via the terminal prompt's \"I will file it myself on iFAMS\" answer.",
+			"screenExit": "Single button, unconditional, to the upload screen.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step2-upload-medical-report",
+			"id": "upload-medical-report",
+			"figmaNodeId": "1:5304",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5304",
+			"figmaLabel": "S06f — labeled directly on this node's own frame name.",
+			"stepType": "question",
+			"screenTitle": "Add the report you already have",
+			"intro": "We only accept Form 61. Check the list below, then add your file. We resize files for iFAMS.",
+			"checklist": [
+				"is Form 61 (Mental Capacity Assessment Report)",
+				"is signed and dated by the doctor",
+				"is dated within the last 6 months",
+				"shows the person's full name and NRIC",
+				"is sworn before a Commissioner for Oaths, if you file it yourself"
+			],
+			"checklistIntro": "Make sure your report:",
+			"note": "A doctor's memo is not enough.",
+			"link": {
+				"label": "See an example of Form 61",
+				"url": null,
+				"status": "sample not made yet, per the board's own text"
+			},
+			"type": "file",
+			"required": true,
+			"fileAccept": "PDF, Word, JPG or PNG",
+			"fileMaxSizeMb": 10,
+			"allowMultipleFiles": true,
+			"multiFileNote": "A report can be split across several files, such as a photo of each page.",
+			"errorMessages": [
+				{
+					"condition": "file exceeds 10 MB",
+					"message": "[file] is too big. Each file must be 10 MB or less.",
+					"guidance": "To make it smaller, save it as a PDF, or take the photo again with your phone camera."
+				},
+				{
+					"condition": "no file added, Continue pressed",
+					"message": "Add your medical report (Form 61) before you continue."
+				},
+				{
+					"condition": "unsupported file type",
+					"message": "[file] cannot be added. Use a PDF, Word, JPG or PNG file.",
+					"status": "Drafted, not drawn on canvas — board's own words."
+				},
+				{
+					"condition": "upload failure",
+					"message": "We could not add [file]. Try again.",
+					"status": "Drafted, not drawn on canvas — board's own words."
+				}
+			],
+			"button": {
+				"label": "Add report",
+				"behavior": "Saves the files."
+			},
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step2-my-plan",
+					"note": "Resolved 2026-11-12 (OQ-18, user decision): \"we can assume after upload, it brings back to the step2-my-plan hub.\" Treated as an assumed interim resolution, not confirmed board text — the board's own words still say \"Where it leads next is still to confirm.\""
+				}
+			],
+			"back": "step2-file-it-myself-guide",
+			"screenEntry": "Reached via step2-file-it-myself-guide's \"Upload medical report\" button.",
+			"screenExit": "Add report saves the files and continues to step2-my-plan (assumed interim resolution — OQ-18).",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": [
+					"OQ-18"
+				]
+			}
+		},
+		{
+			"stepId": "step2-may-not-need-deputy",
+			"id": null,
+			"figmaNodeId": "1:5308",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5308",
+			"figmaLabel": "S06e-v2 — labeled directly on this node's own frame name.",
+			"stepType": "info",
+			"screenTitle": "You may not need a deputy now",
+			"intro": "Thank you for telling me. If the person can still decide for themselves, the court may not make you their deputy now. Here is what you can do instead.",
+			"type": "static",
+			"required": false,
+			"contentSteps": [
+				{
+					"step": 1,
+					"title": "Find out about LPAs",
+					"body": "A Lasting Power of Attorney (LPA) lets the person choose someone to act for them later. They must make it while they can still decide. Some people can make some decisions but not others."
+				},
+				{
+					"step": 2,
+					"title": "Get help from the OPG",
+					"body": "The Office of the Public Guardian (OPG) can explain how to make an LPA. They can help you get started.",
+					"link": {
+						"label": "Visit the OPG website",
+						"url": null
+					}
+				},
+				{
+					"step": 3,
+					"title": "If things change",
+					"body": "If the person's condition gets worse, come back and continue. You do not need to start again."
+				}
+			],
+			"panel": {
+				"label": "Stop here for now",
+				"body": "We saved your answers. Come back any time to check or edit them. You can also delete them from My plan."
+			},
+			"buttons": [
+				{
+					"label": "Make an LPA",
+					"action": "external-link",
+					"url": "https://opg-eservice.msf.gov.sg/"
+				},
+				{
+					"label": "Save and exit",
+					"action": "exit"
+				}
+			],
+			"copyNote": "This LPA-focused dead-end and its \"Make an LPA\" link closely parallel outcome-requirements-not-met's second contentVariant (\"Doctor says the person can still decide\" / \"Make an LPA\" / same URL) from the Check-if-it-fits section — same underlying outcome, reached from a different trigger (post-visit doctor finding vs. the pre-screening gate question). Not merging the two nodes here since the board draws them as distinct screens with distinct surrounding content; noting the overlap for whoever builds both.",
+			"transitions": [],
+			"back": "step2-medical-report-guide",
+			"screenEntry": "Reached via the terminal prompt's \"The doctor says the person can still decide\" answer.",
+			"screenExit": "Dead end for this guide — only \"Make an LPA\" (external) or \"Save and exit\".",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step3-relevant-persons",
+			"id": "relevant-persons",
+			"figmaNodeId": "1:5332",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5332",
+			"figmaLabel": "S07 — labeled directly on this node's own section name; the board's own card text labels this specific screen S07a.",
+			"stepType": "question",
+			"screenTitle": "Who needs to agree?",
+			"intro": "Users list the person's close family by relationship. Each person gets a tag saying what the court will do with them. Someone who cannot be reached never blocks Continue. Now tell us about [the patient]'s close family. The court will ask each of them to give consent. You do not need to contact them first. Add what you know. You do not need documents to prove it.",
+			"type": "roster",
+			"required": false,
+			"groups": [
+				{
+					"label": "Her parents",
+					"mandatory": true
+				},
+				{
+					"label": "Her spouse",
+					"mandatory": false
+				},
+				{
+					"label": "Her children, 21 and over",
+					"mandatory": false
+				},
+				{
+					"label": "Her brothers and sisters",
+					"mandatory": false
+				},
+				{
+					"label": "Nursing home or care home",
+					"mandatory": false
+				}
+			],
+			"addPersonForm": {
+				"figmaNodeId": "1:5336",
+				"label": "Add your sibling's details. Add what you know.",
+				"note": "Add the full name as it appears on the NRIC, if known.",
+				"fields": [
+					{
+						"id": "fullName",
+						"label": "Full name",
+						"required": false
+					},
+					{
+						"id": "relationship",
+						"label": "How are they related to the person you are applying for?",
+						"type": "select",
+						"options": [
+							"Brother",
+							"Sister"
+						]
+					},
+					{
+						"id": "canContact",
+						"label": "Can you contact them?",
+						"type": "single-select",
+						"required": true,
+						"defaultSelected": null,
+						"options": [
+							{
+								"value": "can-reach",
+								"label": "Yes, I have their email address or mobile number",
+								"figmaNodeId": "1:5338",
+								"reveals": {
+									"fields": [
+										{
+											"id": "email",
+											"label": "Email address"
+										},
+										{
+											"id": "mobile",
+											"label": "Mobile number"
+										}
+									],
+									"note": "Add an email address, a mobile number, or both. The court uses them to send the consent link.",
+									"resultingTag": "Gets a consent link"
+								}
+							},
+							{
+								"value": "cannot-reach",
+								"label": "No, I cannot reach them",
+								"figmaNodeId": "1:5340",
+								"reveals": {
+									"label": "Why can you not reach [this person]? Select the closest reason. The court may ask about this later.",
+									"options": [
+										"We have lost touch and I have no contact details",
+										"Lives overseas and cannot be reached",
+										"Tried to reach, but there was no reply",
+										{
+											"value": "another-reason",
+											"label": "Another reason",
+											"reveals": {
+												"field": "Tell us the reason"
+											}
+										}
+									],
+									"optionalField": {
+										"label": "What did you try, and when?",
+										"note": "The court often asks this."
+									},
+									"resultingTag": "Cannot be reached",
+									"sideEffect": "A bar shows: \"1 to follow up: [this person] cannot be reached.\" It never blocks Continue."
+								}
+							}
+						]
+					}
+				],
+				"buttons": [
+					{
+						"label": "Cancel",
+						"behavior": "Nothing saved."
+					},
+					{
+						"label": "Add sibling"
+					}
+				],
+				"errorMessages": [
+					"Enter their full name.",
+					"Select how they are related.",
+					"Select if you can contact them.",
+					"Add an email address or a mobile number.",
+					"Select why you cannot reach [this person].",
+					"Tell us why you cannot reach them."
+				],
+				"errorMessagesStatus": "Drafted, not drawn on canvas — board's own labeling, for the first 4 above the last 2 are its stated \"not drawn\" set too: \"Enter an email address like name@example.com.\" · \"Enter a mobile number with 8 digits.\" are also drafted-not-drawn.",
+				"appCorrelation": "Matches the already-implemented /family-consent/s07b-0 form closely — same radio-driven reveal structure for canGiveConsent/cannotGiveConsentReason/cannotReachReason/anotherReason. Not independently re-verified field-by-field in this pass; the app's reason-list differs from the board's (app has 6 cannot-give-consent reasons including \"They are under 21\", board's reveal here is the narrower cannot-reach sub-list only — these are two different questions, not a mismatch)."
+			},
+			"copyNote": "Resolved 2026-11-11 (OQ-11, inherited from q5-consent): this doc already established that close-family-consent copy should follow the design Figma file's \"give consent\" wording where the two differ; same substitution applies here where this board says \"agree.\"",
+			"note": "What happens next: After you submit, the court will send each person a link by email or SMS to give consent. If someone cannot be reached, the court decides what to do.",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step3-deputy-duties"
+				}
+			],
+			"back": "step2-my-plan",
+			"screenEntry": "Reached via step2-my-plan's \"Start\" action on the Relevant persons item.",
+			"screenExit": "Continue is unconditional — no one being reachable or agreeing is required to proceed.",
+			"implementation": {
+				"status": "implemented_with_gaps",
+				"appRoute": "/family-consent",
+				"knownDiscrepancies": [],
+				"gapsToClose": [
+					"Roster view (/family-consent/page.tsx) currently shows static placeholder rows with no real add/edit wiring except \"Add a sibling\" — board shows this as a fully interactive roster for every group, not just siblings.",
+					"Board's Continue target is \"Orders\" (S08a) — app's Continue currently goes to /fill-in-and-submit per family-consent/page.tsx, not yet re-pointed at the Step 3 Orders screen documented below (step3-deputy-duties)."
+				]
+			}
+		},
+		{
+			"stepId": "step3-deputy-duties",
+			"id": "deputy-duties",
+			"figmaNodeId": "1:5352",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5352",
+			"figmaLabel": "S08 — labeled directly on this node's own section name; the board's own card text labels this specific screen S08a.",
+			"stepType": "info",
+			"screenTitle": "What a deputy must do",
+			"intro": "Users read a deputy's duties, then tick the orders they need, group by group. Nothing is ticked for them. Only the Bank accounts group is drawn; the other groups follow the same pattern. Before you choose, read what a deputy must do. The court expects every deputy to do these things. If the court makes you the person's deputy, you must:",
+			"type": "static",
+			"required": true,
+			"dutyList": [
+				"Act in the person's best interests, and involve the person where possible",
+				"Only make the decisions the court allows",
+				"Keep the person's money separate from yours",
+				"Keep records and receipts of what you spend",
+				"Send reports to the Office of the Public Guardian, such as a yearly report"
+			],
+			"acknowledgement": {
+				"type": "checkbox",
+				"label": "I have read what a deputy must do",
+				"required": true
+			},
+			"link": {
+				"label": "Read all the duties of a deputy",
+				"url": "https://www.msf.gov.sg/api/media/96a03837-101c-45df-9512-d3482ca30f24.pdf",
+				"behavior": "Opens in a new tab."
+			},
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step3-choose-orders"
+				}
+			],
+			"back": "step3-relevant-persons",
+			"screenEntry": "Reached via step2-my-plan's \"Start\" action on the Orders and documents item.",
+			"screenExit": "\"Show me the orders\" requires the acknowledgement checkbox ticked.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step3-choose-orders",
+			"id": "choose-orders",
+			"figmaNodeId": "1:5358",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5358",
+			"stepType": "question",
+			"screenTitle": "Choose the orders you need",
+			"intro": "Pick a tab, then open a group to tick the orders you need. Your orders show here as you pick them.",
+			"type": "multi-step-selection",
+			"required": false,
+			"tabsNote": "Same 4 tabs and groups as the Step 1 preview (info-preview-orders, S04-9) — see that step's tabs array for the full group/order-count list; not re-duplicated here.",
+			"emptyState": "Your orders (0): \"No orders picked yet.\"",
+			"linkedOrdersNote": "Orders that match the Step 1 answers show as \"Also linked\", never pre-ticked.",
+			"footer": "Need something else, such as selling a flat? It is not on the simplified list and may be a complex case.",
+			"exampleGroup": {
+				"label": "Bank accounts",
+				"figmaNodeId": "1:5364",
+				"intro": "Tick the orders you need. Nothing is ticked for you.",
+				"perOrderDetail": "Each order has a plain line and a \"See court wording\" link opening a side panel with the court's exact iFAMS phrasing plus a plain-language \"What the words mean\" glossary for the terms used in it (only the \"Open a new bank account\" wording is drawn as an example).",
+				"orderGroups": [
+					{
+						"label": "Set up the patient's new account",
+						"countOfTotal": "0 of 2",
+						"orders": [
+							"Open a new bank account for the patient",
+							"Put the patient's money into the new account"
+						],
+						"groupNote": "Neither order needs a document. Open the account only after the court gives you the Order of Court."
+					},
+					{
+						"label": "Take money out of an existing account",
+						"countOfTotal": "0 of 2"
+					},
+					{
+						"label": "Close or change an existing account",
+						"countOfTotal": "0 of 4",
+						"orders": [
+							{
+								"label": "Close an old account and move the money to the new one",
+								"fields": [
+									"Bank",
+									"Account number",
+									"Patient's share (%)"
+								],
+								"shareBelow100Reveal": {
+									"figmaNodeId": "1:5370",
+									"fields": [
+										"Why is the patient's share less than 100%?"
+									],
+									"acknowledgement": "I have the agreement of the other account holders."
+								},
+								"allowMultipleAccounts": true,
+								"dependencyGap": {
+									"figmaLabel": "S08h",
+									"figmaNodeId": "1:5372",
+									"message": "You cannot proceed with this order yet. This order moves money into the patient's new bank account. Also pick 'Open a new bank account', or the new account will not exist.",
+									"buttons": [
+										"Go to \"Open a new bank account\"",
+										"Remove this order"
+									]
+								}
+							},
+							"Close an account and move the money to another of the patient's accounts",
+							"Put money in a fixed deposit",
+							"Stop GIRO and standing instructions"
+						]
+					}
+				],
+				"fieldErrorScreen": {
+					"figmaLabel": "S08k",
+					"figmaNodeId": "1:5374",
+					"message": "Fix 3 things to continue: 1. Choose a bank. 2. Use only numbers and dashes in the account number. 3. Enter the patient's share as a number from 1 to 100."
+				},
+				"emptySelectionErrorScreen": {
+					"figmaLabel": "S08j",
+					"figmaNodeId": "1:5376",
+					"message": "Select at least one order. Tick an order in Bank accounts to continue. If you do not need one here, go back to all orders."
+				}
+			},
+			"needHelpDecidingScreen": {
+				"figmaLabel": "S08i",
+				"figmaNodeId": "1:5378",
+				"message": "We cannot choose orders for you, as this would be legal advice. The court looks at why you need each order.",
+				"example": "\"Close the patient's bank account\" and \"Open a new bank account\" go together.",
+				"peopleWhoCanHelp": [
+					{
+						"name": "Legal Aid Bureau",
+						"description": "Legal advice on your application, if you are eligible."
+					},
+					{
+						"name": "Community Justice Centre",
+						"description": "Free legal guidance at the State Courts."
+					},
+					{
+						"name": "Family Justice Courts helpdesk",
+						"description": "Questions about your case."
+					},
+					{
+						"name": "Social worker at the nursing home or hospital",
+						"description": "Help with the medical report and caregiving support."
+					}
+				],
+				"buttons": [
+					"Share a summary of my progress",
+					{
+						"label": "I will continue by myself",
+						"status": "next screens not drawn, per the board's own label"
+					}
+				]
+			},
+			"nonBankGroupsNote": "Pressing any group except Bank accounts shows a \"Refer to Orders Glossary\" placeholder — only the Bank accounts group's interaction is fully drawn; the board's own text says the other groups \"follow the same pattern.\"",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step3-review-orders"
+				}
+			],
+			"back": "step3-deputy-duties",
+			"screenEntry": "Reached via step3-deputy-duties' \"Show me the orders\" button.",
+			"screenExit": "\"Review my selection\" — no minimum-selection requirement drawn at this top level (the empty-selection error is scoped to a single group, S08j, not the whole screen).",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step3-review-orders",
+			"id": "review-orders",
+			"figmaNodeId": "1:5380",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5380",
+			"figmaLabel": "S09a — board's own connector label names this destination, not a literal frame-name capture.",
+			"stepType": "info",
+			"screenTitle": "Check the orders you selected",
+			"intro": "These go into your application. You can edit them now or later.",
+			"type": "static",
+			"required": false,
+			"exampleContent": "Bank accounts (3 selected), each with Edit: Open a new bank account for the patient · Put the patient's money into the new account · Close an old account and move the money to the new one (\"Account 1: DBS Bank, 012-3-456789. Patient's share: 100%.\")",
+			"linkedNotSelectedNote": "\"Linked to your answers, not selected\": Where the patient lives (0 of 1 selected) — shown as reference, matching step3-choose-orders' \"Also linked\" tagging.",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step3-documents"
+				}
+			],
+			"back": "step3-choose-orders",
+			"screenEntry": "Reached via step3-choose-orders' \"Review my selection\" button.",
+			"screenExit": "Continue → Documents (S09a per the board's own connector label — same label as this screen itself; see OQ-19, not re-confirmed which of the two uses is a typo).",
+			"knownGaps": [
+				"OQ-19: this screen's own figmaLabel and its Continue target's connector label are both \"S09a\" — either a board copy-paste artifact or a missing distinct node. Not inventing which."
+			],
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": [
+					"OQ-19"
+				]
+			}
+		},
+		{
+			"stepId": "step3-documents",
+			"id": "documents",
+			"figmaNodeId": "1:5520",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5520",
+			"stepType": "question",
+			"screenTitle": "Add your documents",
+			"intro": "Users add 4 documents, now or later, then wait for the doctor to file the report. \"Start the application on iFAMS\" only appears once the report is filed. Next, your documents. Add what you have now. You can add the rest later.",
+			"type": "file-checklist",
+			"required": false,
+			"counterLabel": "0 of 4 added. You can continue and add the rest later.",
+			"documentGroups": [
+				{
+					"label": "Add now if you have it",
+					"items": [
+						{
+							"id": "nric",
+							"label": "The person's NRIC",
+							"description": "A scan or photo of the front and back.",
+							"status": "Not added"
+						},
+						{
+							"id": "birth-certificate",
+							"label": "Your birth certificate",
+							"description": "Shows you are the person's child.",
+							"status": "Not added"
+						}
+					]
+				},
+				{
+					"label": "Start now, add later",
+					"note": "These can take a few days. Ask for them today.",
+					"items": [
+						{
+							"id": "bank-statement",
+							"label": "Bank statement for each of the person's accounts",
+							"description": "Also used for your 3 orders.",
+							"status": "Not added"
+						},
+						{
+							"id": "cpf-statement",
+							"label": "The person's CPF statement",
+							"description": "From CPF Board.",
+							"status": "Not added"
+						}
+					]
+				},
+				{
+					"label": "Comes later",
+					"items": [
+						{
+							"id": "medical-report",
+							"label": "Medical report (Form 61)",
+							"description": "The doctor files it on iFAMS. You do not need to add it here.",
+							"status": "Waiting for the doctor",
+							"cta": "See status",
+							"ctaTarget": "step3-see-report-status"
+						}
+					]
+				}
+			],
+			"link": {
+				"label": "Download this list (PDF)",
+				"url": null
+			},
+			"savedFilesNote": "Your files are saved in My documents. You can add, view or change your files in My documents at any time.",
+			"addFileForm": {
+				"figmaNodeId": "1:5521",
+				"label": "Add your birth certificate. Use a scan or a clear photo. PDF, Word, JPG or PNG, up to 10 MB each. We resize files for iFAMS.",
+				"beforeSaveReminder": "Make sure all four corners of the document are visible and the text is readable.",
+				"buttons": [
+					{
+						"label": "Save file",
+						"behavior": "Returns to the list with the row set to Added."
+					},
+					{
+						"label": "Cancel",
+						"behavior": "Saves nothing."
+					}
+				],
+				"errorMessages": [
+					"Add your birth certificate before you save.",
+					"birth-certificate.jpg is too big. Each file must be 10 MB or less."
+				]
+			},
+			"partialProgressNote": "\"You have added some of your documents. Add the rest when you have them. You can continue now.\" Counter: \"2 of 4 added. 1 is partly added.\" Bank statement row: \"1 of 2 accounts added. Add the other one when you have it.\" Added rows show the file name and \"Replace\".",
+			"seeStatusBehavior": {
+				"figmaNodeId": "1:5527",
+				"description": "Checks iFAMS, then shows \"Your report has not been filed\" or the \"report filed\" message.",
+				"target": "step3-see-report-status"
+			},
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step3-plan-hub"
+				}
+			],
+			"back": "step3-review-orders",
+			"screenEntry": "Reached via step3-review-orders' Continue.",
+			"screenExit": "Continue works even with documents missing, per the board's own text.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step3-plan-hub",
+			"id": null,
+			"figmaNodeId": "1:5529",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5529",
+			"stepType": "hub",
+			"screenTitle": "Step 3 is complete",
+			"intro": "You have completed the preparation. Once the doctor files the medical report, you can start the form. Step 3 is complete. Next, wait for the doctor to file the medical report. You can start the form once the doctor has filed the medical report. iFAMS sends you an SMS with the report number.",
+			"type": "summary-list",
+			"required": false,
+			"items": [
+				{
+					"id": "your-answers",
+					"label": "Your answers",
+					"description": "Saved. 1 thing for the court to look at: Tan Mei Hua cannot be reached.",
+					"tag": "Saved",
+					"cta": "Review"
+				},
+				{
+					"id": "relevant-persons",
+					"label": "Relevant persons",
+					"description": "David Tan gets a consent link. Tan Mei Hua cannot be reached. Sunrise Nursing Home gets a notice.",
+					"tag": "1 to follow up",
+					"cta": "Review",
+					"target": "step3-relevant-persons"
+				},
+				{
+					"id": "orders",
+					"label": "Orders you chose",
+					"description": "3 orders. You can still edit them.",
+					"tag": "Done",
+					"cta": "Review",
+					"target": "step3-choose-orders"
+				},
+				{
+					"id": "documents",
+					"label": "Documents",
+					"description": "2 of 4 added. 1 is partly added. You can add the rest later.",
+					"tag": "2 of 4",
+					"cta": "Add more",
+					"target": "step3-documents"
+				},
+				{
+					"id": "medical-report",
+					"label": "Medical report",
+					"description": "With the doctor. iFAMS sends you an SMS with the report number when it is filed.",
+					"tag": "Waiting",
+					"cta": "See status",
+					"target": "step3-see-report-status"
+				}
+			],
+			"carriesIntoFormNote": "What carries into the form: Your answers, the people you listed and the orders you chose will fill in the form for you. You only need to check them. You can start once the doctor has filed the medical report and you have its number.",
+			"buttons": [
+				{
+					"label": "Back to My plan",
+					"target": "step2-my-plan"
+				},
+				{
+					"label": "See report status",
+					"target": "step3-see-report-status"
+				}
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step3-see-report-status"
+				}
+			],
+			"back": "step2-my-plan",
+			"screenEntry": "Reached via step3-documents' Continue, once all 3 Step-3 items (relevant persons, orders, documents) are done.",
+			"screenExit": "No single Continue — each summary item has its own Review/Add-more action, plus the 2 footer buttons.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step3-see-report-status",
+			"id": null,
+			"figmaNodeId": "1:5531",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5531",
+			"figmaLabel": "S09f — labeled directly on this node's own frame name.",
+			"stepType": "info",
+			"screenTitle": "You are ready to fill in the form",
+			"intro": "A few days later · 20 Oct 2026 (board's own example divider). Good news. The doctor has filed the medical report. iFAMS sent you an SMS with the report number MR 123/2026.",
+			"type": "static",
+			"required": false,
+			"exampleContent": "Medical report row: \"Filed by the doctor on 20 Oct 2026. Report number MR 123/2026. Lasts 6 months.\" · Filed · See report",
+			"carriesIntoFormNote": "What carries into the form: Your answers, the people you listed, the orders you chose and the report number will fill in the form for you. You only need to check them.",
+			"buttons": [
+				{
+					"label": "Back to My plan",
+					"target": "step2-my-plan"
+				},
+				{
+					"label": "Start the application on iFAMS",
+					"visibility": "Only shows once the report is filed.",
+					"target": "step4-what-happens-now",
+					"targetNote": "Step 4: Fill in the form (board's own connector label \"A1-v2\") — out of this section's scope. The app's /fill-in-and-submit route exists as a layout scaffold only; not re-verified against this node."
+				}
+			],
+			"notFiledYetNote": "If the report has not been filed yet, this screen instead shows \"Your report has not been filed\" per step3-documents' seeStatusBehavior — the board does not draw that not-yet-filed state as its own separate node here, only as the alternative message referenced from the Documents screen.",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step4-what-happens-now"
+				}
+			],
+			"back": "step3-plan-hub",
+			"screenEntry": "Reached via step3-plan-hub's \"See report status\" button, once the medical report has been filed.",
+			"screenExit": "\"Start the application on iFAMS\" only shows once the report is filed; otherwise the screen is a dead end back to My plan.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step4-what-happens-now",
+			"id": null,
+			"figmaNodeId": "1:5550",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5550",
+			"stepType": "interstitial",
+			"screenTitle": "\"What happens now\" (3 steps)",
+			"progressLabel": "STEP 4 OF 5 · FILL IN THE FORM",
+			"intro": "Your answers from steps 1 to 3 are ready. Now we fill in the court's form with you, one part at a time.",
+			"type": "static",
+			"required": false,
+			"steps": [
+				{
+					"step": 1,
+					"title": "We go through each part here",
+					"body": "The court's form on iFAMS has 6 parts. You check each one in this chat."
+				},
+				{
+					"step": 2,
+					"title": "We filled it in from your answers",
+					"body": "You only answer what we could not fill in. You can change any answer."
+				},
+				{
+					"step": 3,
+					"title": "You see the full iFAMS form at the end",
+					"body": "At step 5, iFAMS opens with all your answers. You check it and submit it there."
+				}
+			],
+			"button": "Start my application",
+			"globalBannerNote": "Board's own section-level note (node 1:5549): \"Nothing is sent to the court until you select Submit on iFAMS.\" shows throughout this entire section. Every row with Edit opens a side drawer for that one answer (\"Your other answers stay the same.\" Buttons: Cancel · Save answer).",
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step4-part1-application-details",
+					"note": "Press \"Start my application\"."
+				}
+			],
+			"back": "step3-see-report-status",
+			"screenEntry": "Reached via step3-see-report-status' \"Start the application on iFAMS\" button (board's own connector label \"A1-v2\").",
+			"screenExit": "Single Continue button, unconditional.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step4-part1-application-details",
+			"id": "application-details",
+			"figmaNodeId": "1:5551",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5551",
+			"stepType": "question",
+			"screenTitle": "Part 1 of 6 · Application details",
+			"intro": "Check part 1. We filled in all of it from your answers.",
+			"type": "field-group",
+			"required": false,
+			"fields": [
+				{
+					"id": "applicant-count",
+					"label": "How many people are applying",
+					"value": "1 (only you)",
+					"editable": true
+				},
+				{
+					"id": "applicant-nric",
+					"label": "Your NRIC",
+					"value": "S8910123A",
+					"source": "Singpass",
+					"editable": true
+				},
+				{
+					"id": "patient-nric",
+					"label": "Your mother's NRIC",
+					"value": "S4123456B",
+					"editable": true
+				},
+				{
+					"id": "existing-court-order",
+					"label": "Court order already in place for your mother",
+					"value": "No",
+					"editable": true
+				}
+			],
+			"editNote": "Each row has Edit. \"Not correct? Select Edit and fix it here.\"",
+			"editDrawer": {
+				"figmaNodeId": "1:5553",
+				"trigger": "Press \"Edit\" on a row",
+				"exampleLabel": "Your mother's NRIC. This is part 1 of the court's form. Change it here and we update the form.",
+				"exampleHint": "For example, S1234567D. Check it against her NRIC card.",
+				"scopeNote": "Your other answers stay the same.",
+				"buttons": [
+					"Cancel",
+					"Save answer"
+				]
+			},
+			"buttons": [
+				"Back",
+				"These are correct"
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step4-part2-your-details",
+					"note": "Press \"These are correct\"."
+				}
+			],
+			"back": "step4-what-happens-now",
+			"screenEntry": "Reached via step4-what-happens-now's \"Start my application\" button.",
+			"screenExit": "\"These are correct\" is the only forward action; no validation errors drawn for this part.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step4-part2-your-details",
+			"id": "your-details",
+			"figmaNodeId": "1:5555",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5555",
+			"stepType": "question",
+			"screenTitle": "Part 2 of 6 · Your details",
+			"intro": "Check part 2. Finish the parts we could not fill in.",
+			"type": "field-group",
+			"required": false,
+			"readOnlyFields": {
+				"source": "Singpass and Myinfo (read only)",
+				"fields": [
+					"Name",
+					"Date of birth",
+					"Nationality",
+					"Mobile"
+				],
+				"editNote": "To Edit these, update them in Myinfo."
+			},
+			"fields": [
+				{
+					"id": "mother-address-same",
+					"label": "Is your mother's address the same as yours?",
+					"type": "single-select",
+					"required": true,
+					"options": [
+						{
+							"value": "same",
+							"label": "Yes, it is the same"
+						},
+						{
+							"value": "different",
+							"label": "No, it is different"
+						}
+					]
+				},
+				{
+					"id": "email-confirm",
+					"label": "Please confirm your email",
+					"type": "text",
+					"required": true
+				}
+			],
+			"errorMessages": [
+				"The two emails do not match. Check the email address you typed. Both must be the same before you can continue.",
+				"Select if her address is the same as yours."
+			],
+			"errorMessagesFigmaNodeId": "1:5557",
+			"buttons": [
+				"Back",
+				"Save and continue"
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step4-part3-mothers-details",
+					"note": "Press \"Save and continue\"."
+				}
+			],
+			"back": "step4-part1-application-details",
+			"screenEntry": "Reached via step4-part1-application-details' \"These are correct\" button.",
+			"screenExit": "Save and continue is blocked by the 2 error states above until both are resolved.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step4-part3-mothers-details",
+			"id": "mothers-details",
+			"figmaNodeId": "1:5559",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5559",
+			"stepType": "question",
+			"screenTitle": "Part 3 of 6 · Your mother's details",
+			"intro": "Part 3 is about your mother. We filled in all of it from your answers.",
+			"type": "field-group",
+			"required": false,
+			"fields": [
+				{
+					"id": "name",
+					"label": "Name",
+					"value": "Tan Mei Ling",
+					"editable": true
+				},
+				{
+					"id": "nric",
+					"label": "NRIC",
+					"value": "S****456B",
+					"editable": true
+				},
+				{
+					"id": "dob",
+					"label": "Date of birth",
+					"value": "2 August 1951",
+					"editable": true
+				},
+				{
+					"id": "nationality",
+					"label": "Nationality",
+					"value": "Singapore citizen",
+					"editable": true
+				},
+				{
+					"id": "home-address",
+					"label": "Home address",
+					"value": "Blk 123 Tampines Street 11, #05-67, Singapore 521123",
+					"note": "Same as your address",
+					"editable": true
+				}
+			],
+			"editNote": "Each row has Edit.",
+			"buttons": [
+				"Back",
+				"These are correct"
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step4-part4-people-who-need-to-agree",
+					"note": "Press \"These are correct\"."
+				}
+			],
+			"back": "step4-part2-your-details",
+			"screenEntry": "Reached via step4-part2-your-details' \"Save and continue\" button.",
+			"screenExit": "\"These are correct\" is the only forward action; no validation errors drawn for this part.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step4-part4-people-who-need-to-agree",
+			"id": "people-who-need-to-agree",
+			"figmaNodeId": "1:5561",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5561",
+			"stepType": "question",
+			"screenTitle": "Part 4 of 6 · People who need to agree",
+			"intro": "Part 4 lists the people who need to agree. We took them from step 3.",
+			"type": "field-group",
+			"required": false,
+			"people": [
+				{
+					"name": "David Tan",
+					"relationship": "her son",
+					"contact": "email and mobile",
+					"note": "After you submit, the court sends him a link to agree via email or SMS.",
+					"editable": true
+				},
+				{
+					"name": "Tan Mei Hua",
+					"relationship": "her sister",
+					"status": "Cannot be reached",
+					"note": "We saved your reason: you lost touch.",
+					"editable": true
+				},
+				{
+					"name": "Her parents",
+					"status": "Both have passed away",
+					"editable": true
+				},
+				{
+					"name": "Her husband · Tan Ah Kow",
+					"status": "Has passed away",
+					"editable": true
+				}
+			],
+			"note": "You do not need to contact anyone now. The court asks each person after you submit.",
+			"buttons": [
+				"Back",
+				"These are correct"
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step4-part5-why-you-need-the-orders",
+					"note": "Press \"These are correct\"."
+				}
+			],
+			"back": "step4-part3-mothers-details",
+			"screenEntry": "Reached via step4-part3-mothers-details' \"These are correct\" button.",
+			"screenExit": "\"These are correct\" is the only forward action; no validation errors drawn for this part.",
+			"knownGaps": [
+				"OQ-20: this screen's own on-canvas note (node 1:5563, labeled by the board as \"Check this\") flags that Step 3/S07a says the consent link goes out \"by email or SMS\", while this screen says \"on Singpass\" — the two disagree on the consent-link channel. The same note also flags that the nursing home (listed as a relevant-persons group in Step 3/S07a) is not shown in this Part-4 list at all. Both are the board author's own self-flagged discrepancies, not an extraction error. Not inventing a resolution."
+			],
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": [
+					"OQ-20"
+				]
+			}
+		},
+		{
+			"stepId": "step4-part5-why-you-need-the-orders",
+			"id": "why-you-need-the-orders",
+			"figmaNodeId": "1:5565",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5565",
+			"stepType": "question",
+			"screenTitle": "Part 5 of 6 · Why you need the orders (4 questions)",
+			"intro": "In part 5, you tell the court why you need the orders. I will ask 4 questions. Each answer only needs a few short sentences. Your answers become the text in your application.",
+			"type": "multi-step-selection",
+			"required": false,
+			"questions": [
+				{
+					"id": "q1-why-deputy",
+					"appliesTo": "all 3 orders",
+					"label": "Why does your mother need a deputy?",
+					"hint": "Write 2 to 4 short sentences. Say what her condition is and what she can no longer do.",
+					"example": "My mother has dementia. She cannot manage her money or pay her bills any more. I am her daughter and I look after her."
+				},
+				{
+					"id": "q2-open-account",
+					"appliesTo": "Open a new bank account for the patient",
+					"label": "What bills or costs need to be paid from your mother's bank account?",
+					"hint": "Say what the bills are and how often you pay them.",
+					"example": "Her medical bills and day care fees every month, and her insurance every year."
+				},
+				{
+					"id": "q3-close-account",
+					"appliesTo": "Close the patient's old bank account and move the money",
+					"label": "Why do you need to close your mother's old bank account?",
+					"hint": "Write 1 to 3 short sentences. Say what you will do with the money.",
+					"example": "To move her savings into the new account, so I can pay her bills from one account."
+				},
+				{
+					"id": "q4-giro",
+					"appliesTo": "Set up GIRO and internet banking for the patient's account",
+					"label": "Why do you need GIRO and internet banking?",
+					"hint": "Say which bills you will pay this way.",
+					"example": "To pay her monthly bills on time without going to the bank."
+				}
+			],
+			"charCounter": "0 of 500 characters",
+			"errorMessage": "Your answer is too long. Shorten it to 500 characters or less.",
+			"errorMessageFigmaNodeId": "1:5571",
+			"buttons": [
+				"Help me write this",
+				"Skip for now. I will answer it later",
+				"Back",
+				"Next question"
+			],
+			"helpMeWriteThis": {
+				"figmaNodeId": "1:5567",
+				"trigger": "Press \"Help me write this\"",
+				"label": "Suggested answer. Based on what you told us in steps 1 to 3. Check that it is true before you use it. You can change any words after.",
+				"sample": "My mother, Tan Mei Ling, has dementia. She can no longer manage her money or pay her bills. Her medical report says she cannot make these decisions herself. I am her daughter and I look after her.",
+				"buttons": [
+					"Use this answer",
+					"Try again"
+				],
+				"failureMessage": "We could not write a suggestion. Try again, or write it yourself.",
+				"failureMessageStatus": "Not drawn — board's own labeling."
+			},
+			"skipBehavior": {
+				"figmaNodeId": "1:5569",
+				"description": "Goes to the next question; this one stays unanswered. How the preview shows an unanswered question is not drawn yet."
+			},
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step4-part5-your-documents",
+					"note": "\"Next question\" after Q4."
+				}
+			],
+			"back": "step4-part4-people-who-need-to-agree",
+			"screenEntry": "Reached via step4-part4-people-who-need-to-agree's \"These are correct\" button.",
+			"screenExit": "\"Next question\" advances internally through Q1-Q4, then leaves this screen after Q4; Skip is allowed on any question.",
+			"knownGaps": [
+				"Board does not draw how an unanswered (Skipped) question renders in the Step-5 preview.",
+				"Board does not draw the \"Help me write this\" failure state beyond its text; no screenshot/node for it."
+			],
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step4-part5-your-documents",
+			"id": "your-documents",
+			"figmaNodeId": "1:5573",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5573",
+			"figmaLabel": "\"Part 5 of 6 · Your documents\" — labeled directly on this node's own frame name.",
+			"stepType": "question",
+			"screenTitle": "Part 5 of 6 · Your documents",
+			"intro": "Next, your documents. iFAMS takes one file, so we will combine them for you.",
+			"type": "file-checklist",
+			"required": false,
+			"documents": [
+				{
+					"label": "Your birth certificate",
+					"note": "Shows you are her daughter",
+					"status": "Added"
+				},
+				{
+					"label": "Your mother's NRIC",
+					"status": "Added"
+				},
+				{
+					"label": "Bank statement for the first account",
+					"status": "Added"
+				},
+				{
+					"label": "Bank statement for the second account",
+					"note": "Not added yet. You can send it later.",
+					"status": "Not added",
+					"cta": "Send later"
+				},
+				{
+					"label": "Medical report",
+					"note": "Filed with the court by the doctor · valid until 22 April 2027 (to confirm)",
+					"status": "Approved"
+				}
+			],
+			"combineNote": "We will combine these into one PDF, in this order. You can preview it before you continue.",
+			"buttons": [
+				"Preview the combined file (opens the PDF)",
+				"Back",
+				"These are correct"
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step5-starts",
+					"note": "Board's own words (node 1:5575): \"'These are correct' should lead to Part 6. For now it goes straight to Step 5.\" See OQ-21 — Part 6 (Medical report) is explicitly not drawn, so this transition skips it, per the board's own stated current behavior."
+				}
+			],
+			"back": "step4-part5-why-you-need-the-orders",
+			"screenEntry": "Reached via step4-part5-why-you-need-the-orders' Continue after Q4.",
+			"screenExit": "\"These are correct\" currently skips the undrawn Part 6 (Medical report) and goes straight to Step 5, per the board's own text.",
+			"knownGaps": [
+				"OQ-21: Part 6 of 6 (Medical report) is explicitly labeled \"NOT DRAWN YET\" by the board itself (node 1:5575) — a genuine, self-declared gap, not an extraction error. The board's own interim note says Continue from this screen goes straight to Step 5 instead.",
+				"OQ-22: this screen and step4-part5-why-you-need-the-orders are both labeled \"Part 5 of 6\" on the board — a duplicate part number. Not confirmed whether this is a deliberate two-screens-one-part grouping or a board authoring slip; not inventing a resolution."
+			],
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": [
+					"OQ-21",
+					"OQ-22"
+				]
+			}
+		},
+		{
+			"stepId": "step5-starts",
+			"id": null,
+			"figmaNodeId": "1:5577",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5577",
+			"stepType": "interstitial",
+			"screenTitle": "Step 5 starts",
+			"progressLabel": "STEP 5 OF 5 · CHECK AND SUBMIT",
+			"intro": "All 6 parts are checked. Next, you see your whole application, as the court will get it.",
+			"type": "static",
+			"required": false,
+			"banner": "Medical report valid until 22 April 2027. Submit before then. You have 180 days left.",
+			"steps": [
+				{
+					"step": 1,
+					"body": "Preview your whole application. See all 6 parts in one place, as the court will get them."
+				},
+				{
+					"step": 2,
+					"body": "Edit or save a copy. Edit any part. You can also download a PDF, marked 'Draft, not yet sent'."
+				},
+				{
+					"step": 3,
+					"body": "Then submit it on iFAMS yourself. iFAMS opens with your answers. You tick the declaration and select Submit there."
+				}
+			],
+			"buttons": [
+				"Back",
+				"Preview my application"
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step5-preview-application",
+					"note": "Press \"Preview my application\"."
+				}
+			],
+			"back": "step4-part5-your-documents",
+			"screenEntry": "Reached via step4-part5-your-documents' \"These are correct\" button, per that step's own (board-stated) skip of the undrawn Part 6.",
+			"screenExit": "Single Continue button, unconditional.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step5-preview-application",
+			"id": "preview-application",
+			"figmaNodeId": "1:5579",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5579",
+			"stepType": "info",
+			"screenTitle": "Preview your application",
+			"intro": "This is your whole application, as the court will get it. Read each part. Select Edit to change anything. You can also download a PDF.",
+			"type": "static",
+			"required": false,
+			"header": "Application for a deputy order · Family Justice Courts · for Tan Mei Ling · MR 123/2026",
+			"headerStatus": "Draft, not sent yet",
+			"parts": [
+				{
+					"part": 1,
+					"label": "Application details",
+					"summary": "Number of applicants 1 (only you) · Existing court order for your mother: No"
+				},
+				{
+					"part": 2,
+					"label": "Your details",
+					"summary": "Name · Relationship: Daughter · Contact"
+				},
+				{
+					"part": 3,
+					"label": "Your mother's details",
+					"summary": "Name · Address"
+				},
+				{
+					"part": 4,
+					"label": "People who need to agree",
+					"summary": "Son David Tan · Sister Tan Mei Hua, cannot be reached · Parents: Both deceased"
+				},
+				{
+					"part": 5,
+					"label": "Why you need the orders",
+					"summary": "The person's bank accounts · 3 orders",
+					"orders": [
+						"Open a new bank account: Opens an account in the person's name that you manage.",
+						"Close the person's bank account: Closes an account in the person's name. The money moves to the person's new account.",
+						"Set up GIRO and internet banking: Lets you pay regular bills from the person's account."
+					],
+					"documents": "Your reason. Documents: Supporting-documents-Rachel-Tan.pdf; bank statement for the second account \"Not added yet · you can send it later\""
+				},
+				{
+					"part": 6,
+					"label": "Medical report",
+					"summary": "Doctor Dr Lim Wei Ming · Report number MR 123/2026, filed with the court"
+				}
+			],
+			"partNumberingNote": "This preview numbers Medical report as its own Part 6, consistent with the form having 6 parts overall — but see OQ-21/OQ-22 on how Parts 5-6 are actually drawn upstream of this screen.",
+			"editBehavior": {
+				"figmaNodeId": "1:5581",
+				"trigger": "Press \"Edit\" on a part",
+				"description": "Goes to that part in the chat, then back to the preview."
+			},
+			"downloadBehavior": {
+				"figmaNodeId": "1:5583",
+				"trigger": "Press \"Download PDF\"",
+				"description": "PDF with all 6 parts and the document list, marked \"Draft, not yet sent\"."
+			},
+			"buttons": [
+				"Download PDF",
+				"Back",
+				"Continue to submit on iFAMS"
+			],
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step6-submit-on-ifams",
+					"note": "Press \"Continue to submit on iFAMS\" → \"Opening iFAMS with your answers\"."
+				}
+			],
+			"back": "step5-starts",
+			"screenEntry": "Reached via step5-starts' \"Preview my application\" button.",
+			"screenExit": "Editing any part returns here afterward; Continue to submit on iFAMS is the only forward path.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step6-submit-on-ifams",
+			"id": null,
+			"figmaNodeId": "1:5585",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5585",
+			"figmaLabel": "A6-v2 — labeled directly on this node's own frame name.",
+			"stepType": "info",
+			"screenTitle": "\"Submit on iFAMS yourself\"",
+			"intro": "iFAMS opens beside the chat, with every part marked Completed. \"Your form is ready on iFAMS, on the right. We filled it in with your answers. The last step is yours: submit it on iFAMS.\"",
+			"type": "static",
+			"required": false,
+			"steps": [
+				{
+					"step": 1,
+					"body": "Check your answers. Scroll up on iFAMS to see all 6 parts."
+				},
+				{
+					"step": 2,
+					"body": "Read the declaration and tick the box. You will find it under Declaration."
+				},
+				{
+					"step": 3,
+					"body": "Select Submit. This sends your application to the court."
+				}
+			],
+			"warning": "After you submit, you cannot change your answers.",
+			"declaration": {
+				"legalWordingStatus": "To be confirmed with the Judiciary — board's own labeling.",
+				"text": "I declare that the information in this application, and in the documents filed with it, is true to the best of my knowledge. I understand that the Court will send this application to the Relevant Persons listed in it.",
+				"checkbox": "I have read the declaration above and I agree to it."
+			},
+			"chatButton": "Back to the preview",
+			"closeIfamsBehavior": {
+				"figmaNodeId": "1:5587",
+				"description": "\"iFAMS is closed. Open it again to check your form and submit it. Your answers are still there.\" Button: Open iFAMS."
+			},
+			"transitions": [
+				{
+					"when": {
+						"default": true
+					},
+					"next": "step7-submitted",
+					"note": "\"Submit on iFAMS\" → \"Checking iFAMS\"."
+				}
+			],
+			"back": "step5-preview-application",
+			"screenEntry": "Reached via step5-preview-application's \"Continue to submit on iFAMS\" button.",
+			"screenExit": "Submission happens on iFAMS itself (an external system), not in this chat; \"Back to the preview\" is the only in-chat navigation while iFAMS is open.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		},
+		{
+			"stepId": "step7-submitted",
+			"id": null,
+			"figmaNodeId": "1:5589",
+			"figmaUrl": "https://www.figma.com/board/y7STezTDpPOsr2AtyBMsQL/What-users-see-at-each-step?node-id=1-5589",
+			"figmaLabel": "A7-v2 — labeled directly on this node's own frame name.",
+			"stepType": "info",
+			"screenTitle": "\"You submitted your application\"",
+			"intro": "Well done. You submitted your application on iFAMS. The court has it now. You do not need to do anything else here.",
+			"type": "static",
+			"required": false,
+			"submissionNote": "Submitted on iFAMS on 21 October 2026, 2:41pm. Your application number is on iFAMS, on the right.",
+			"whatHappensNext": [
+				"The others are asked to give consent. David Tan will get an email and SMS with a link to give consent on Singpass.",
+				"You pay the filing fee. After everyone has agreed. You will see the amount on iFAMS.",
+				"The court looks at your application. It can ask for more, including at a hearing.",
+				"Send your late document. Bank statement for the second account: send it on iFAMS when you have it."
+			],
+			"button": "Download a copy (PDF)",
+			"terminalScreenNote": "This is the final screen of the board's own drawn flow — no outgoing connector beyond the Download button.",
+			"transitions": [],
+			"back": null,
+			"screenEntry": "Reached via step6-submit-on-ifams' \"Submit on iFAMS\" action.",
+			"screenExit": "Terminal screen — no Continue.",
+			"implementation": {
+				"status": "not_implemented",
+				"appRoute": null,
+				"knownDiscrepancies": []
+			}
+		}
+	]
+}

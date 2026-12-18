@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { MedicalReportPageContent } from "./medical-report-page-content";
+
+export const metadata: Metadata = {
+	title: "Medical report · DeputyAssist",
+};
+
+export default function MedicalReportPage() {
+	return <MedicalReportPageContent />;
+}

@@ -1,0 +1,8 @@
+:HL["https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap","style"]
+:HL["/ifams/css/bootstrap.min.css","style"]
+:HL["/ifams/assets/mock-BBRx_qua.css","style"]
+:HL["/ifams/css/ifams-added.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"applicant","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"ifams","h":96,"c":"$Q2"}]]
+0:{"b":"ciF2KokvrTRMC76wlNAIJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

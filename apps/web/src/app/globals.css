@@ -1,0 +1,565 @@
+/* 1. Theme tokens — must come first. */
+@import "@govtechsg/sgds-web-component/themes/day.css";
+
+/* 2. Foundation styles (typography, headings, body) */
+@import "@govtechsg/sgds-web-component/css/sgds.css";
+
+/* 3. Box-sizing reset for our own light-DOM elements. SGDS web components
+   already reset this inside their shadow DOM, but plain wrapper <div>s we
+   write (tiles, cards, drawers) default to content-box, so width: 100% plus
+   padding/border pushes them past their container — this fixes that. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* Brand purple. SGDS's default primary (600 #6b4feb, 700 #523abc) renders
+   visibly lighter than the Figma file, so the whole product-primary scale is
+   overridden (repo QA #2). 100, 200, 600 and 700 are the Figma variables
+   (primary/surface-muted #efedfe, badge primary border #e2dcfc,
+   primary/color-default #5735df, primary/surface-emphasis #4d34bf); 300–500
+   are blended between 200 and 600, and 800–900 follow SGDS's own ramp below
+   700, so hover and muted states stay in step.
+   Focus rings use the brand purple too, not SGDS default blue (colour rule,
+   15 Oct; repo QA #3). #5735df on white is 6.9:1, above the 3:1 WCAG 1.4.11
+   needs. */
+:root {
+	--sgds-product-primary-100: #efedfe;
+	--sgds-product-primary-200: #e2dcfc;
+	--sgds-product-primary-300: #bfb5f7;
+	--sgds-product-primary-400: #9b8ef0;
+	--sgds-product-primary-500: #7766e8;
+	--sgds-product-primary-600: #5735df;
+	--sgds-product-primary-700: #4d34bf;
+	--sgds-product-primary-800: #38278c;
+	--sgds-product-primary-900: #261c63;
+	--sgds-outline-focus: var(--sgds-border-width-2) solid
+		var(--sgds-product-primary-600);
+	/* Figma variable colour/brand/100: the very light purple panel on S05-v3
+     part 2 ("Which application do you want to make?"). Lighter than
+     primary-surface-muted (#efedfe), which SGDS has no token for. */
+	--da-colour-brand-100: #faf8fd;
+}
+
+/* 4. App shell content wrapper — see Task 6 */
+.app-shell-content {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+/* 5. Chat motion (ported from the Lovable prototype). A reply shows typing
+   dots, then fades in; what sits under it fades up after. Turned off for
+   people who ask for reduced motion. */
+@keyframes da-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.da-fade-in {
+	animation: da-fade-up 240ms ease-out backwards;
+}
+@keyframes da-typing-dot {
+	0%,
+	80%,
+	100% {
+		opacity: 0.25;
+	}
+	40% {
+		opacity: 1;
+	}
+}
+.da-typing span {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--sgds-color-subtle);
+	animation: da-typing-dot 1s infinite ease-in-out;
+}
+.da-typing span:nth-child(2) {
+	animation-delay: 0.15s;
+}
+.da-typing span:nth-child(3) {
+	animation-delay: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+	.da-fade-in,
+	.da-typing span {
+		animation: none;
+	}
+}
+
+/* 6. Card swipe between questions (Lovable "Stepper cards: swipe between
+   cards"). Continue swipes left, Back swipes right; the next card slides in
+   from the other side. */
+:root {
+	--swipe-x: 32px;
+	--swipe-out-dur: 120ms;
+	--swipe-in-dur: 200ms;
+	--ease-enter: cubic-bezier(0, 0, 0.2, 1);
+	--ease-exit: cubic-bezier(0.4, 0, 1, 1);
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes da-swipe-out-l {
+	to {
+		opacity: 0;
+		transform: translateX(calc(-1 * var(--swipe-x)));
+	}
+}
+@keyframes da-swipe-out-r {
+	to {
+		opacity: 0;
+		transform: translateX(var(--swipe-x));
+	}
+}
+@keyframes da-swipe-in-r {
+	from {
+		opacity: 0;
+		transform: translateX(var(--swipe-x));
+	}
+}
+@keyframes da-swipe-in-l {
+	from {
+		opacity: 0;
+		transform: translateX(calc(-1 * var(--swipe-x)));
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.da-swipe-out-l {
+		animation: da-swipe-out-l var(--swipe-out-dur) var(--ease-exit) both;
+	}
+	.da-swipe-out-r {
+		animation: da-swipe-out-r var(--swipe-out-dur) var(--ease-exit) both;
+	}
+	.da-swipe-in-r {
+		animation: da-swipe-in-r var(--swipe-in-dur) var(--ease-enter) backwards;
+	}
+	.da-swipe-in-l {
+		animation: da-swipe-in-l var(--swipe-in-dur) var(--ease-enter) backwards;
+	}
+}
+
+/* 7. Option tiles and buttons (Lovable "Motion pass 2"). Picking a tile
+   eases its border and highlight in over 120ms; buttons press in slightly. */
+@media (prefers-reduced-motion: no-preference) {
+	.da-tile {
+		transition:
+			border-color 120ms linear,
+			box-shadow 120ms linear,
+			background-color 120ms linear;
+	}
+	sgds-button {
+		transition: transform 120ms var(--ease-standard);
+	}
+	sgds-button:not([disabled]):active {
+		transform: scale(0.97);
+	}
+}
+
+/* SGDS reboot.css adds an "opens in new tab" icon after every
+   a[target="_blank"]. Some Figma links in Get the medical report have no
+   icon (e.g. "See an example of Form 61", file preview links, the Form 61
+   download link); this class turns it off for those. */
+a.da-no-external-icon::after {
+	display: none;
+}
+
+/* Left panel page links (SidebarNav). Matches the SGDS Sidebar item hover,
+   with the brand focus ring for keyboard users. */
+.da-sidebar-nav-item:hover {
+	background-color: var(--sgds-bg-translucent-subtle);
+}
+.da-sidebar-nav-item:focus-visible {
+	outline: var(--sgds-outline-focus);
+	outline-offset: 0;
+}
+
+/* Finished steps and sub-steps in the left nav are links. They look like the
+   plain text; on hover (Figma "Done hover") the label turns dark purple, with
+   no underline and no box, like an SGDS link. The step number circle fills
+   purple while its title is hovered. Brand focus ring for keyboard users. */
+.da-path-link {
+	color: inherit;
+	text-decoration: none;
+}
+.da-path-link:hover .da-path-link-label {
+	color: var(--sgds-primary-color-emphasis);
+}
+.da-path-step:has(.da-path-link:hover) .da-step-marker-done {
+	background-color: var(
+		--sgds-stepper-hover-bg,
+		var(--sgds-primary-color-emphasis)
+	) !important;
+	border-color: var(--sgds-primary-border-color-emphasis) !important;
+	color: var(--sgds-color-fixed-light, white) !important;
+}
+.da-path-link:focus-visible {
+	outline: var(--sgds-outline-focus);
+	outline-offset: 2px;
+}
+
+/* Previous stage (Figma Stage, State=Previous / Previous hover / Previous
+   selected): a finished stage is quieter. Title, caret and description turn
+   color-subtle; hover fills the header grey; selected fills it soft purple
+   with a 4px purple bar on the left. The header's bottom border shows only
+   while the stage is open, so there is a single line above the badge. */
+/* Left-nav stages are square: no corner radius on the header, including the
+   hover and selected fills. SGDS rounds the first and last accordion items
+   with --sgds-surface-border-radius, so zero it for these items. */
+sgds-accordion-item.da-stage {
+	--sgds-surface-border-radius: 0;
+	border-radius: 0;
+}
+sgds-accordion-item.da-stage-previous {
+	--sgds-color-default: var(--sgds-color-subtle);
+}
+/* Hover and selected fill only the header row (SGDS paints the header
+   button, so we set its colour tokens, not the whole item). */
+sgds-accordion-item.da-stage-previous:hover {
+	--sgds-color-default: var(--sgds-gray-1000);
+	--sgds-bg-translucent-subtle: var(--sgds-neutral-surface-muted);
+}
+sgds-accordion-item.da-stage-previous.da-stage-selected {
+	--sgds-color-default: var(--sgds-primary-color-default);
+	--sgds-bg-translucent-subtle: transparent;
+	background:
+		linear-gradient(
+			var(--sgds-primary-border-color-default),
+			var(--sgds-primary-border-color-default)
+		)
+		left top / 4px 56px no-repeat,
+		linear-gradient(
+			var(--sgds-primary-surface-muted),
+			var(--sgds-primary-surface-muted)
+		)
+		left top / 100% 56px no-repeat;
+}
+.da-stage-previous .da-stage-description {
+	color: var(--sgds-color-subtle) !important;
+}
+
+/* 8. Left nav expand / collapse (components/check-if-it-fits/left-nav.tsx).
+   The frame eases between 72px and 288px; the new panel fades in just after
+   the frame starts moving, so text never squashes while it resizes. */
+:root {
+	--left-nav-dur: 240ms;
+}
+@keyframes da-left-nav-content-in {
+	from {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.da-left-nav {
+		transition: width var(--left-nav-dur) var(--ease-standard);
+	}
+	.da-left-nav-content {
+		animation: da-left-nav-content-in 160ms var(--ease-enter) 80ms backwards;
+	}
+}
+
+/* 9. "Show N more" accordion (components/check-if-it-fits/tile-options.tsx).
+   The extra tiles open and close with an eased height, and the chevron turns
+   over 150ms, the same as the chevron on the select field (fields.tsx).
+   Closed tiles turn invisible only after the close finishes, so they fade out
+   while the height shrinks. */
+:root {
+	--collapse-dur: 240ms;
+}
+.da-collapse {
+	display: grid;
+	grid-template-rows: 0fr;
+	visibility: hidden;
+}
+.da-collapse[data-open="true"] {
+	grid-template-rows: 1fr;
+	visibility: visible;
+}
+.da-collapse-inner {
+	min-height: 0;
+	overflow: hidden;
+}
+.da-chevron[data-open="true"] {
+	transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.da-collapse {
+		transition:
+			grid-template-rows var(--collapse-dur) var(--ease-standard),
+			visibility 0s linear var(--collapse-dur);
+	}
+	.da-collapse[data-open="true"] {
+		transition:
+			grid-template-rows var(--collapse-dur) var(--ease-standard),
+			visibility 0s linear 0s;
+	}
+	.da-collapse-inner {
+		opacity: 0;
+		transition: opacity 160ms var(--ease-exit);
+	}
+	.da-collapse[data-open="true"] .da-collapse-inner {
+		opacity: 1;
+		transition: opacity 200ms var(--ease-enter) 40ms;
+	}
+	.da-chevron {
+		transition: transform 150ms ease;
+	}
+}
+
+/* 10. Left nav step easing (lib/motion/step-move.ts; Figma "Interaction ·
+   Left nav step easing (30 Nov 2026)"). While the motion is getting ready,
+   the new Current circle and its sub-steps are hidden, so the end state never
+   flashes first. The moving circle matches the Current marker and carries
+   the new step's number (30 Nov fix: no blank circle). Sub-step easing hides
+   the new "You are here" marker and status the same way while the copy
+   slides. step-move.ts never sets either attribute under reduced motion. */
+.da-left-nav[data-step-move] [data-step-marker][data-state="current"] {
+	visibility: hidden;
+}
+.da-left-nav[data-step-move] .da-substeps-current {
+	height: 0;
+	overflow: hidden;
+}
+.da-step-move-circle {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	width: 32px;
+	height: 32px;
+	border-radius: 999px;
+	background-color: var(--sgds-primary-color-default);
+	box-shadow:
+		0 0 0 2px var(--sgds-primary-surface-muted),
+		0 0 0 4px var(--sgds-primary-color-default);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 600;
+	color: var(--sgds-color-fixed-light, white);
+	pointer-events: none;
+	will-change: transform;
+}
+.da-left-nav[data-substep-move] [data-substep-marker][data-state="current"] {
+	visibility: hidden;
+}
+.da-left-nav[data-substep-move] li[aria-current] [data-substep-status] {
+	opacity: 0;
+}
+.da-substep-move-marker {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	pointer-events: none;
+	will-change: transform;
+}
+
+/* 11. Tab switch (lib/motion/tab-slide.ts; Figma Motion table S04-9 / S08b).
+   The new panel slides 32px in from the side of the picked tab and fades
+   in, 250ms ease-standard. */
+@media (prefers-reduced-motion: no-preference) {
+	.da-tab-in-r {
+		animation: da-swipe-in-r 250ms var(--ease-standard) backwards;
+	}
+	.da-tab-in-l {
+		animation: da-swipe-in-l 250ms var(--ease-standard) backwards;
+	}
+}
+
+/* 12. Content that appears after a choice (components/check-if-it-fits/
+   expand-in.tsx) and card swaps (Figma Motion tables: Orders, Family
+   consent, Documents and waiting). Height + fade 200ms ease-out on mount;
+   fades of 200ms / 120ms for swapped cards and new rows. */
+.da-expand-in {
+	display: grid;
+	grid-template-rows: 1fr;
+}
+.da-expand-in-inner {
+	min-height: 0;
+}
+@keyframes da-expand {
+	from {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+}
+@keyframes da-expand-clip {
+	from,
+	99% {
+		overflow: hidden;
+	}
+}
+@keyframes da-fade {
+	from {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.da-expand-in {
+		animation: da-expand 200ms ease-out;
+	}
+	.da-expand-in-inner {
+		animation: da-expand-clip 200ms;
+	}
+	.da-fade-200 {
+		animation: da-fade 200ms ease-out backwards;
+	}
+	.da-fade-120 {
+		animation: da-fade 120ms ease-out backwards;
+	}
+}
+
+/* ---------------------------------------------------------------- */
+/* Option B2 (A/B test, version B)                                   */
+/* ---------------------------------------------------------------- */
+
+/* "2. Prepare four things" Hide / Show toggle: ghost brand button,
+   152 x 40, 14px label, chevron 20px (Figma "Toggle"). Hover colour 120ms
+   linear; no press scale (handover row 2). */
+.b2-ghost-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	width: 100%;
+	height: 40px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--sgds-btn-ghost-brand-color, var(--sgds-primary-color-default));
+	font: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	cursor: pointer;
+	transition: background-color 120ms linear;
+}
+.b2-ghost-toggle:hover {
+	background-color: var(--sgds-bg-translucent-subtle, rgba(14, 14, 14, 0.04));
+}
+.b2-ghost-toggle:focus-visible {
+	outline: var(--sgds-outline-focus, 2px solid #5735df);
+	outline-offset: var(--sgds-outline-offset-focus, 2px);
+}
+
+/* Buttons: press scale 0.98 (handover row 10). */
+@media (prefers-reduced-motion: no-preference) {
+	.b2-root sgds-button:not([variant="ghost"]):active {
+		transform: scale(0.98);
+	}
+}
+
+.b2-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Chat button: pill (999px radius), 48px high (Figma "DA guided / Chat button"). */
+.b2-chat-button {
+	--sgds-interactive-border-radius: 999px;
+}
+
+.b2-chat-close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--sgds-color-default);
+	cursor: pointer;
+	transition: background-color 120ms linear;
+}
+.b2-chat-close:hover,
+.b2-chat-help:hover {
+	background-color: var(--sgds-bg-translucent-subtle, rgba(14, 14, 14, 0.04));
+}
+.b2-chat-close:focus-visible,
+.b2-chat-help:focus-visible,
+.b2-composer-send:focus-visible {
+	outline: var(--sgds-outline-focus, 2px solid #5735df);
+	outline-offset: var(--sgds-outline-offset-focus, 2px);
+}
+
+/* "Get help from a person": link style with life-buoy icon (Figma "Link"). */
+.b2-chat-help {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	align-self: flex-start;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: var(--sgds-primary-color-default);
+	font: inherit;
+	font-size: 16px;
+	line-height: 24px;
+	cursor: pointer;
+}
+
+/* Composer: 56px pill, 1px default border, 40px round Send (Figma "Composer"). */
+.b2-composer {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 56px;
+	padding: 7px 8px 7px 20px;
+	box-sizing: border-box;
+	border: 1px solid var(--sgds-border-color-default);
+	border-radius: 28px;
+	background: var(--sgds-surface-default);
+}
+.b2-composer input {
+	flex: 1 0 0;
+	min-width: 0;
+	border: 0;
+	outline: none;
+	background: transparent;
+	font: inherit;
+	font-size: 16px;
+	line-height: 24px;
+	color: var(--sgds-color-default);
+}
+.b2-composer input::placeholder {
+	color: var(--sgds-color-subtle);
+}
+.b2-composer:focus-within {
+	outline: var(--sgds-outline-focus, 2px solid #5735df);
+	outline-offset: 2px;
+}
+.b2-composer-send {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	flex-shrink: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--sgds-btn-primary-brand-default-bg, var(--sgds-primary-color-default));
+	color: var(--sgds-color-fixed-light, #fff);
+	cursor: pointer;
+}
+.b2-composer-send:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}

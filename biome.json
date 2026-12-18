@@ -1,0 +1,47 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"files": {
+		"includes": [
+			"apps/**",
+			"packages/**",
+			"package.json",
+			"biome.json",
+			"pnpm-workspace.yaml",
+			".gitignore",
+			"!**/.next",
+			"!**/.next-*",
+			"!**/dist",
+			"!**/out",
+			"!**/node_modules"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"useEditorconfig": true
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"a11y": "on"
+		}
+	},
+	"overrides": [
+		{
+			"includes": [
+				"apps/web/src/components/ifams/markup/**",
+				"apps/web/src/components/ifams/ifams-submitted-page.tsx"
+			],
+			"linter": {
+				"rules": {
+					"a11y": "off",
+					"style": "off",
+					"suspicious": "off",
+					"performance": "off",
+					"complexity": "off",
+					"correctness": "off"
+				}
+			}
+		}
+	]
+}

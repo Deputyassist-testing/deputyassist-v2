@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,88935,t=>{"use strict";var n=t.i(18879),o=t.i(18918);t.s(["BankAccountsPageContent",0,function(){return(0,n.jsx)(o.TopicPageContent,{slug:"bank-accounts"})}])}]);

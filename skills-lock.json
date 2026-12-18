@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "skills": {
+    "sgds-blocks": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-blocks/SKILL.md",
+      "computedHash": "40299e9498d9ab47d9c326bf69f2304976f7cdc0643fe265a2c179668478450a"
+    },
+    "sgds-components": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-components/SKILL.md",
+      "computedHash": "f5427aba907fd5236b380ebf61ba227ba104eb79ab4312ebe6de71e339fdfd46"
+    },
+    "sgds-data-visualisation": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-data-visualisation/SKILL.md",
+      "computedHash": "6fb57891744a4424aea46d23bb0d77c5bb8fbee485bfa8f0bb73de8fd4cb41b6"
+    },
+    "sgds-forms": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-forms/SKILL.md",
+      "computedHash": "7a8993657fd184a87873f4a108430dafae405488fba5527b99e56b167b97b564"
+    },
+    "sgds-getting-started": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-getting-started/SKILL.md",
+      "computedHash": "9829132f73ab9958058bf855a9c7453823966e62114bb19f03f0208e9547c16c"
+    },
+    "sgds-layouts": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-layouts/SKILL.md",
+      "computedHash": "67f1d10b27f4ab5d5ae5aea0cb9b937e3cf89191047cf9359c357ab07d8c236d"
+    },
+    "sgds-migration": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-migration/SKILL.md",
+      "computedHash": "2a39c6d05f1b9d69044648cb9ca8a003000583d36c45daf127df6275fff65dd0"
+    },
+    "sgds-patterns": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-patterns/SKILL.md",
+      "computedHash": "0131611da6f84a807eb7629854b541abc0e26885e93a0001ea8784f718fdfb14"
+    },
+    "sgds-templates": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-templates/SKILL.md",
+      "computedHash": "82b5c6c5b702d74ff7b0344b42fc0259688b6b5ac05a46e756ebe41cf152188c"
+    },
+    "sgds-theming": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-theming/SKILL.md",
+      "computedHash": "9372b7f970892dd8d5384394dd0e69d536bf1ee3e6571f0f4d60de641d5d7fc2"
+    },
+    "sgds-workflow": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-workflow/SKILL.md",
+      "computedHash": "5bae858040892e4399d46cd4629663c2b3916a231a5fd183b33635da11ad2512"
+    },
+    "sgds-writing": {
+      "source": "GovTechSG/sgds-web-component",
+      "sourceType": "github",
+      "skillPath": "skills/sgds-writing/SKILL.md",
+      "computedHash": "f05610e5b73415ac3ff6197fcc51f7b0398a96b3d569f7e9ccc9236eb6c6f1a3"
+    }
+  }
+}
