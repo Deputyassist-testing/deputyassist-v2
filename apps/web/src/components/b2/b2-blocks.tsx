@@ -250,6 +250,64 @@ function useB2AccordionMotion() {
 	}, []);
 }
 
+/*
+ * Header hover eases in and out (Jes, 19 Dec). The header button sits inside
+ * the SGDS accordion item's shadow root and has no part to style, so a small
+ * stylesheet is added to that shadow root. Colour change only, 120ms linear,
+ * per the motion tokens. Reduced motion: no transition.
+ */
+const ACCORDION_HOVER_CSS = `
+@media (prefers-reduced-motion: no-preference) {
+	.accordion-btn {
+		transition: background-color 120ms linear,
+			border-bottom-left-radius 0s, border-bottom-right-radius 0s !important;
+	}
+	/* Keep SGDS's own corner timing on the closed header. */
+	.accordion-btn.collapsed {
+		transition: background-color 120ms linear,
+			border-bottom-left-radius 0s var(--sgds-motion-duration-standard),
+			border-bottom-right-radius 0s var(--sgds-motion-duration-standard) !important;
+	}
+}`;
+let accordionHoverSheet: CSSStyleSheet | null = null;
+
+function addHoverEasing(item: Element | null) {
+	const root = item?.shadowRoot;
+	if (!root || typeof CSSStyleSheet === "undefined") return;
+	if (!accordionHoverSheet) {
+		accordionHoverSheet = new CSSStyleSheet();
+		accordionHoverSheet.replaceSync(ACCORDION_HOVER_CSS);
+	}
+	if (!root.adoptedStyleSheets.includes(accordionHoverSheet)) {
+		root.adoptedStyleSheets = [...root.adoptedStyleSheets, accordionHoverSheet];
+	}
+}
+
+/**
+ * When an accordion opens and its content runs below the screen (for example
+ * the list of public hospitals), scroll so the opened accordion sits just
+ * under the sticky top bar. Nothing moves if the content already fits.
+ * Focus stays on the header.
+ */
+const TOP_BAR_HEIGHT = 72;
+const SCROLL_GAP = 16;
+
+function scrollOpenedIntoView(item: HTMLElement) {
+	const rect = item.getBoundingClientRect();
+	if (rect.bottom <= window.innerHeight) return;
+	const top = TOP_BAR_HEIGHT + SCROLL_GAP;
+	// Move just enough to show it all, but never push the header under the top bar.
+	const by = Math.min(
+		rect.bottom - window.innerHeight + SCROLL_GAP,
+		rect.top - top,
+	);
+	if (by <= 0) return;
+	window.scrollBy({
+		top: by,
+		behavior: prefersReducedMotion() ? "auto" : "smooth",
+	});
+}
+
 export function MoreHelpAccordion({
 	title,
 	children,
@@ -258,18 +316,45 @@ export function MoreHelpAccordion({
 	children: ReactNode;
 }) {
 	useB2AccordionMotion();
+	const wrap = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const el = wrap.current;
+		if (!el) return;
+		let tries = 0;
+		// The SGDS item loads client-side; wait for its shadow root.
+		const timer = window.setInterval(() => {
+			const item = el.querySelector("sgds-accordion-item");
+			if (item?.shadowRoot || tries++ > 40) {
+				window.clearInterval(timer);
+				addHoverEasing(item);
+			}
+		}, 50);
+		const onShown = (event: Event) => {
+			const item = event.target as HTMLElement;
+			if (item.tagName.toLowerCase() === "sgds-accordion-item") {
+				scrollOpenedIntoView(item);
+			}
+		};
+		el.addEventListener("sgds-after-show", onShown);
+		return () => {
+			window.clearInterval(timer);
+			el.removeEventListener("sgds-after-show", onShown);
+		};
+	}, []);
 	return (
-		<SgdsAccordion density="compact" variant="border">
-			<SgdsAccordionItem last-of-type="" ariaLabel={title}>
-				<div slot="header">{title}</div>
-				<div
-					slot="content"
-					style={{ display: "flex", flexDirection: "column", gap: "16px" }}
-				>
-					{children}
-				</div>
-			</SgdsAccordionItem>
-		</SgdsAccordion>
+		<div ref={wrap}>
+			<SgdsAccordion density="compact" variant="border">
+				<SgdsAccordionItem last-of-type="" ariaLabel={title}>
+					<div slot="header">{title}</div>
+					<div
+						slot="content"
+						style={{ display: "flex", flexDirection: "column", gap: "16px" }}
+					>
+						{children}
+					</div>
+				</SgdsAccordionItem>
+			</SgdsAccordion>
+		</div>
 	);
 }
 

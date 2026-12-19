@@ -1634,3 +1634,16 @@ Asked for by Jes: moving between parts no longer reloads the whole page. Only th
 
 ### Not related, seen while checking
 - At 375px wide the B2 top bar buttons run past the screen edge (page is 582px wide), so phones get a sideways scroll. This was there before the swipe.
+
+## 19 Dec 2026 · Option B2: fixes from Jes's review of the live link
+
+Asked for by Jes (not drawn in Figma):
+- **Top bar is sticky.** It stays at the top of the screen while the page scrolls (`position: sticky`, z-index 10, under the Ask chat). The masthead above it scrolls away.
+- **"Your application" hover.** Text turns purple and a light purple bar (product-primary-300, 4px) shows underneath. Colour 120ms linear, bar 200ms `--ease-standard`. Same look on keyboard focus, plus the focus ring. On the current page the bar is full purple; hover darkens it. Code: `.b2-nav-link` in `app/globals.css`.
+- **Accordion header hover eases** in and out (background 120ms linear). SGDS has no part for the header, so a small stylesheet is added to each item's shadow root (`MoreHelpAccordion` in `components/b2/b2-blocks.tsx`). The real build should do this through SGDS tokens if SGDS adds one.
+- **Opening a long accordion scrolls to it.** After it opens, if the content runs below the screen, the page scrolls just enough to show it all, without pushing the header under the top bar. Smooth scroll; instant with reduced motion. Focus stays on the header.
+- **Links are purple.** SGDS links rendered blue (#0269d0). All links on the B2 screens now use the brand purple (`--sgds-link-color-default`), e.g. "Update what the doctor said" on Check the status and "How to file a simplified deputyship application" on Part 4.
+
+### Designer to update Figma
+- DA guided / Top bar: add a hover state for "Your application" (purple text, light purple bar) and note that the bar is sticky.
+- Accordion: note the hover easing and the scroll-on-open behaviour in the interaction handover (5360:10636).

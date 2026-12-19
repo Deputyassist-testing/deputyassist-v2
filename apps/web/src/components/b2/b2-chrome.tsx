@@ -183,6 +183,11 @@ export function B2TopBar() {
 	return (
 		<header
 			style={{
+				// Sticky: the top bar stays at the top of the screen while the page
+				// scrolls (Jes, 19 Dec). Below the Ask chat (z-index 20 and 30).
+				position: "sticky",
+				top: 0,
+				zIndex: 10,
 				display: "flex",
 				alignItems: "center",
 				justifyContent: "center",
@@ -234,30 +239,14 @@ export function B2TopBar() {
 							Deputyship helper
 						</span>
 					</Link>
+					{/* Hover and focus styles: .b2-nav-link in globals.css */}
 					<Link
 						href={B2_ROUTES.home}
+						className="b2-nav-link"
 						aria-current={onHome ? "page" : undefined}
 						onClick={(event) => {
 							event.preventDefault();
 							navigate(B2_ROUTES.home, "home");
-						}}
-						style={{
-							display: "flex",
-							alignItems: "center",
-							gap: "8px",
-							height: "72px",
-							padding: "10px 16px",
-							boxSizing: "border-box",
-							textDecoration: "none",
-							fontSize: "16px",
-							lineHeight: "24px",
-							fontWeight: 600,
-							color: onHome
-								? "var(--sgds-primary-color-default)"
-								: "var(--sgds-color-default)",
-							borderBottom: onHome
-								? "4px solid var(--sgds-primary-color-default)"
-								: "4px solid transparent",
 						}}
 					>
 						<SgdsIcon name="house" size="md" />
