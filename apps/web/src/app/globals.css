@@ -639,3 +639,18 @@ sgds-accordion-item.da-stage-previous.da-stage-selected {
 			border-color 200ms cubic-bezier(0.2, 0, 0, 1);
 	}
 }
+
+/* "Cannot start yet" tag with a tooltip: a plain button around the badge, so
+   it can take keyboard focus. No box, no hover fill; focus ring only. */
+.b2-tag-hint {
+	display: inline-flex;
+	padding: 0;
+	border: 0;
+	background: none;
+	border-radius: 999px;
+	cursor: default;
+}
+.b2-tag-hint:focus-visible {
+	outline: var(--sgds-outline-focus);
+	outline-offset: 2px;
+}

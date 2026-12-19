@@ -11,7 +11,9 @@ import {
 	SgdsButton,
 	SgdsDivider,
 	SgdsIcon,
+	SgdsTooltip,
 } from "../../lib/sgds/dynamic-components";
+import { patchTooltip } from "../check-if-it-fits/glossary-term";
 import { InfoIcon } from "../check-if-it-fits/info-icon";
 import { type B2_ROUTES, useB2Navigate } from "./b2-chrome";
 
@@ -408,12 +410,33 @@ export type StatusTone = "success" | "warning" | "primary" | "neutral";
 export function StatusTag({
 	label,
 	tone,
+	hint,
 }: {
 	label: string;
 	tone: StatusTone;
+	/**
+	 * Optional one-sentence tooltip (Jes, 19 Dec: "Cannot start yet"). The tag
+	 * becomes a plain button so keyboard users can reach the tooltip too.
+	 */
+	hint?: string;
 }) {
+	const hostRef = useRef<HTMLSpanElement>(null);
+	useEffect(() => {
+		if (!hint) return;
+		const host = hostRef.current;
+		void patchTooltip(host);
+		const observer = new MutationObserver(() => void patchTooltip(host));
+		if (host) observer.observe(host, { childList: true, subtree: true });
+		return () => observer.disconnect();
+	}, [hint]);
+	const badge = (
+		<SgdsBadge variant={tone} outlined>
+			{label}
+		</SgdsBadge>
+	);
 	return (
 		<span
+			ref={hostRef}
 			style={{
 				display: "flex",
 				alignItems: "center",
@@ -421,9 +444,18 @@ export function StatusTag({
 				flexShrink: 0,
 			}}
 		>
-			<SgdsBadge variant={tone} outlined>
-				{label}
-			</SgdsBadge>
+			{hint ? (
+				<SgdsTooltip content={hint} placement="top" trigger="hover focus">
+					<button type="button" className="b2-tag-hint">
+						{badge}
+						{/* SGDS does not link the tooltip to the button, so screen
+						    readers get the hint as hidden text. */}
+						<span className="b2-sr-only">. {hint}</span>
+					</button>
+				</SgdsTooltip>
+			) : (
+				badge
+			)}
 		</span>
 	);
 }
@@ -517,6 +549,7 @@ export function ListRow({
 	tone,
 	action,
 	onAction,
+	statusHint,
 }: {
 	title: string;
 	detail?: string;
@@ -524,11 +557,13 @@ export function ListRow({
 	tone: StatusTone;
 	action?: string;
 	onAction?: () => void;
+	/** Tooltip on the status tag. */
+	statusHint?: string;
 }) {
 	return (
 		<div style={rowStyle(16)}>
 			<RowText title={title} detail={detail} weight={600} />
-			<StatusTag label={status} tone={tone} />
+			<StatusTag label={status} tone={tone} hint={statusHint} />
 			<RowAction label={action} onClick={onAction} title={title} />
 		</div>
 	);

@@ -67,6 +67,10 @@ function StageHeading({
 	);
 }
 
+/** Tooltip on the "Cannot start yet" tags for steps 3 and 4 (Jes, 19 Dec). */
+const CANNOT_START_HINT =
+	"You can start this step after you complete steps 1 and 2.";
+
 export default function YourApplicationPage() {
 	const { ready, doctorWillFile } = useB2();
 	const navigate = useB2Navigate();
@@ -129,7 +133,7 @@ export default function YourApplicationPage() {
 							color: "var(--sgds-color-subtle)",
 						}}
 					>
-						For Tan Mei Ling.
+						Deputyship application for your mother, Tan Mei Ling.
 					</p>
 				</div>
 
@@ -290,12 +294,14 @@ export default function YourApplicationPage() {
 									title="3. Fill in the form"
 									detail="Check each of the six parts of the court’s form."
 									status="Cannot start yet"
+									statusHint={CANNOT_START_HINT}
 									tone="neutral"
 								/>
 								<ListRow
 									title="4. Check and submit"
 									detail="Preview your application, then submit it on iFAMS."
 									status="Cannot start yet"
+									statusHint={CANNOT_START_HINT}
 									tone="neutral"
 								/>
 							</div>

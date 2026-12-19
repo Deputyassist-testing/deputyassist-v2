@@ -1653,3 +1653,14 @@ Asked for by Jes (not drawn in Figma):
 
 Asked for by Jes: the "Ask Deputyship helper" button stays fixed 32px from the bottom-right corner while you scroll, but when the footer comes into view it stops 32px above the footer and moves up with it. The chat window opens from the same spot and keeps clear of the sticky top bar (16px gap). This matches handover row 4 ("32px above the footer"), so no Figma change is needed.
 - Code: `useBottomAboveFooter` in `components/b2/b2-chat.tsx` (updates on scroll, resize and page-height changes).
+
+## 19 Dec 2026 · Option B2: "Cannot start yet" tooltip and Your application description
+
+Asked for by Jes (copy checked against the SGDS writing guide):
+- **"Cannot start yet" tags** (steps 3 and 4 on Your application) now have a tooltip on hover and keyboard focus: "You can start this step after you complete steps 1 and 2." The tag sits in a plain button so keyboard users can reach it (focus ring, no hover fill). SGDS does not link the tooltip text to the button, so the same text is in hidden screen-reader text. Uses the glossary tooltip fixes (fade, no flicker). This updates handover row 7 ("tags cannot be focused, no hover") for these two tags.
+- **Your application description:** "For Tan Mei Ling." → "Deputyship application for your mother, Tan Mei Ling."
+- Guess for the dev: in the real product, "your mother" comes from the "How are you related to the patient?" answer in Check if it fits. The test uses the fictional case, so it is fixed text here.
+
+### Designer to update Figma
+- Your application (all B2 Home frames): "For Tan Mei Ling." → "Deputyship application for your mother, Tan Mei Ling."
+- "Cannot start yet" tags: add the tooltip state, "You can start this step after you complete steps 1 and 2." Update handover row 7.

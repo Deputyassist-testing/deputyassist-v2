@@ -57,7 +57,7 @@ function bubbleFix(): CSSStyleSheet | null {
 	return bubbleSheet;
 }
 
-async function patchTooltip(host: HTMLElement | null) {
+export async function patchTooltip(host: HTMLElement | null) {
 	const sheet = bubbleFix();
 	if (!host || !sheet) return;
 	await customElements.whenDefined("sgds-tooltip");
