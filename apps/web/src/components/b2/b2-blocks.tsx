@@ -55,11 +55,10 @@ export function GuideHeading({
 				{caption}
 			</p>
 			<h1
+				className="b2-h1"
 				tabIndex={-1}
 				style={{
 					margin: 0,
-					fontSize: "32px",
-					lineHeight: "40px",
 					fontWeight: 700,
 					letterSpacing: "-0.4px",
 					color: "var(--sgds-color-default)",

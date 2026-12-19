@@ -1680,3 +1680,8 @@ Asked for by Jes (option chosen from Mobbin references: skeleton in the main con
 - SGDS `sheen` shimmer; off with reduced motion. Screen readers hear "Loading" once (role=status); Main has aria-busy while it shows. The real page then swipes in as before.
 - Preview: real page changes are too fast to see it. Open any B2 page with `?slowload=1` to hold page changes for 1.5s (kept for the browser tab); `?slowload=0` turns it off. This switch is for the team only, not for participants.
 - Code: `components/b2/b2-loading.tsx`, and `B2Main` / `useB2Navigate` in `components/b2/b2-chrome.tsx`; new `SgdsSkeleton` wrapper in `lib/sgds/dynamic-components.ts`.
+
+## 19 Dec 2026 · Option B2: page titles use SGDS heading-xl
+
+After checking against the SGDS H1 pattern (Jes): every B2 page title (Your application, Parts 1 to 4, What happens next, Check the status, File it yourself parts, Saved, Not in this test) uses heading-xl, which steps with the screen like SGDS themes/responsive.css: 32/40 below 1024px, 36/44 from 1024px, 40/48 from 1440px. Part titles were 32/40 (heading-lg) before. Code: `.b2-h1` in `app/globals.css`. Figma: the 14 part titles now use the "heading/xl-bold" text style; the mobile frames use the Responsive collection's Mobile mode, so they show 32/40.
+- The B2 app does not import SGDS `themes/responsive.css` (it would also resize other components at 1024–1439px), so only page titles step for now. The real build should decide whether to load it.

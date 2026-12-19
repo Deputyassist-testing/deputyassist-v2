@@ -654,3 +654,23 @@ sgds-accordion-item.da-stage-previous.da-stage-selected {
 	outline: var(--sgds-outline-focus);
 	outline-offset: 2px;
 }
+
+/* Page titles on B2 (Your application and every part page) use SGDS
+   heading-xl, which steps with the screen like themes/responsive.css:
+   32/40 below 1024px, 36/44 from 1024px, 40/48 from 1440px (Jes, 19 Dec). */
+.b2-h1 {
+	font-size: 32px;
+	line-height: 40px;
+}
+@media screen and (min-width: 1024px) {
+	.b2-h1 {
+		font-size: 36px;
+		line-height: 44px;
+	}
+}
+@media screen and (min-width: 1440px) {
+	.b2-h1 {
+		font-size: 40px;
+		line-height: 48px;
+	}
+}

@@ -112,11 +112,10 @@ export default function YourApplicationPage() {
 			>
 				<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
 					<h1
+						className="b2-h1"
 						tabIndex={-1}
 						style={{
 							margin: 0,
-							fontSize: "40px",
-							lineHeight: "48px",
 							fontWeight: 700,
 							letterSpacing: "-0.4px",
 							color: "var(--sgds-color-default)",

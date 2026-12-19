@@ -14,11 +14,10 @@ export default function NotInThisTestPage() {
 		<B2Main>
 			<main style={{ ...pageMainStyle, paddingTop: "56px", gap: "24px" }}>
 				<h1
+					className="b2-h1"
 					tabIndex={-1}
 					style={{
 						margin: 0,
-						fontSize: "32px",
-						lineHeight: "40px",
 						fontWeight: 700,
 						letterSpacing: "-0.4px",
 						outline: "none",
