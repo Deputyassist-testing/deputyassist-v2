@@ -1,4 +1,4 @@
 :HL["https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"Op6uDTDwcRr-bsvFeDkdS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"kq7Q5dG9tlyAgj3vpkbfa","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

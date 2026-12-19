@@ -1704,3 +1704,7 @@ Figma: section "Mobile · Option B2 · 390" 5414:12096 — M1 Your application 5
 
 ### Designer to update Figma
 - Add a "Menu open" state for the mobile top bar (drawer with the three links).
+
+## 19 Dec 2026 · Option B2: round Ask button on mobile
+
+Asked for by Jes: below 768px the "Ask Deputyship guide" button is a round SGDS icon button (star-ai, outline, brand, size lg, 56 x 56, fully rounded), 20px from the right. Its accessible name is still "Ask Deputyship guide". Desktop keeps the labelled button.

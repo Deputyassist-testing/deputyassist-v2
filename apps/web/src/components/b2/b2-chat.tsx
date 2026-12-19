@@ -4,7 +4,11 @@ import type { CSSProperties, FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useB2 } from "../../lib/b2/b2-state";
 import { prefersReducedMotion } from "../../lib/motion/swipe";
-import { SgdsButton, SgdsIcon } from "../../lib/sgds/dynamic-components";
+import {
+	SgdsButton,
+	SgdsIcon,
+	SgdsIconButton,
+} from "../../lib/sgds/dynamic-components";
 
 /*
  * Ask Deputyship guide, bottom-right corner (Figma components "DA guided / Chat
@@ -270,12 +274,23 @@ export function B2Chat() {
 				>
 					<SgdsButton
 						variant="outline"
-						className="b2-chat-button"
+						className="b2-chat-button b2-only-desktop"
 						onClick={open}
 					>
 						<SgdsIcon slot="leftIcon" name="star-ai" />
 						Ask Deputyship guide
 					</SgdsButton>
+					{/* Mobile (below 768px, Jes 19 Dec): a round icon button. The
+					    accessible name keeps the full label. */}
+					<SgdsIconButton
+						name="star-ai"
+						variant="outline"
+						tone="brand"
+						size="lg"
+						className="b2-chat-button b2-only-mobile"
+						ariaLabel="Ask Deputyship guide"
+						onClick={open}
+					/>
 				</div>
 			) : null}
 
