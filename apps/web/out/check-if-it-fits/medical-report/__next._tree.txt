@@ -1,6 +1,6 @@
-:HL["/da-ut-medical-report-v2/_next/static/chunks/1e6puu7r203ww.css","style"]
+:HL["/_next/static/chunks/0alh9qxh2trsa.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"medical-report","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"check-if-it-fits","h":96,"c":"$Q2"}]]
-0:{"b":"ciF2KokvrTRMC76wlNAIJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"fN2comukSMH_UotwGGta7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

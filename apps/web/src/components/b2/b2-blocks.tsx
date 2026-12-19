@@ -304,7 +304,7 @@ export function GuideActions({
 				variant="primary"
 				onClick={() => {
 					if (onNext) onNext();
-					else if (next) navigate(next, next === "/b2" ? "home" : "forward");
+					else if (next) navigate(next, "forward");
 				}}
 			>
 				<SgdsIcon slot="leftIcon" name="arrow-right" />

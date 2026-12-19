@@ -1615,3 +1615,22 @@ Guesses for Jes to confirm:
 
 ### Designer to update Figma
 - B2 Home card button: add the hover state (arrow 4px to the right) or an interaction note, as Figma shows no hover for it yet.
+
+## 19 Dec 2026 · Option B2: swipe between pages (replaces the fade-through)
+
+Asked for by Jes: moving between parts no longer reloads the whole page. Only the main content changes, with a swipe.
+
+- Next (and every forward button: Start, Continue, See status, Next: …): the old content slides 48px left and fades out (160ms, `--ease-exit`), then the new content slides in from 48px on the right (240ms, `--ease-enter`).
+- Back: the same, mirrored. The old content leaves to the right, the new content comes in from the left.
+- Between two medical report pages (Part 1 to 4, What happens next, Check the status), only the content column swipes. The "Step 2 of 4" progress row stays still. Going to or from Your application, Saved, or "not in this test", the whole Main swipes.
+- Top bar, footer and the Ask chat button never move. No horizontal scrollbar while moving.
+- "Your application" in the top bar keeps the small 8px rise (it is not Next or Back). The Next button at the end of the flow that goes to Your application now swipes left like any other Next.
+- Focus moves to the new page's h1 at once. The leaving content is inert and hidden from screen readers. Selecting a button again while the old page is still leaving goes straight to the new page.
+- Reduced motion: the page changes at once, no movement.
+- Code: `useB2Navigate` and `B2Main` in `components/b2/b2-chrome.tsx` (values at the top: `SWIPE_X`, `SWIPE_OUT_MS`, `SWIPE_IN_MS`); `data-b2-swipe` on the B2GuidePage content column; `overflow-x: clip` in `components/b2/b2-shell.tsx`.
+
+### Designer to update Figma
+- Interaction handover 5360:10636, row 1 "Page to page": fade-through with 16px move → swipe, 48px, out 160ms ease-exit, in 240ms ease-enter, content column only between medical report pages. The Figma prototype's Dissolve can become Push / Slide in (left for Next, right for Back).
+
+### Not related, seen while checking
+- At 375px wide the B2 top bar buttons run past the screen edge (page is 582px wide), so phones get a sideways scroll. This was there before the swipe.

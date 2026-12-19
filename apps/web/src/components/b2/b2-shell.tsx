@@ -21,7 +21,13 @@ export function B2Shell({ children }: { children: ReactNode }) {
 				<SgdsMasthead fluid />
 				<B2TopBar />
 				<div
-					style={{ flex: "1 0 auto", display: "flex", flexDirection: "column" }}
+					style={{
+						flex: "1 0 auto",
+						display: "flex",
+						flexDirection: "column",
+						// The swipe moves pages sideways; never show a horizontal scrollbar.
+						overflowX: "clip",
+					}}
 				>
 					{children}
 				</div>

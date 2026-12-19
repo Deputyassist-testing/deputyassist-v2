@@ -30,35 +30,97 @@ export const B2_ROUTES = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Page to page: fade-through on Main only (handover row 1)            */
+/* Page to page: swipe on Main only (Jes, 19 Dec; replaces the         */
+/* handover row 1 fade-through)                                        */
 /* ------------------------------------------------------------------ */
 
 type Direction = "forward" | "back" | "home";
+
+/*
+ * Swipe values. Next: the old content slides left and fades out, then the new
+ * content slides in from the right. Back: the same, mirrored. Enter is slower
+ * than leave; together they stay within the 400ms motion budget.
+ */
+const SWIPE_X = 48; // px travelled by each page
+const SWIPE_OUT_MS = 160;
+const SWIPE_IN_MS = 240;
+const EASE_EXIT = "cubic-bezier(0.4, 0, 1, 1)";
+const EASE_ENTER = "cubic-bezier(0, 0, 0.2, 1)";
+
+/** Pages that share the "Step 2 of 4" progress row. */
+const GUIDE_PREFIX = "/b2/medical-report/";
+
 let nextDirection: Direction | null = null;
+/** True when going from one medical report page to another. */
+let nextScopeIsContent = false;
+let leaving: Animation | null = null;
+
+function isGuidePath(path: string) {
+	return path.startsWith(GUIDE_PREFIX);
+}
 
 /**
- * Old content fades out 120ms ease-exit, then the route changes. The new
- * page's <B2Main> fades in 200ms ease-enter with a 16px sideways move (8px
- * rise when going to Your application). Reduced motion: no animation.
+ * What moves. Between two medical report pages only the content column
+ * (Part x of 4 and below) swipes; the step progress row stays still.
+ * Anywhere else the whole Main swipes. Top bar, footer and chat never move.
  */
+function swipeTarget(contentOnly: boolean): HTMLElement | null {
+	if (contentOnly) {
+		const content = document.querySelector<HTMLElement>("[data-b2-swipe]");
+		if (content) return content;
+	}
+	return document.querySelector<HTMLElement>("[data-b2-main]");
+}
+
 export function useB2Navigate() {
 	const router = useRouter();
+	const pathname = usePathname();
 	return useCallback(
 		(href: string, direction: Direction = "forward") => {
-			const main = document.querySelector<HTMLElement>("[data-b2-main]");
 			nextDirection = direction;
-			if (!main || prefersReducedMotion()) {
+			nextScopeIsContent = isGuidePath(pathname) && isGuidePath(href);
+			// Start loading the next page while the old one leaves.
+			router.prefetch(href);
+			// Selected again while the old page is still leaving: go at once.
+			if (leaving) {
+				leaving.cancel();
+				leaving = null;
 				router.push(href);
 				return;
 			}
-			const anim = main.animate([{ opacity: 1 }, { opacity: 0 }], {
-				duration: 120,
-				easing: "cubic-bezier(0.4, 0, 1, 1)",
-				fill: "forwards",
-			});
-			anim.onfinish = () => router.push(href);
+			const el = swipeTarget(nextScopeIsContent);
+			if (!el || prefersReducedMotion()) {
+				router.push(href);
+				return;
+			}
+			const to =
+				direction === "back"
+					? `translateX(${SWIPE_X}px)`
+					: direction === "home"
+						? "none"
+						: `translateX(-${SWIPE_X}px)`;
+			// The leaving page cannot be clicked or read out.
+			el.setAttribute("inert", "");
+			el.setAttribute("aria-hidden", "true");
+			const anim = el.animate(
+				[
+					{ opacity: 1, transform: "none" },
+					{ opacity: 0, transform: to },
+				],
+				{
+					duration: direction === "home" ? 120 : SWIPE_OUT_MS,
+					easing: EASE_EXIT,
+					fill: "forwards",
+				},
+			);
+			leaving = anim;
+			anim.onfinish = () => {
+				if (leaving !== anim) return;
+				leaving = null;
+				router.push(href);
+			};
 		},
-		[router],
+		[router, pathname],
 	);
 }
 
@@ -67,26 +129,32 @@ export function B2Main({ children }: { children: ReactNode }) {
 	useEffect(() => {
 		const el = ref.current;
 		const direction = nextDirection;
+		const contentOnly = nextScopeIsContent;
 		nextDirection = null;
+		nextScopeIsContent = false;
+		leaving = null;
 		window.scrollTo(0, 0);
 		// Focus moves to the page title at once; the animation never delays it.
 		// Only after a page change, not on first load.
 		if (direction) el?.querySelector<HTMLElement>("h1")?.focus();
 		if (!el || !direction || prefersReducedMotion()) return;
+		const target =
+			(contentOnly && el.querySelector<HTMLElement>("[data-b2-swipe]")) || el;
+		// Going to Your application from the top bar keeps the small rise.
 		const from =
 			direction === "home"
 				? "translateY(8px)"
 				: direction === "back"
-					? "translateX(-16px)"
-					: "translateX(16px)";
-		el.animate(
+					? `translateX(-${SWIPE_X}px)`
+					: `translateX(${SWIPE_X}px)`;
+		target.animate(
 			[
 				{ opacity: 0, transform: from },
 				{ opacity: 1, transform: "none" },
 			],
 			{
-				duration: 200,
-				easing: "cubic-bezier(0, 0, 0.2, 1)",
+				duration: direction === "home" ? 200 : SWIPE_IN_MS,
+				easing: EASE_ENTER,
 				fill: "backwards",
 			},
 		);
@@ -307,6 +375,7 @@ export function B2GuidePage({
 					/>
 				) : null}
 				<div
+					data-b2-swipe=""
 					style={{
 						display: "flex",
 						flexDirection: "column",
