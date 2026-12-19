@@ -1648,3 +1648,8 @@ Asked for by Jes (not drawn in Figma):
 - Done 19 Dec: DA guided / Top bar has a new variant "Page=Step · Your application hover"; the component description notes the bar is sticky. Interaction handover 5360:10636 has a new row 11 (sticky top bar, hover, purple links).
 - Done 19 Dec: handover row 3 (accordion) now covers the hover easing and the scroll-on-open (it used to say "no auto-scroll").
 - No Figma change needed for the purple links: Figma already had them purple; only the code was blue.
+
+## 19 Dec 2026 · Option B2: Ask chat stops above the footer
+
+Asked for by Jes: the "Ask Deputyship helper" button stays fixed 32px from the bottom-right corner while you scroll, but when the footer comes into view it stops 32px above the footer and moves up with it. The chat window opens from the same spot and keeps clear of the sticky top bar (16px gap). This matches handover row 4 ("32px above the footer"), so no Figma change is needed.
+- Code: `useBottomAboveFooter` in `components/b2/b2-chat.tsx` (updates on scroll, resize and page-height changes).

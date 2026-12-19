@@ -69,7 +69,46 @@ function FadeIn({ children }: { children: React.ReactNode }) {
 	return <div ref={ref}>{children}</div>;
 }
 
+/*
+ * The chat button and window float in the bottom-right corner, 32px from the
+ * edge. When the page is scrolled down to the footer, they stop 32px above
+ * the footer and ride up with it, so they never sit on top of it (Jes, 19 Dec).
+ */
+const CORNER_GAP = 32;
+
+function useBottomAboveFooter(): number {
+	const [bottom, setBottom] = useState(CORNER_GAP);
+	useEffect(() => {
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const footer = document.querySelector(".b2-root sgds-footer");
+			if (!footer) return setBottom(CORNER_GAP);
+			const footerTop = footer.getBoundingClientRect().top;
+			const overlap = window.innerHeight - footerTop;
+			setBottom(Math.max(CORNER_GAP, overlap + CORNER_GAP));
+		};
+		const schedule = () => {
+			if (!frame) frame = window.requestAnimationFrame(update);
+		};
+		update();
+		window.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener("resize", schedule);
+		// Page changes and accordions change the page height.
+		const observer = new ResizeObserver(schedule);
+		observer.observe(document.body);
+		return () => {
+			if (frame) window.cancelAnimationFrame(frame);
+			window.removeEventListener("scroll", schedule);
+			window.removeEventListener("resize", schedule);
+			observer.disconnect();
+		};
+	}, []);
+	return bottom;
+}
+
 export function B2Chat() {
+	const bottom = useBottomAboveFooter();
 	const { ready, chatOpen, setChatOpen, messages, addMessage, clearFollowUps } =
 		useB2();
 	const [mounted, setMounted] = useState(false);
@@ -210,7 +249,7 @@ export function B2Chat() {
 					style={{
 						position: "fixed",
 						right: "32px",
-						bottom: "32px",
+						bottom: `${bottom}px`,
 						zIndex: 20,
 						borderRadius: "999px",
 						backgroundColor: "var(--sgds-surface-default)",
@@ -237,11 +276,12 @@ export function B2Chat() {
 					style={{
 						position: "fixed",
 						right: "32px",
-						bottom: "32px",
+						bottom: `${bottom}px`,
 						zIndex: 30,
 						width: "400px",
 						height: "600px",
-						maxHeight: "calc(100vh - 64px)",
+						// Leave room for the sticky top bar (72px) above the window.
+						maxHeight: `calc(100vh - ${bottom + 72 + 16}px)`,
 						display: "flex",
 						flexDirection: "column",
 						transformOrigin: "bottom right",
@@ -485,7 +525,9 @@ export function B2Chat() {
 										}}
 									>
 										<span aria-hidden="true">• • •</span>
-										<span className="b2-sr-only">Deputyship helper is typing</span>
+										<span className="b2-sr-only">
+											Deputyship helper is typing
+										</span>
 									</p>
 								) : null}
 							</>
