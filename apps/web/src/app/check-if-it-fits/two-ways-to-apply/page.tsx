@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TwoWaysPageContent } from "./two-ways-page-content";
 
 export const metadata: Metadata = {
-	title: "Two ways to apply · Deputyship helper",
+	title: "Two ways to apply · Deputyship guide",
 };
 
 export default function TwoWaysPage() {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Part3PageContent } from "./part-3-page-content";
 
 export const metadata: Metadata = {
-	title: "Part 3 of 6 · Deputyship helper",
+	title: "Part 3 of 6 · Deputyship guide",
 };
 
 export default function Page() {

@@ -1,5 +1,5 @@
 /**
- * Fills the ported iFAMS pages from the Deputyship helper answers (IfamsFormData).
+ * Fills the ported iFAMS pages from the Deputyship guide answers (IfamsFormData).
  *
  * Works on the unchanged mock markup by id, and fires the same change events a
  * person would, so the sections that open and close (orders, nationality,

@@ -2,10 +2,10 @@
  * "See court wording" side panel content for every order that has court
  * wording (41 of 42; "Represent the patient in court" has none yet).
  *
- * Source: Figma "2026-09 - Deputyship helper v1", section "Orders · S08a to S08m"
+ * Source: Figma "2026-09 - Deputyship guide v1", section "Orders · S08a to S08m"
  * (3989:69909), panels "Panel · Court wording · [order]" and slot components
  * "Slot content · Court wording · [order]" (30 Nov 2026). Court wording is
- * from the Deputyship helper Glossary sheet (Wording on iFAMS), word for word —
+ * from the Deputyship guide Glossary sheet (Wording on iFAMS), word for word —
  * keep iFAMS spelling as is (e.g. "Medishield", "SingPass").
  *
  * Intro lines and "What the words mean" meanings are design drafts still to
@@ -38,8 +38,8 @@ export type CourtWording = {
 };
 
 export const COURT_WORDING_INTRO: Record<CourtWordingIntro, string> = {
-	A: "This is how the court writes this order on iFAMS. You do not need to type it. Deputyship helper fills it in for you.",
-	B: "This is how the court writes this order on iFAMS. You do not need to type it. Deputyship helper fills it in for you, with the details you entered.",
+	A: "This is how the court writes this order on iFAMS. You do not need to type it. Deputyship guide fills it in for you.",
+	B: "This is how the court writes this order on iFAMS. You do not need to type it. Deputyship guide fills it in for you, with the details you entered.",
 	C: "This order is not on the iFAMS form. This is how the court usually writes it. You do not need to type it.",
 };
 

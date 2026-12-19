@@ -217,7 +217,7 @@ export function UploadPageContent() {
 			markGuideStarted();
 			markReportFiled();
 			setPlanUserMessage("Add report");
-			// PLACEHOLDER — confirm against Figma: Figma says "Deputyship helper
+			// PLACEHOLDER — confirm against Figma: Figma says "Deputyship guide
 			// confirms in the chat and moves on" but has no screen for it, so this
 			// goes back to My plan, which shows the report as filed.
 			router.push(MEDICAL_REPORT_ROUTES.plan);

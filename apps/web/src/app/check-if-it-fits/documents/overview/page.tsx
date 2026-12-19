@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DocumentsOverviewPageContent } from "./documents-overview-page-content";
 
 export const metadata: Metadata = {
-	title: "Add your documents · Deputyship helper",
+	title: "Add your documents · Deputyship guide",
 };
 
 export default function DocumentsOverviewPage() {

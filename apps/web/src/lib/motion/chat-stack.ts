@@ -16,7 +16,7 @@ export type ChatTurn = {
 	fromPath: string;
 	/** What the user said to start this turn (their echoed message). */
 	userMessage?: ReactNode;
-	/** Deputyship helper's reply for this turn. */
+	/** Deputyship guide's reply for this turn. */
 	reply: ReactNode;
 	/** One line that stands in for the card, e.g. the guide title. */
 	cardLabel?: string;

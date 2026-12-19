@@ -5,10 +5,10 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { SgdsButton, SgdsIcon } from "../../lib/sgds/dynamic-components";
 
 /*
- * Chat-turn building blocks shared by every Deputyship helper screen.
+ * Chat-turn building blocks shared by every Deputyship guide screen.
  *
  * Interaction model ported from the Lovable prototype (src/routes/start.tsx,
- * ChatMotion.tsx): a Deputyship helper reply shows typing dots first, then the
+ * ChatMotion.tsx): a Deputyship guide reply shows typing dots first, then the
  * text, then whatever sits under it (progress bar, question card). People who
  * ask for reduced motion get everything at once.
  */
@@ -27,7 +27,7 @@ export function usePrefersReducedMotion(): boolean {
 	return reduced;
 }
 
-/** Deputyship helper avatar + name row, as in Figma's "Assistant message". */
+/** Deputyship guide avatar + name row, as in Figma's "Assistant message". */
 function AssistantName() {
 	return (
 		<div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -47,7 +47,7 @@ function AssistantName() {
 				<SgdsIcon name="star-ai" size="sm" />
 			</span>
 			<strong style={{ fontSize: "14px", color: "var(--sgds-color-default)" }}>
-				Deputyship helper
+				Deputyship guide
 			</strong>
 		</div>
 	);
@@ -57,7 +57,7 @@ function TypingDots() {
 	return (
 		<span
 			role="status"
-			aria-label="Deputyship helper is typing"
+			aria-label="Deputyship guide is typing"
 			className="da-typing"
 			style={{ display: "inline-flex", gap: "4px", padding: "8px 0" }}
 		>
@@ -69,7 +69,7 @@ function TypingDots() {
 }
 
 /**
- * One Deputyship helper reply. When `animate` is on, typing dots show first, then
+ * One Deputyship guide reply. When `animate` is on, typing dots show first, then
  * the text fades in and `onDone` fires so the caller can reveal what comes
  * next. With `animate` off (or reduced motion) the text shows at once.
  */
@@ -271,7 +271,7 @@ export function PeopleWhoCanHelpCard({
 						margin: 0,
 					}}
 				>
-					Deputyship helper can explain the process. These organisations can give
+					Deputyship guide can explain the process. These organisations can give
 					advice about your situation.
 				</p>
 			</div>

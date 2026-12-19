@@ -119,7 +119,7 @@ export function CheckIfItFitsShell({
 	working,
 	children,
 }: {
-	/** Leave out for screens with no Deputyship helper message (e.g. S08e topic pages). */
+	/** Leave out for screens with no Deputyship guide message (e.g. S08e topic pages). */
 	chatMessage?: ReactNode;
 	userMessage?: ReactNode;
 	progressSectionLabel?: string;
@@ -132,7 +132,7 @@ export function CheckIfItFitsShell({
 	ordersAndDocumentsStatus?: OrdersAndDocumentsSubTaskStatus;
 	beforeProgress?: ReactNode;
 	/**
-	 * "chat": the progress bar sits in the chat, between Deputyship helper's reply
+	 * "chat": the progress bar sits in the chat, between Deputyship guide's reply
 	 * and the question card (Figma S04-2 onwards; Jes's stepper rule: never
 	 * pinned). "top-bar": the older pinned placement, kept for screens not yet
 	 * moved over.
@@ -152,7 +152,7 @@ export function CheckIfItFitsShell({
 	/** Paperclip button in the composer (Figma "DA/Composer compact", Attach on for steps 2 to 5). */
 	composerAttach?: boolean;
 	/**
-	 * While set, this shows in place of Deputyship helper's reply and the card
+	 * While set, this shows in place of Deputyship guide's reply and the card
 	 * (the working indicator), and Send is disabled.
 	 */
 	working?: ReactNode;
@@ -557,7 +557,7 @@ export function CheckIfItFitsShell({
 								margin: 0,
 							}}
 						>
-							Deputyship helper guides you through the form. It cannot give legal
+							Deputyship guide guides you through the form. It cannot give legal
 							advice.
 						</p>
 					</div>

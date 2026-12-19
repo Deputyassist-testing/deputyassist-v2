@@ -60,7 +60,7 @@ export function myPlanContent(state: MyPlanState): MyPlanContent {
 			return {
 				heading: "You are on step 1 of 4",
 				subheading:
-					"Steps 1 and 2 are on Deputyship helper. Nothing is sent to the court yet.",
+					"Steps 1 and 2 are on Deputyship guide. Nothing is sent to the court yet.",
 				nextStep: {
 					title: "Check if it fits",
 					text: "Answer 7 short questions. You are on question 2.",
@@ -99,7 +99,7 @@ export function myPlanContent(state: MyPlanState): MyPlanContent {
 			return {
 				heading: "You are on step 2 of 4",
 				subheading:
-					"Steps 1 and 2 are on Deputyship helper. Nothing is sent to the court yet.",
+					"Steps 1 and 2 are on Deputyship guide. Nothing is sent to the court yet.",
 				nextStep: {
 					title: "Prepare four things",
 					text: "2 of 4 done. Add your documents while you wait for the medical report.",

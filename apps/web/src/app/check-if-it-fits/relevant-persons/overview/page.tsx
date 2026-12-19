@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OverviewPageContent } from "./overview-page-content";
 
 export const metadata: Metadata = {
-	title: "Relevant persons · Who needs to give consent? · Deputyship helper",
+	title: "Relevant persons · Who needs to give consent? · Deputyship guide",
 };
 
 export default function RelevantPersonsOverviewPage() {

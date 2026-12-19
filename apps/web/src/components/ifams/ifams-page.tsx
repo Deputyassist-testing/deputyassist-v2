@@ -6,10 +6,10 @@ import { attachIfamsBehaviours } from "../../lib/ifams/ifams-behaviours";
 import { loadIfamsFormData } from "../../lib/ifams/ifams-form-data";
 import type { IfamsPageId } from "../../lib/ifams/ifams-pages";
 
-/** Where "Cancel & Exit" goes: back to the preview of the application in Deputyship helper. */
+/** Where "Cancel & Exit" goes: back to the preview of the application in Deputyship guide. */
 export const IFAMS_EXIT_ROUTE = "/check-if-it-fits/apply/preview";
 
-/** True when the page is shown inside the Deputyship helper pane (the URL ends in ?embedded=1). */
+/** True when the page is shown inside the Deputyship guide pane (the URL ends in ?embedded=1). */
 export function readEmbeddedFlag(): boolean {
 	return new URLSearchParams(window.location.search).get("embedded") === "1";
 }

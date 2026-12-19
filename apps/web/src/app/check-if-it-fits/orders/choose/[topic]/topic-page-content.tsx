@@ -230,7 +230,7 @@ export function TopicPageContent({ slug }: { slug: string }) {
 
 	return (
 		<OrdersGuideShell
-			/* Figma S08e v3: no Deputyship helper message; the card starts at the top. */
+			/* Figma S08e v3: no Deputyship guide message; the card starts at the top. */
 			progressLabel="Choose the orders"
 			progressValue={75}
 		>

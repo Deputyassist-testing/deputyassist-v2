@@ -236,7 +236,7 @@ export function B2TopBar() {
 						<span
 							style={{ fontSize: "20px", lineHeight: "24px", fontWeight: 600 }}
 						>
-							Deputyship helper
+							Deputyship guide
 						</span>
 					</Link>
 					{/* Hover and focus styles: .b2-nav-link in globals.css */}

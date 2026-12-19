@@ -5,7 +5,7 @@ export function Page2Markup() {
 		<>
 			<header className="ifams-header ifams-header--with-user">
 				<div className="ifams-header__brand">
-					<h1>Deputyship helper — Form Fill</h1>
+					<h1>Deputyship guide — Form Fill</h1>
 				</div>
 				<div className="app-header__user">
 					<button className="app-header__user-btn" type="button">

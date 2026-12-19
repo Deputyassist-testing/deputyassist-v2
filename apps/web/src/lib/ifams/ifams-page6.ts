@@ -4,7 +4,7 @@
  * Ported from the script inside the mock's page6.html.
  *
  * The tables start filled with the people the user named in step 2 of
- * Deputyship helper (IfamsFormData.relevantPersons).
+ * Deputyship guide (IfamsFormData.relevantPersons).
  */
 
 import type { IfamsFormData, IfamsPersonRow } from "./ifams-form-data";

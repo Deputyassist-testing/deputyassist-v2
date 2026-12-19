@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 /*
- * The progress panel that sits in the chat, between Deputyship helper's reply and
+ * The progress panel that sits in the chat, between Deputyship guide's reply and
  * the card (Figma "Progress", e.g. node 3989:61183).
  *
  * - Row: section label (label/sm semibold, 14/20, primary) on the left, step

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DutiesPageContent } from "./duties-page-content";
 
 export const metadata: Metadata = {
-	title: "A deputy's duties · Orders · Step 1 of 3 · Deputyship helper",
+	title: "A deputy's duties · Orders · Step 1 of 3 · Deputyship guide",
 };
 
 export default function DutiesPage() {

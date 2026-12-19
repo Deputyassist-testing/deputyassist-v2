@@ -87,7 +87,7 @@ export function SidebarNav({
 		: pathname;
 	const isRail = variant === "rail";
 	return (
-		<nav aria-label="Deputyship helper pages" style={style}>
+		<nav aria-label="Deputyship guide pages" style={style}>
 			<ul
 				style={{
 					listStyle: "none",

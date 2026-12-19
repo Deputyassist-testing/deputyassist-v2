@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { MayNotFitPageContent } from "./may-not-fit-page-content";
 
 export const metadata: Metadata = {
-	title: "May not fit · Deputyship helper",
+	title: "May not fit · Deputyship guide",
 };
 
 export default function MayNotFitPage() {

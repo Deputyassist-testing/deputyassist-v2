@@ -300,7 +300,7 @@ export function ApplyShell({
 					margin: 0,
 				}}
 			>
-				Deputyship helper guides you through the form. It cannot give legal advice.
+				Deputyship guide guides you through the form. It cannot give legal advice.
 			</p>
 		</div>
 	);
@@ -496,7 +496,7 @@ export function AssistantMessage({ children }: { children: ReactNode }) {
 				<strong
 					style={{ fontSize: "14px", color: "var(--sgds-color-default)" }}
 				>
-					Deputyship helper
+					Deputyship guide
 				</strong>
 			</div>
 			<p
@@ -636,7 +636,7 @@ export function ApplyButtons({
 	);
 }
 
-/** Three purple dots + a line of text, shown while Deputyship helper "works". */
+/** Three purple dots + a line of text, shown while Deputyship guide "works". */
 export function WorkingIndicator({
 	label = "Working on your answer",
 	longWaitAfterMs,
@@ -703,7 +703,7 @@ function AssistantNameRow() {
 				<SgdsIcon name="star-ai" size="sm" />
 			</span>
 			<strong style={{ fontSize: "14px", color: "var(--sgds-color-default)" }}>
-				Deputyship helper
+				Deputyship guide
 			</strong>
 		</div>
 	);

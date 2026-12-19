@@ -207,7 +207,7 @@ function TwoWaysCard() {
 						margin: 0,
 					}}
 				>
-					Deputyship helper helps you make the simplified application. You make it
+					Deputyship guide helps you make the simplified application. You make it
 					online, and you can do it on your own. It has four conditions.
 				</p>
 				<SgdsLink size="sm" style={sgdsLinkStyle}>

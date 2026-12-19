@@ -5,7 +5,7 @@ import { DocumentsProvider } from "../../lib/check-if-it-fits/documents-state";
 import { MedicalReportGuideProvider } from "../../lib/check-if-it-fits/medical-report-guide-state";
 import { BeforeYouStartPageContent } from "./before-you-start-page-content";
 
-export const metadata: Metadata = { title: "My next step · Deputyship helper" };
+export const metadata: Metadata = { title: "My next step · Deputyship guide" };
 
 export default function BeforeYouStartPage() {
 	return (

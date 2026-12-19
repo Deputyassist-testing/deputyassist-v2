@@ -1,7 +1,7 @@
 /**
  * What the ported iFAMS pages show, as a typed object.
  *
- * Deputyship helper (steps 1 to 3) works out these values from the user's answers
+ * Deputyship guide (steps 1 to 3) works out these values from the user's answers
  * and writes them to sessionStorage; the iFAMS pages read them back and fill
  * the form. Keeping it in sessionStorage (not in React state) means the iFAMS
  * pages can also be opened inside an iframe, in another tab of the same
@@ -189,7 +189,7 @@ const REASON_BY_DEPUTYASSIST: Record<string, { code: string; text: string }> = {
 
 const DECEASED = REASON_BY_DEPUTYASSIST["passed-away"];
 
-/** Deputyship helper salutation → iFAMS code. The mock only has Mr, Mrs and Ms. */
+/** Deputyship guide salutation → iFAMS code. The mock only has Mr, Mrs and Ms. */
 export function salutationCodeFor(salutation: string): string {
 	switch (salutation.trim().toLowerCase()) {
 		case "mr":
@@ -205,7 +205,7 @@ export function salutationCodeFor(salutation: string): string {
 	}
 }
 
-/** Deputyship helper nationality (label or value) → iFAMS code (SC, SP, FR). */
+/** Deputyship guide nationality (label or value) → iFAMS code (SC, SP, FR). */
 export function nationalityCodeFor(nationality: string): string {
 	const value = nationality.trim().toLowerCase();
 	if (value === "singapore citizen" || value === "singapore-citizen")
@@ -214,7 +214,7 @@ export function nationalityCodeFor(nationality: string): string {
 	return value === "" ? "" : "FR";
 }
 
-/** "NRIC" and "FIN" are the same on iFAMS as in Deputyship helper. */
+/** "NRIC" and "FIN" are the same on iFAMS as in Deputyship guide. */
 function idTypeCodeFor(idType: string): string {
 	switch (idType.toLowerCase()) {
 		case "fin":
@@ -315,7 +315,7 @@ export function parseAddress(text: string): IfamsAddress {
 	};
 }
 
-/** Same as parseAddress, for the two separate boxes Deputyship helper uses. */
+/** Same as parseAddress, for the two separate boxes Deputyship guide uses. */
 export function addressFromParts(
 	postalCode: string,
 	blockAndStreet: string,
@@ -326,7 +326,7 @@ export function addressFromParts(
 }
 
 /* ------------------------------------------------------------------ */
-/* Input from Deputyship helper and the mapping                             */
+/* Input from Deputyship guide and the mapping                             */
 /* ------------------------------------------------------------------ */
 
 export type IfamsPersonInput = {
@@ -393,7 +393,7 @@ export type IfamsBuildInput = {
 	answers: Array<{ title: string; answer: string }>;
 };
 
-/** Mock iFAMS ids for the orders Deputyship helper can pick today (only "Bank accounts" is built). */
+/** Mock iFAMS ids for the orders Deputyship guide can pick today (only "Bank accounts" is built). */
 const BANK_GROUP = "ifams4d54633d";
 const POWER = {
 	openNewAccount: "ifams4e44453d",
@@ -406,7 +406,7 @@ const POWER = {
 };
 
 /**
- * Deputyship helper order id → iFAMS order ids.
+ * Deputyship guide order id → iFAMS order ids.
  * "Take out a set amount each month" (1r) has no matching order in the mock iFAMS form, so
  * it ticks nothing there (see the handoff doc).
  */

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PreviewOrdersPageContent } from "./preview-orders-page-content";
 
 export const metadata: Metadata = {
-	title: "Preview the orders · Deputyship helper",
+	title: "Preview the orders · Deputyship guide",
 };
 
 export default function PreviewOrdersPage() {

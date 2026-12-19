@@ -143,7 +143,7 @@ export const NECESSITY_QUESTIONS = [
 export type NecessityQuestionId = (typeof NECESSITY_QUESTIONS)[number]["id"];
 
 /**
- * P1-07 (FB-077), 9 Dec 2026: Deputyship helper asks the court's Q2 ("powers")
+ * P1-07 (FB-077), 9 Dec 2026: Deputyship guide asks the court's Q2 ("powers")
  * and Q3 ("intend") as one question, and puts the one answer in both iFAMS
  * fields (Figma A3d-v4 4854:99914; rule (6) in the Part 5 mapping table).
  * So Part 5 asks 3 questions; iFAMS and the A5 preview still show 4.
@@ -166,7 +166,7 @@ export const PART5_ASKED_QUESTIONS: ReadonlyArray<{
 
 /** Note under question 3 on the A5 preview (Figma 4854:97526). */
 export const MERGED_QUESTION_NOTE =
-	"Same answer as question 2. In Deputyship helper, you answer these 2 questions as one.";
+	"Same answer as question 2. In Deputyship guide, you answer these 2 questions as one.";
 
 /**
  * The 4 necessity answers for iFAMS, with question 1 falling back to the

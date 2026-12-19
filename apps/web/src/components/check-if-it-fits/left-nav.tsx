@@ -38,7 +38,7 @@ import { GetHelpIcon } from "./get-help-icon";
 import { SidebarNav } from "./sidebar-nav";
 
 /**
- * Left navigation ("the path") for every Deputyship helper screen.
+ * Left navigation ("the path") for every Deputyship guide screen.
  *
  * Built from the Figma components on "Local assets 🧱" → section
  * "DA components · Left nav (27 Nov 2026)" (4412:901):
@@ -1194,7 +1194,7 @@ function CollapsedPanel({
 		if (link) links[n] = link;
 	}
 	return (
-		<aside style={collapsedSidebarStyle} aria-label="Deputyship helper navigation">
+		<aside style={collapsedSidebarStyle} aria-label="Deputyship guide navigation">
 			<div
 				style={{
 					display: "flex",
@@ -1270,7 +1270,7 @@ function ExpandedPanel({
 		!inStageOne || (resume !== undefined && resume.furthestStep >= 3);
 
 	return (
-		<aside style={sidebarStyle} aria-label="Deputyship helper navigation">
+		<aside style={sidebarStyle} aria-label="Deputyship guide navigation">
 			<div
 				style={{
 					display: "flex",
@@ -1289,7 +1289,7 @@ function ExpandedPanel({
 					<strong
 						style={{ fontSize: "16px", color: "var(--sgds-color-default)" }}
 					>
-						Deputyship helper
+						Deputyship guide
 					</strong>
 				</div>
 				<SgdsIconButton
