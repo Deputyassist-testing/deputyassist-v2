@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../../lib/motion/swipe";
+import { B2LoadingSkeleton, type SkeletonKind } from "./b2-loading";
 import {
 	SgdsButton,
 	SgdsFooter,
@@ -69,7 +70,36 @@ function swipeTarget(contentOnly: boolean): HTMLElement | null {
 		const content = document.querySelector<HTMLElement>("[data-b2-swipe]");
 		if (content) return content;
 	}
-	return document.querySelector<HTMLElement>("[data-b2-main]");
+	// The page's own content, not the Main wrapper: the loading skeleton is
+	// drawn inside the wrapper and must stay visible while the content fades.
+	return document.querySelector<HTMLElement>("[data-b2-main] > main");
+}
+
+/*
+ * Loading skeleton (Jes, 19 Dec). When a page change starts, the current Main
+ * is told which skeleton to show. It shows it only if the next page has not
+ * arrived 300ms after the click (SGDS: no skeleton for faster loads).
+ */
+const PENDING_EVENT = "b2:pending";
+const SKELETON_DELAY_MS = 300;
+type PendingDetail = { kind: SkeletonKind; contentOnly: boolean };
+
+/*
+ * Preview only: real page changes here are too fast to see the skeleton.
+ * Open any B2 page with ?slowload=1 to hold every page change for 1.5s
+ * (kept for the browser tab); ?slowload=0 turns it off.
+ */
+const SLOWLOAD_KEY = "b2-slowload";
+const SLOWLOAD_MS = 1500;
+function slowloadOn(): boolean {
+	try {
+		const flag = new URLSearchParams(window.location.search).get("slowload");
+		if (flag === "1") window.sessionStorage.setItem(SLOWLOAD_KEY, "1");
+		if (flag === "0") window.sessionStorage.removeItem(SLOWLOAD_KEY);
+		return window.sessionStorage.getItem(SLOWLOAD_KEY) === "1";
+	} catch {
+		return false;
+	}
 }
 
 export function useB2Navigate() {
@@ -81,16 +111,30 @@ export function useB2Navigate() {
 			nextScopeIsContent = isGuidePath(pathname) && isGuidePath(href);
 			// Start loading the next page while the old one leaves.
 			router.prefetch(href);
+			const homeHref = href === B2_ROUTES.home || href === `${B2_ROUTES.home}/`;
+			window.dispatchEvent(
+				new CustomEvent<PendingDetail>(PENDING_EVENT, {
+					detail: {
+						kind: homeHref ? "home" : "guide",
+						contentOnly: nextScopeIsContent,
+					},
+				}),
+			);
+			const slow = slowloadOn();
+			const go = () =>
+				slow
+					? window.setTimeout(() => router.push(href), SLOWLOAD_MS)
+					: router.push(href);
 			// Selected again while the old page is still leaving: go at once.
 			if (leaving) {
 				leaving.cancel();
 				leaving = null;
-				router.push(href);
+				go();
 				return;
 			}
 			const el = swipeTarget(nextScopeIsContent);
 			if (!el || prefersReducedMotion()) {
-				router.push(href);
+				go();
 				return;
 			}
 			const to =
@@ -117,7 +161,7 @@ export function useB2Navigate() {
 			anim.onfinish = () => {
 				if (leaving !== anim) return;
 				leaving = null;
-				router.push(href);
+				go();
 			};
 		},
 		[router, pathname],
@@ -126,6 +170,73 @@ export function useB2Navigate() {
 
 export function B2Main({ children }: { children: ReactNode }) {
 	const ref = useRef<HTMLDivElement>(null);
+	const [skeleton, setSkeleton] = useState<{
+		kind: SkeletonKind;
+		style: CSSProperties;
+	} | null>(null);
+
+	// Show the loading skeleton over this (leaving) page if the next page is
+	// slow to arrive. This Main unmounts when the next page renders, which
+	// removes the skeleton.
+	useEffect(() => {
+		let timer = 0;
+		const onPending = (event: Event) => {
+			const { kind, contentOnly } = (event as CustomEvent<PendingDetail>)
+				.detail;
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				const host = ref.current;
+				if (!host) return;
+				// The next page opens at the top, so show its skeleton there too.
+				window.scrollTo(0, 0);
+				const hostBox = host.getBoundingClientRect();
+				const swipe = host.querySelector<HTMLElement>("[data-b2-swipe]");
+				const main = host.querySelector<HTMLElement>("main") ?? host;
+				let area: DOMRect;
+				if (contentOnly && swipe) {
+					area = swipe.getBoundingClientRect();
+				} else {
+					const box = main.getBoundingClientRect();
+					const pad = getComputedStyle(main);
+					const left = box.left + Number.parseFloat(pad.paddingLeft);
+					const right = box.right - Number.parseFloat(pad.paddingRight);
+					const top = box.top + Number.parseFloat(pad.paddingTop);
+					area = new DOMRect(left, top, right - left, 0);
+				}
+				// Your application uses the full 1168px column; a guide page
+				// skeleton keeps the 768px content width, centred.
+				const width =
+					kind === "guide" && !contentOnly
+						? Math.min(768, area.width)
+						: area.width;
+				const left = area.left - hostBox.left + (area.width - width) / 2;
+				setSkeleton({
+					kind,
+					style: {
+						position: "absolute",
+						top: `${Math.max(0, area.top - hostBox.top)}px`,
+						left: `${left}px`,
+						width: `${width}px`,
+						zIndex: 1,
+					},
+				});
+			}, SKELETON_DELAY_MS);
+		};
+		window.addEventListener(PENDING_EVENT, onPending);
+		return () => {
+			window.clearTimeout(timer);
+			window.removeEventListener(PENDING_EVENT, onPending);
+		};
+	}, []);
+
+	// Fade the skeleton in (150ms); no fade with reduced motion.
+	const skeletonRef = useCallback((node: HTMLDivElement | null) => {
+		if (!node || prefersReducedMotion()) return;
+		node.animate([{ opacity: 0 }, { opacity: 1 }], {
+			duration: 150,
+			easing: EASE_ENTER,
+		});
+	}, []);
 	useEffect(() => {
 		const el = ref.current;
 		const direction = nextDirection;
@@ -160,8 +271,18 @@ export function B2Main({ children }: { children: ReactNode }) {
 		);
 	}, []);
 	return (
-		<div ref={ref} data-b2-main="" style={{ width: "100%" }}>
+		<div
+			ref={ref}
+			data-b2-main=""
+			aria-busy={skeleton ? true : undefined}
+			style={{ width: "100%", position: "relative" }}
+		>
 			{children}
+			{skeleton ? (
+				<div ref={skeletonRef} style={skeleton.style}>
+					<B2LoadingSkeleton kind={skeleton.kind} />
+				</div>
+			) : null}
 		</div>
 	);
 }

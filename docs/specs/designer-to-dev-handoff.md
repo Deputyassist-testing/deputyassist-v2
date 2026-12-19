@@ -1670,3 +1670,13 @@ Asked for by Jes: in the action column, "Hide" could be mistaken for an action o
 
 ### Designer to update Figma
 - Done 19 Dec: "DA guided / Accordion row" (both variants) now has a "Title row" with the toggle right after the title; the action slot is empty. Handover row 2 updated.
+
+## 19 Dec 2026 · Option B2: loading skeleton between pages
+
+Asked for by Jes (option chosen from Mobbin references: skeleton in the main content, over a full-page spinner or a top progress bar).
+- Figma: "Flow 2 · State · Loading (between medical report pages)" 5408:11916 and "Flow 1 · State · Loading (going to Your application)" 5408:12087, built from the SGDS v3 Skeleton component.
+- Shows only if the next page has not arrived 300ms after the click (SGDS guidance: no skeleton under 300ms), so it never flashes on fast loads. Fades in over 150ms. The page jumps to the top when it shows.
+- Between two medical report pages, only the content column shows the skeleton; the "Step 2 of 4" row stays real. Going to Your application shows the Your application skeleton (heading, card, step rows, My documents). Other pages use the guide skeleton.
+- SGDS `sheen` shimmer; off with reduced motion. Screen readers hear "Loading" once (role=status); Main has aria-busy while it shows. The real page then swipes in as before.
+- Preview: real page changes are too fast to see it. Open any B2 page with `?slowload=1` to hold page changes for 1.5s (kept for the browser tab); `?slowload=0` turns it off. This switch is for the team only, not for participants.
+- Code: `components/b2/b2-loading.tsx`, and `B2Main` / `useB2Navigate` in `components/b2/b2-chrome.tsx`; new `SgdsSkeleton` wrapper in `lib/sgds/dynamic-components.ts`.

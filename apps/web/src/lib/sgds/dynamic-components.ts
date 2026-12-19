@@ -349,3 +349,11 @@ export const SgdsModal = dynamic(
 		),
 	{ ssr: false },
 );
+
+export const SgdsSkeleton = dynamic(
+	() =>
+		import("@govtechsg/sgds-web-component/react").then(
+			(module) => module.SgdsSkeleton,
+		),
+	{ ssr: false },
+);
