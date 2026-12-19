@@ -1662,12 +1662,11 @@ Asked for by Jes (copy checked against the SGDS writing guide):
 - Guess for the dev: in the real product, "your mother" comes from the "How are you related to the patient?" answer in Check if it fits. The test uses the fictional case, so it is fixed text here.
 
 ### Designer to update Figma
-- Your application (all B2 Home frames): "For Tan Mei Ling." → "Deputyship application for your mother, Tan Mei Ling."
-- "Cannot start yet" tags: add the tooltip state, "You can start this step after you complete steps 1 and 2." Update handover row 7.
+- Done 19 Dec: description updated on all five Your application frames; new state frame "Flow 1 · State · “Cannot start yet” tooltip (hover or focus)"; handover row 7 updated.
 
 ## 19 Dec 2026 · Option B2: Hide / Show moved beside "2. Prepare four things"
 
 Asked for by Jes: in the action column, "Hide" could be mistaken for an action on the step (like Review or Start). The toggle now sits on the same line, right after the title "2. Prepare four things". It is a smaller ghost button (32px tall, 14px label, 16px chevron). The action column on that row is left empty so the status tags still line up. Motion and accessibility are unchanged (aria-expanded, aria-controls, region labelled by the title only).
 
 ### Designer to update Figma
-- Your application (B2 Home frames): move the "Hide ^" / "Show v" toggle from the action column to right after "2. Prepare four things"; leave the action column empty on that row. Update the "Toggle" component size (152 x 40 → hug, 32 tall).
+- Done 19 Dec: "DA guided / Accordion row" (both variants) now has a "Title row" with the toggle right after the title; the action slot is empty. Handover row 2 updated.
