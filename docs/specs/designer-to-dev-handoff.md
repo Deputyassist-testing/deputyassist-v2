@@ -1630,7 +1630,7 @@ Asked for by Jes: moving between parts no longer reloads the whole page. Only th
 - Code: `useB2Navigate` and `B2Main` in `components/b2/b2-chrome.tsx` (values at the top: `SWIPE_X`, `SWIPE_OUT_MS`, `SWIPE_IN_MS`); `data-b2-swipe` on the B2GuidePage content column; `overflow-x: clip` in `components/b2/b2-shell.tsx`.
 
 ### Designer to update Figma
-- Interaction handover 5360:10636, row 1 "Page to page": fade-through with 16px move → swipe, 48px, out 160ms ease-exit, in 240ms ease-enter, content column only between medical report pages. The Figma prototype's Dissolve can become Push / Slide in (left for Next, right for Back).
+- Done 19 Dec: Interaction handover 5360:10636, row 1 "Page to page" now describes the swipe. The Figma prototype links keep Dissolve as a stand-in, because Figma's slide transitions move the whole screen, top bar included.
 
 ### Not related, seen while checking
 - At 375px wide the B2 top bar buttons run past the screen edge (page is 582px wide), so phones get a sideways scroll. This was there before the swipe.
@@ -1645,5 +1645,6 @@ Asked for by Jes (not drawn in Figma):
 - **Links are purple.** SGDS links rendered blue (#0269d0). All links on the B2 screens now use the brand purple (`--sgds-link-color-default`), e.g. "Update what the doctor said" on Check the status and "How to file a simplified deputyship application" on Part 4.
 
 ### Designer to update Figma
-- DA guided / Top bar: add a hover state for "Your application" (purple text, light purple bar) and note that the bar is sticky.
-- Accordion: note the hover easing and the scroll-on-open behaviour in the interaction handover (5360:10636).
+- Done 19 Dec: DA guided / Top bar has a new variant "Page=Step · Your application hover"; the component description notes the bar is sticky. Interaction handover 5360:10636 has a new row 11 (sticky top bar, hover, purple links).
+- Done 19 Dec: handover row 3 (accordion) now covers the hover easing and the scroll-on-open (it used to say "no auto-scroll").
+- No Figma change needed for the purple links: Figma already had them purple; only the code was blue.
