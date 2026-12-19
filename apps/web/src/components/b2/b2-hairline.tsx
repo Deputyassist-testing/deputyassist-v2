@@ -49,7 +49,9 @@ export function B2Hairline({ name }: { name: B2HairlineName }) {
 		const reduced = window.matchMedia(
 			"(prefers-reduced-motion: reduce)",
 		).matches;
-		const first = figure.tour.find((p) => p !== null);
+		const first =
+			("intro" in figure ? figure.intro : null) ??
+			figure.tour.find((p) => p !== null);
 		if (!reduced && first) {
 			intro = HL.tour(stage, [first, null], (i: number) => {
 				if (i === 1) {

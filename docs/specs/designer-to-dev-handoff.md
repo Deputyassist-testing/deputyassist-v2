@@ -1598,12 +1598,12 @@ Guesses: none. Open question for Jes: on guide pages the centred 768px column no
 Figma: Hairline / clipboard 5263:60615 (Medical report) and Hairline / family tree 5346:8543 (Relevant persons), in the purple card on B2 Home. Static SVGs: `public/illustrations/` (kept, now unused on Home).
 
 - The purple card on Home now shows moving versions instead of the static SVGs: the clipboard when the medical report is suggested, the family tree after "My doctor will file it".
-- Clipboard: the sheet under the pointer slides out from the stack and its edge lights up; its neighbours nudge after it. New, made 19 Dec from the static clipboard (no earlier moving version).
+- Clipboard: where the pointer is between the free edge and the clip picks a sheet; the sheets above it turn back over the clip like pages, and the picked sheet gets the dark edge. Four sheets: pulse, checklist, temperature curve, grid of doses. Same as the moving version from 17 Dec (claude.ai artifact 5jHKWGUACGwiz2fqF2Veqg). (Fixed 19 Dec: the first push used a different, sliding version by mistake.)
 - Family tree: the person under the pointer lifts and their line to the patient lights up. Same as the moving version from 18 Dec (claude.ai artifact XALDwnpd2w5tgxcr3p9daS).
 - Built on the Hairline engine (`@lucasmarkes/hairline`, MIT), vendored unchanged in `src/lib/b2/hairline/kernel.js` with its LICENSE. Figures: `clipboard.js`, `family-tree.js`. Component: `components/b2/b2-hairline.tsx`. The folder is left out of Biome.
 - Colours: the engine's greys swapped for SGDS product primary 400/300/200, highlight primary/700, as in the static SVGs. Line weight 0.9px.
 - Accessibility: decorative, `aria-hidden`, not focusable. Reduced motion: every move lands at once and the intro is skipped. No loop.
 
 Guesses for Jes to confirm:
-- On load, each graphic plays one short pass on its own (about 3 seconds, under the 5 seconds of WCAG 2.2.2), then waits for the pointer. Figma does not say. Remove the intro if it distracts testers.
+- On load, each graphic plays one short pass on its own (about 3 seconds, under the 5 seconds of WCAG 2.2.2), then waits for the pointer. The clipboard turns back the top sheet to sheet 2, then lets it fall back. Figma does not say. Remove the intro if it distracts testers.
 - On touch screens the graphic answers a tap, as the engine does by default.
