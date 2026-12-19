@@ -163,7 +163,7 @@ export function B2TopBar() {
 						<span
 							style={{ fontSize: "20px", lineHeight: "24px", fontWeight: 600 }}
 						>
-							DeputyAssist
+							Deputyship helper
 						</span>
 					</Link>
 					<Link

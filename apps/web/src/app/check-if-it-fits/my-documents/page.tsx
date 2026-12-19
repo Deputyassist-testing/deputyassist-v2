@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { MyDocumentsPageContent } from "./my-documents-page-content";
 
 export const metadata: Metadata = {
-	title: "My documents · DeputyAssist",
+	title: "My documents · Deputyship helper",
 };
 
 export default function MyDocumentsPage() {

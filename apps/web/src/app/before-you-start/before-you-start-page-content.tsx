@@ -288,7 +288,7 @@ function RequirementsCard() {
 
 			<SgdsAlert show variant="neutral" outlined>
 				<InfoIcon slot="icon" />
-				DeputyAssist does not check if you meet these four requirements. Make
+				Deputyship helper does not check if you meet these four requirements. Make
 				sure you meet all four. Otherwise, the court may reject your
 				application.
 			</SgdsAlert>

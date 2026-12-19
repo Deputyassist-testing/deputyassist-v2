@@ -170,7 +170,7 @@ export function standardApplicationTurn(userMessage: string): HelpTurn {
 	return {
 		userMessage,
 		reply:
-			"You make the standard application through the court. You cannot make it on DeputyAssist. Here is what it covers, and who can help you start.",
+			"You make the standard application through the court. You cannot make it on Deputyship helper. Here is what it covers, and who can help you start.",
 		backLabel: "Back",
 		card: <StandardApplicationCard />,
 	};

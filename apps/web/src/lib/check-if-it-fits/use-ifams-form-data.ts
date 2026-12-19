@@ -52,7 +52,7 @@ function rowValue(rows: Array<{ key: string; value: string }>, key: string) {
 }
 
 /**
- * Everything the iFAMS pages show, worked out from the DeputyAssist answers.
+ * Everything the iFAMS pages show, worked out from the Deputyship helper answers.
  * The applicant's own details always come from the (mock) MyInfo values; only
  * salutation, email and mobile are what the user confirmed in Part 2.
  */

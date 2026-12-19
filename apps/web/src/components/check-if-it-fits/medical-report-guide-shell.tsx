@@ -37,7 +37,7 @@ import {
  *
  * Layout from Figma's "Chat column": 48px between turns, in this order:
  * optional "Back to My plan" (ghost), progress, the user's echoed message,
- * DeputyAssist's reply, then the card(s), also 48px apart. The composer has
+ * Deputyship helper's reply, then the card(s), also 48px apart. The composer has
  * the paperclip (Attach on in step 2).
  *
  * Working arrival (Figma "S06 · Loading" frames and the Motion table): after

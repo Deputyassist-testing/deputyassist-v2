@@ -527,7 +527,7 @@ export const ORDERS: OrderDef[] = [
 		summary: (v) => `${formatMoney(v.amount ?? "")} from ${bankSummary(v)}`,
 	},
 	{
-		// Back in the DeputyAssist Glossary (1r), added to Figma 1 Dec 2026.
+		// Back in the Deputyship helper Glossary (1r), added to Figma 1 Dec 2026.
 		// Not on the mock iFAMS form, so it ticks nothing there (handoff doc).
 		id: "take-out-monthly-amount",
 		topic: "bank-accounts",
@@ -942,7 +942,7 @@ export const ORDERS: OrderDef[] = [
 
 	/* Court cases and others */
 	{
-		// 4a. In the DeputyAssist Glossary, added to Figma 1 Dec 2026. No court
+		// 4a. In the Deputyship helper Glossary, added to Figma 1 Dec 2026. No court
 		// wording in the glossary yet, so the row has no "See court wording".
 		id: "represent-in-court",
 		topic: "court-cases",

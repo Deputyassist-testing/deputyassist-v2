@@ -24,7 +24,7 @@ export type IfamsHooks = {
 	exit: () => void;
 	/** Print mode: the fields cannot be edited. */
 	readOnly?: boolean;
-	/** Shown inside the DeputyAssist pane (?embedded=1): the page's own Submit does nothing. */
+	/** Shown inside the Deputyship helper pane (?embedded=1): the page's own Submit does nothing. */
 	embedded?: boolean;
 };
 
@@ -50,7 +50,7 @@ export type IfamsContext = {
 	saveDraft?: () => void;
 	readDraft: () => PageSnapshots | undefined;
 	rememberRelationship: (code: string) => void;
-	/** True while the answers from DeputyAssist are being filled in: checks stay quiet. */
+	/** True while the answers from Deputyship helper are being filled in: checks stay quiet. */
 	prefilling: boolean;
 };
 

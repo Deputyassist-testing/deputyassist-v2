@@ -9,7 +9,7 @@ import { SgdsButton } from "../../../../lib/sgds/dynamic-components";
 /**
  * S08i "Which should I pick?" (node 3038:47842). Reached from the "Which
  * orders should I choose?" link on the Bank-accounts order-picking screen.
- * DeputyAssist explicitly declines to choose orders for the user (legal
+ * Deputyship helper explicitly declines to choose orders for the user (legal
  * advice boundary), gives one concrete example of why 2 orders go together,
  * then lists 4 "People who can help" orgs and 2 bottom actions.
  */
@@ -77,7 +77,7 @@ export function HelpPageContent() {
 							margin: 0,
 						}}
 					>
-						DeputyAssist can explain the process. These organisations can give
+						Deputyship helper can explain the process. These organisations can give
 						advice about your situation.
 					</p>
 				</div>

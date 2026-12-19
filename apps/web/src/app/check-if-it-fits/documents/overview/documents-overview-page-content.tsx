@@ -46,7 +46,7 @@ import { SgdsAlert, SgdsButton } from "../../../../lib/sgds/dynamic-components";
  * - S09a first visit (3989:72869), S09b coming back (3989:73139),
  *   S09a · State · 2 deputies (3989:75682).
  * - "Add file" / "Replace" swaps in the S09c card in place (3989:73023). No
- *   new chat turn; only DeputyAssist's line and the step label change.
+ *   new chat turn; only Deputyship helper's line and the step label change.
  * - "How to get it" on the bank and CPF rows opens a short help reply in
  *   the chat (4097:32142, 4097:32430), like Get help.
  * - "See status" on the Medical report row shows the SGDS loading state for

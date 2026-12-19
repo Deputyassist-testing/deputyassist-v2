@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "../../lib/motion/swipe";
 import { SgdsButton, SgdsIcon } from "../../lib/sgds/dynamic-components";
 
 /*
- * Ask DeputyAssist, bottom-right corner (Figma components "DA guided / Chat
+ * Ask Deputyship helper, bottom-right corner (Figma components "DA guided / Chat
  * button" 5244:55495, "DA guided / Chat window / Just opened" 5256:58360 and
  * "DA guided / Chat window" 5245:55899; open state frame 5354:10271).
  *
@@ -223,7 +223,7 @@ export function B2Chat() {
 						onClick={open}
 					>
 						<SgdsIcon slot="leftIcon" name="star-ai" />
-						Ask DeputyAssist
+						Ask Deputyship helper
 					</SgdsButton>
 				</div>
 			) : null}
@@ -280,13 +280,13 @@ export function B2Chat() {
 								color: "var(--sgds-color-default)",
 							}}
 						>
-							Ask DeputyAssist
+							Ask Deputyship helper
 						</h2>
 						{/* PLACEHOLDER — confirm against Figma: no accessible name for the close button. */}
 						<button
 							type="button"
 							className="b2-chat-close"
-							aria-label="Close Ask DeputyAssist"
+							aria-label="Close Ask Deputyship helper"
 							onClick={close}
 						>
 							<SgdsIcon name="cross" size="sm" />
@@ -485,7 +485,7 @@ export function B2Chat() {
 										}}
 									>
 										<span aria-hidden="true">• • •</span>
-										<span className="b2-sr-only">DeputyAssist is typing</span>
+										<span className="b2-sr-only">Deputyship helper is typing</span>
 									</p>
 								) : null}
 							</>
@@ -534,7 +534,7 @@ export function B2Chat() {
 								color: "var(--sgds-color-subtle)",
 							}}
 						>
-							DeputyAssist cannot give legal advice.
+							Deputyship helper cannot give legal advice.
 						</p>
 					</form>
 				</div>

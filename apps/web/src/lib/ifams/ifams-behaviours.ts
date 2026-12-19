@@ -605,7 +605,7 @@ function wirePage8(ctx: IfamsContext, data: IfamsFormData | undefined) {
 	const submit = byId<HTMLButtonElement>("submitApplicationBtn");
 	if (!submit) return;
 	on(submit, "click", () => {
-		// Inside the DeputyAssist pane the back end submits, not this button.
+		// Inside the Deputyship helper pane the back end submits, not this button.
 		if (ctx.hooks.embedded) return;
 		const error = byId("submitErrorDv");
 		const ticked = boxes.every((box) => box?.checked);

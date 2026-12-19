@@ -4,7 +4,7 @@ import { DocumentsProvider } from "../../lib/check-if-it-fits/documents-state";
 import { MedicalReportGuideProvider } from "../../lib/check-if-it-fits/medical-report-guide-state";
 import { WelcomePageContent } from "./welcome-page-content";
 
-export const metadata: Metadata = { title: "My next step · DeputyAssist" };
+export const metadata: Metadata = { title: "My next step · Deputyship helper" };
 
 export default function WelcomePage() {
 	return (

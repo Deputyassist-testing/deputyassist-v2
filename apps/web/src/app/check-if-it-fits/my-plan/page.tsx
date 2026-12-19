@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { MyPlanPageContent } from "./my-plan-page-content";
 
 export const metadata: Metadata = {
-	title: "My plan · DeputyAssist",
+	title: "My plan · Deputyship helper",
 };
 
 export default function MyPlanPage() {

@@ -67,7 +67,7 @@ const ERROR_MESSAGE = "Select which application you want to make.";
 const STANDARD_CHOSEN_TURN: HelpTurn = {
 	userMessage: "Standard application",
 	reply:
-		"You chose the standard application. You make it through the court. You cannot make it on DeputyAssist. Many people use a lawyer. These people can help you start.",
+		"You chose the standard application. You make it through the court. You cannot make it on Deputyship helper. Many people use a lawyer. These people can help you start.",
 	backLabel: "Back to the comparison",
 };
 

@@ -100,7 +100,7 @@
 .ifams-submitted__actions .btn {
 	margin-right: 0.5rem;
 }
-/* Embedded in the DeputyAssist pane: the user does not press Submit here (the back end does). */
+/* Embedded in the Deputyship helper pane: the user does not press Submit here (the back end does). */
 body[data-ifams-embedded="true"] .ifams-declaration__submit {
 	display: none;
 }

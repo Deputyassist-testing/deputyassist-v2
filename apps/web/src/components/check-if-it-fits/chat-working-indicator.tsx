@@ -66,7 +66,7 @@ export function ChatWorkingIndicator() {
 						color: "var(--sgds-color-default)",
 					}}
 				>
-					DeputyAssist
+					Deputyship helper
 				</strong>
 			</div>
 			<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>

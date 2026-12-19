@@ -21,7 +21,7 @@ import {
 	SgdsCheckbox,
 } from "../../lib/sgds/dynamic-components";
 
-// S04-0 · Welcome to DeputyAssist — Figma node 4343:36212 on "[Jes WIP]
+// S04-0 · Welcome to Deputyship helper — Figma node 4343:36212 on "[Jes WIP]
 // After UT report". Error state 4343:36485. Figma note 4343:36292: shows
 // once, after login; not counted as a question (no progress bar).
 // "Start" with the box unticked shows the error.
@@ -29,7 +29,7 @@ import {
 const ERROR_MESSAGE = "Tick the box to confirm that you understand.";
 
 const ACKNOWLEDGE_LABEL =
-	"I understand that I need to check my details before I submit, and that DeputyAssist is not responsible for the court's decision.";
+	"I understand that I need to check my details before I submit, and that Deputyship helper is not responsible for the court's decision.";
 
 const THINGS_TO_KNOW = [
 	{
@@ -38,10 +38,10 @@ const THINGS_TO_KNOW = [
 	},
 	{
 		title: "You check the form, then submit it here",
-		body: "DeputyAssist uses your answers to fill in the form. Check it before you submit. When you select Submit, DeputyAssist submits it on iFAMS, the court's system, for you.",
+		body: "Deputyship helper uses your answers to fill in the form. Check it before you submit. When you select Submit, Deputyship helper submits it on iFAMS, the court's system, for you.",
 	},
 	{
-		title: "DeputyAssist can make errors",
+		title: "Deputyship helper can make errors",
 		body: "Check that all your details are correct before you submit. The court makes the final decision on your application.",
 	},
 ];
@@ -59,7 +59,7 @@ export function WelcomePageContent() {
 							fontWeight: 600,
 						}}
 					>
-						Hello, Rachel. Welcome to DeputyAssist.
+						Hello, Rachel. Welcome to Deputyship helper.
 					</span>
 					<span style={{ display: "block", lineHeight: "24px" }}>
 						I am your AI assistant. I will guide you through the simplified
@@ -121,7 +121,7 @@ function ThingsToKnowCard() {
 						margin: 0,
 					}}
 				>
-					Three things to know about DeputyAssist
+					Three things to know about Deputyship helper
 				</h2>
 				<p
 					style={{

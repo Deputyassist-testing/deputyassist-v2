@@ -19,7 +19,7 @@ import {
  * - `doctorWillFile`: set by Continue on Part 4 with "My doctor will file it
  *   on iFAMS". Your application then shows Flow 7 (medical report Pending,
  *   Relevant persons suggested next) instead of Flow 1.
- * - the Ask DeputyAssist chat (open or closed, and its messages).
+ * - the Ask Deputyship helper chat (open or closed, and its messages).
  *
  * Kept in sessionStorage so a refresh on GitHub Pages does not lose it.
  * /ut/b clears it, so each participant starts fresh.
