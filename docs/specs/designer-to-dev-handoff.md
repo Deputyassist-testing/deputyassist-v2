@@ -1685,3 +1685,22 @@ Asked for by Jes (option chosen from Mobbin references: skeleton in the main con
 
 After checking against the SGDS H1 pattern (Jes): every B2 page title (Your application, Parts 1 to 4, What happens next, Check the status, File it yourself parts, Saved, Not in this test) uses heading-xl, which steps with the screen like SGDS themes/responsive.css: 32/40 below 1024px, 36/44 from 1024px, 40/48 from 1440px. Part titles were 32/40 (heading-lg) before. Code: `.b2-h1` in `app/globals.css`. Figma: the 14 part titles now use the "heading/xl-bold" text style; the mobile frames use the Responsive collection's Mobile mode, so they show 32/40.
 - The B2 app does not import SGDS `themes/responsive.css` (it would also resize other components at 1024–1439px), so only page titles step for now. The real build should decide whether to load it.
+
+## 19 Dec 2026 · Option B2: mobile layout (below 768px)
+
+Figma: section "Mobile · Option B2 · 390" 5414:12096 — M1 Your application 5414:12495, M1b Ask Deputyship guide open 5414:12972, M2 Part 1 of 4 5414:12113. Checked against the SGDS layouts and patterns skills.
+- Breakpoint: below 768px. Layout is CSS (`app/globals.css`, "B2 mobile"), so phones get it on first paint. `useIsMobile` (`lib/b2/use-is-mobile.ts`) only changes button order and fullWidth.
+- Page frame: 20px sides (SGDS container below 512px), 24px top, 104px bottom; SGDS mobile type (page title 32/40, card title 28/32, stage titles 20/24, section titles 18/24, lead 18/28).
+- Top bar 56px: logo and name; Save and exit and Menu as SGDS icon buttons (aria-labels "Save and exit", "Menu"). Menu opens an SGDS drawer from the right with Your application, My documents (not in the test) and Get help from a person (opens the chat and asks for a person). The Ask button hides while the menu is open.
+- Your application: card stacks, graphic hidden, full-width button; steps then My documents in one column. Step rows: title and detail, then the tag; Start / Review on the right; rows without an action drop the empty column.
+- Part pages: progress labels stack; Back / Next are full width and stacked with Next first. The DOM order changes with the layout, so focus order matches what is seen.
+- Ask Deputyship guide: opens as a sheet 48px from the top, full width, 16px top corners, page dimmed (rgba 0,0,0,0.4) and not scrollable behind. Selecting the dimmed page closes it, like × and Escape. Button sits 20px from the right.
+- Loading skeleton fits the screen width.
+
+### Guesses (check these)
+- Menu contents and the drawer for it (SGDS drawer, placement end) are our pick; Figma shows only the icon buttons.
+- Selecting the dimmed page closes the chat (not drawn in Figma).
+- The chat window stays aria-modal=false on mobile, though it covers the page.
+
+### Designer to update Figma
+- Add a "Menu open" state for the mobile top bar (drawer with the three links).

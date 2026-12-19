@@ -674,3 +674,197 @@ sgds-accordion-item.da-stage-previous.da-stage-selected {
 		line-height: 48px;
 	}
 }
+
+/* ------------------------------------------------------------------ */
+/* B2 mobile, below 768px (Jes, 19 Dec)                                  */
+/* Figma: section "Mobile · Option B2 · 390" 5414:12096 (M1, M1b, M2).  */
+/* Inline styles hold the desktop layout, so these rules use !important. */
+/* ------------------------------------------------------------------ */
+
+/* Mobile-only pieces are hidden on desktop. */
+.b2-only-mobile {
+	display: none !important;
+}
+
+@media screen and (max-width: 767px) {
+	.b2-only-mobile {
+		display: flex !important;
+	}
+	.b2-only-desktop {
+		display: none !important;
+	}
+
+	/* Top bar: 56px, logo left, Save and exit + Menu icon buttons right. */
+	.b2-topbar {
+		height: 56px !important;
+		padding: 0 8px 0 20px !important;
+	}
+	.b2-logo-name {
+		font-size: 18px !important;
+	}
+
+	/* Page frames: SGDS container below 512px is 100% - 40px (20px sides). */
+	.b2-page-main {
+		padding: 24px 20px 104px !important;
+		gap: 24px !important;
+	}
+	.b2-guide-col {
+		gap: 32px !important;
+	}
+	.b2-progress-labels {
+		flex-direction: column !important;
+		gap: 2px;
+	}
+
+	/* SGDS responsive type, mobile values. */
+	.b2-lead {
+		font-size: 18px !important;
+		line-height: 28px !important;
+	}
+	.b2-h2-lg {
+		font-size: 28px !important;
+		line-height: 32px !important;
+	}
+	.b2-h2-sm {
+		font-size: 20px !important;
+		line-height: 24px !important;
+	}
+	.b2-h3-section {
+		font-size: 18px !important;
+		line-height: 24px !important;
+	}
+
+	/* Your application */
+	.b2-home-main {
+		padding: 24px 20px 104px !important;
+		gap: 32px !important;
+	}
+	.b2-next-card {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 16px !important;
+		padding: 24px 20px !important;
+	}
+	.b2-next-graphic {
+		display: none !important;
+	}
+	.b2-home-cols {
+		flex-direction: column !important;
+		gap: 40px !important;
+	}
+	.b2-home-steps {
+		width: 100% !important;
+	}
+
+	/* Step rows stack: title and detail, then the tag; action on the right. */
+	.b2-row {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 12px !important;
+		row-gap: 6px;
+		align-items: center !important;
+	}
+	.b2-row-text {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.b2-row-tag {
+		grid-column: 1;
+		grid-row: 2;
+		width: auto !important;
+	}
+	.b2-row-action {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		width: auto !important;
+	}
+	.b2-row-action-empty {
+		display: none !important;
+	}
+	.b2-substeps {
+		padding-left: 16px !important;
+	}
+
+	/* Ask Deputyship guide: a sheet 48px from the top, page dimmed behind. */
+	.b2-chat-float {
+		right: 20px !important;
+	}
+	.b2-chat-window {
+		left: 0 !important;
+		right: 0 !important;
+		top: 48px !important;
+		bottom: 0 !important;
+		width: 100% !important;
+		height: auto !important;
+		max-height: none !important;
+		border-radius: 16px 16px 0 0 !important;
+		border-bottom: 0 !important;
+	}
+	.b2-chat-scrim {
+		display: block !important;
+	}
+	/* The page does not scroll behind the open sheet. */
+	body:has(.b2-chat-scrim) {
+		overflow: hidden;
+	}
+
+	/* Loading skeleton never wider than the screen. */
+	.b2-skel sgds-skeleton {
+		max-width: 100%;
+	}
+	.b2-skel-cols {
+		flex-direction: column !important;
+		gap: 40px !important;
+	}
+}
+
+/* Scrim behind the mobile chat sheet (hidden on desktop). */
+.b2-chat-scrim {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 29;
+	background: rgba(0, 0, 0, 0.4);
+}
+
+/* Mobile menu drawer links (top bar Menu, below 768px). */
+.b2-menu {
+	display: flex;
+	flex-direction: column;
+}
+.b2-menu a,
+.b2-menu button {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 48px;
+	padding: 12px 0;
+	border: 0;
+	border-bottom: 1px solid var(--sgds-border-color-muted);
+	background: none;
+	font: inherit;
+	font-size: 16px;
+	line-height: 24px;
+	text-align: left;
+	text-decoration: none;
+	color: var(--sgds-color-default);
+	cursor: pointer;
+}
+.b2-menu a[aria-current="page"] {
+	color: var(--sgds-primary-color-default);
+	font-weight: 600;
+}
+.b2-menu a:hover,
+.b2-menu button:hover {
+	color: var(--sgds-primary-color-default);
+}
+.b2-menu a:focus-visible,
+.b2-menu button:focus-visible {
+	outline: var(--sgds-outline-focus);
+	outline-offset: 2px;
+}
+
+/* The Ask button hides while the mobile menu drawer is open. */
+.b2-root:has(.b2-topbar sgds-drawer[open]) .b2-chat-float {
+	visibility: hidden;
+}

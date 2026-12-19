@@ -8,8 +8,10 @@ import { prefersReducedMotion } from "../../lib/motion/swipe";
 import { B2LoadingSkeleton, type SkeletonKind } from "./b2-loading";
 import {
 	SgdsButton,
+	SgdsDrawer,
 	SgdsFooter,
 	SgdsIcon,
+	SgdsIconButton,
 } from "../../lib/sgds/dynamic-components";
 
 /*
@@ -300,9 +302,15 @@ export function B2TopBar() {
 	const navigate = useB2Navigate();
 	const onHome =
 		pathname === B2_ROUTES.home || pathname === `${B2_ROUTES.home}/`;
+	const [menuOpen, setMenuOpen] = useState(false);
+	const goFromMenu = (href: string, direction: Direction) => {
+		setMenuOpen(false);
+		navigate(href, direction);
+	};
 
 	return (
 		<header
+			className="b2-topbar"
 			style={{
 				// Sticky: the top bar stays at the top of the screen while the page
 				// scrolls (Jes, 19 Dec). Below the Ask chat (z-index 20 and 30).
@@ -355,6 +363,7 @@ export function B2TopBar() {
 							<SgdsIcon name="star-ai" size="lg" />
 						</span>
 						<span
+							className="b2-logo-name"
 							style={{ fontSize: "20px", lineHeight: "24px", fontWeight: 600 }}
 						>
 							Deputyship guide
@@ -363,7 +372,7 @@ export function B2TopBar() {
 					{/* Hover and focus styles: .b2-nav-link in globals.css */}
 					<Link
 						href={B2_ROUTES.home}
-						className="b2-nav-link"
+						className="b2-nav-link b2-only-desktop"
 						aria-current={onHome ? "page" : undefined}
 						onClick={(event) => {
 							event.preventDefault();
@@ -374,7 +383,10 @@ export function B2TopBar() {
 						Your application
 					</Link>
 				</nav>
-				<div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+				<div
+					className="b2-only-desktop"
+					style={{ display: "flex", alignItems: "center", gap: "16px" }}
+				>
 					<span
 						style={{
 							fontSize: "14px",
@@ -393,7 +405,69 @@ export function B2TopBar() {
 						Save and exit
 					</SgdsButton>
 				</div>
+				{/* Mobile (below 768px, Figma "DA guided / Top bar · Mobile"
+				    5414:12097): Save and exit and Menu as icon buttons. */}
+				<div className="b2-only-mobile" style={{ alignItems: "center" }}>
+					<SgdsIconButton
+						name="save"
+						variant="ghost"
+						tone="brand"
+						ariaLabel="Save and exit"
+						onClick={() => navigate(B2_ROUTES.saved, "forward")}
+					/>
+					<SgdsIconButton
+						name="list"
+						variant="ghost"
+						tone="neutral"
+						ariaLabel="Menu"
+						onClick={() => setMenuOpen(true)}
+					/>
+				</div>
 			</div>
+			{/* Mobile menu: Your application, My documents, Get help. */}
+			<SgdsDrawer
+				open={menuOpen}
+				placement="end"
+				size="sm"
+				ariaLabel="Menu"
+				onSgdsRequestClose={() => setMenuOpen(false)}
+				onSgdsAfterHide={() => setMenuOpen(false)}
+			>
+				<span slot="title">Menu</span>
+				<nav aria-label="Menu" className="b2-menu">
+					<a
+						href={B2_ROUTES.home}
+						aria-current={onHome ? "page" : undefined}
+						onClick={(event) => {
+							event.preventDefault();
+							goFromMenu(B2_ROUTES.home, "home");
+						}}
+					>
+						<SgdsIcon name="house" size="md" />
+						Your application
+					</a>
+					<a
+						href={B2_ROUTES.notInThisTest}
+						onClick={(event) => {
+							event.preventDefault();
+							goFromMenu(B2_ROUTES.notInThisTest, "forward");
+						}}
+					>
+						<SgdsIcon name="folder" size="md" />
+						My documents
+					</a>
+					<button
+						type="button"
+						onClick={() => {
+							setMenuOpen(false);
+							window.dispatchEvent(new Event("b2:get-help"));
+						}}
+					>
+						<SgdsIcon name="life-buoy" size="md" />
+						Get help from a person
+					</button>
+				</nav>
+			</SgdsDrawer>
 		</header>
 	);
 }
@@ -435,6 +509,7 @@ export function B2StepProgress({
 				))}
 			</div>
 			<div
+				className="b2-progress-labels"
 				style={{
 					display: "flex",
 					justifyContent: "space-between",
@@ -476,7 +551,7 @@ export function B2GuidePage({
 }) {
 	return (
 		<B2Main>
-			<main style={pageMainStyle}>
+			<main className="b2-page-main" style={pageMainStyle}>
 				{progress ? (
 					<B2StepProgress
 						step={2}
@@ -486,6 +561,7 @@ export function B2GuidePage({
 				) : null}
 				<div
 					data-b2-swipe=""
+					className="b2-guide-col"
 					style={{
 						display: "flex",
 						flexDirection: "column",

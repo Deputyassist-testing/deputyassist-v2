@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { useIsMobile } from "../../lib/b2/use-is-mobile";
 import {
 	AccordionRow,
 	ListRow,
@@ -57,7 +58,9 @@ function StageHeading({
 	return (
 		<div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
 			<div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-				<h2 style={stageTitleStyle}>{title}</h2>
+				<h2 className="b2-h2-sm" style={stageTitleStyle}>
+					{title}
+				</h2>
 				<SgdsBadge variant="neutral" outlined>
 					{stage}
 				</SgdsBadge>
@@ -73,6 +76,7 @@ const CANNOT_START_HINT =
 
 export default function YourApplicationPage() {
 	const { ready, doctorWillFile } = useB2();
+	const mobile = useIsMobile();
 	const navigate = useB2Navigate();
 	const elsewhere = () => navigate(B2_ROUTES.notInThisTest, "forward");
 
@@ -99,6 +103,7 @@ export default function YourApplicationPage() {
 	return (
 		<B2Main>
 			<main
+				className="b2-home-main"
 				style={{
 					display: "flex",
 					flexDirection: "column",
@@ -125,6 +130,7 @@ export default function YourApplicationPage() {
 						Your application
 					</h1>
 					<p
+						className="b2-lead"
 						style={{
 							margin: 0,
 							fontSize: "20px",
@@ -139,6 +145,7 @@ export default function YourApplicationPage() {
 				{/* Next step card */}
 				<section
 					aria-label={next.caption}
+					className="b2-next-card"
 					style={{
 						display: "flex",
 						alignItems: "center",
@@ -170,6 +177,7 @@ export default function YourApplicationPage() {
 								{next.caption}
 							</p>
 							<h2
+								className="b2-h2-lg"
 								style={{
 									margin: 0,
 									fontSize: "32px",
@@ -187,6 +195,7 @@ export default function YourApplicationPage() {
 							<SgdsButton
 								variant="primary"
 								className="da-arrow-nudge"
+								fullWidth={mobile}
 								onClick={next.onClick}
 							>
 								<SgdsIcon slot="leftIcon" name="arrow-right" />
@@ -195,14 +204,18 @@ export default function YourApplicationPage() {
 						</div>
 					</div>
 					{/* Decorative moving Hairline graphic, 400 x 320, hidden from screen readers. */}
-					<B2Hairline name={next.graphic} />
+					<div className="b2-next-graphic" style={{ display: "contents" }}>
+						<B2Hairline name={next.graphic} />
+					</div>
 				</section>
 
 				<div
+					className="b2-home-cols"
 					style={{ display: "flex", gap: "128px", alignItems: "flex-start" }}
 				>
 					{/* Steps */}
 					<div
+						className="b2-home-steps"
 						style={{
 							width: "640px",
 							flexShrink: 0,
@@ -318,7 +331,11 @@ export default function YourApplicationPage() {
 							gap: "16px",
 						}}
 					>
-						<h2 id="b2-my-documents" style={stageTitleStyle}>
+						<h2
+							id="b2-my-documents"
+							className="b2-h2-sm"
+							style={stageTitleStyle}
+						>
 							My documents
 						</h2>
 						<div

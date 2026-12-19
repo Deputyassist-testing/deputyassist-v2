@@ -9,7 +9,10 @@ export default function SavedPage() {
 	const router = useRouter();
 	return (
 		<B2Main>
-			<main style={{ ...pageMainStyle, paddingTop: "56px", gap: "24px" }}>
+			<main
+				className="b2-page-main"
+				style={{ ...pageMainStyle, paddingTop: "56px", gap: "24px" }}
+			>
 				<h1
 					className="b2-h1"
 					tabIndex={-1}

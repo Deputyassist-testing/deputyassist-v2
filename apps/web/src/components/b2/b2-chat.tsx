@@ -145,6 +145,17 @@ export function B2Chat() {
 		}
 	}, [chatOpen, mounted]);
 
+	// "Get help from a person" in the mobile top-bar menu opens the chat and
+	// asks for a person, as the same button inside the chat does.
+	useEffect(() => {
+		const onHelp = () => {
+			open();
+			askForPerson("Get help from a person");
+		};
+		window.addEventListener("b2:get-help", onHelp);
+		return () => window.removeEventListener("b2:get-help", onHelp);
+	});
+
 	// Escape closes.
 	useEffect(() => {
 		if (!chatOpen) return;
@@ -246,6 +257,7 @@ export function B2Chat() {
 			{!chatOpen ? (
 				<div
 					ref={buttonRef}
+					className="b2-chat-float"
 					style={{
 						position: "fixed",
 						right: "32px",
@@ -267,9 +279,15 @@ export function B2Chat() {
 				</div>
 			) : null}
 
+			{/* Mobile only (CSS): the page behind the chat sheet is dimmed;
+			    selecting it closes the chat, like ×. */}
+			{chatOpen ? (
+				<div className="b2-chat-scrim" aria-hidden="true" onClick={close} />
+			) : null}
 			{mounted ? (
 				<div
 					ref={windowRef}
+					className="b2-chat-window"
 					role="dialog"
 					aria-modal="false"
 					aria-labelledby="b2-chat-title"

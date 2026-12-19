@@ -78,8 +78,13 @@ function HomeSkeleton() {
 				<Bone w="520px" h="24px" />
 			</div>
 			<Bone w="100%" h="336px" radius="24px" />
-			<div style={{ display: "flex", gap: "128px", alignItems: "flex-start" }}>
-				<div style={{ ...col(16), flex: "0 1 640px", minWidth: 0 }}>
+			<div
+				className="b2-skel-cols"
+				style={{ display: "flex", gap: "128px", alignItems: "flex-start" }}
+			>
+				<div
+					style={{ ...col(16), flex: "0 1 640px", minWidth: 0, width: "100%" }}
+				>
 					<Bone w="160px" h="28px" />
 					<Bone w="280px" h="20px" />
 					{[0, 1, 2, 3, 4].map((key) => (
@@ -101,7 +106,9 @@ function HomeSkeleton() {
 						</div>
 					))}
 				</div>
-				<div style={{ ...col(12), flex: "0 1 400px", minWidth: 0 }}>
+				<div
+					style={{ ...col(12), flex: "0 1 400px", minWidth: 0, width: "100%" }}
+				>
 					<Bone w="160px" h="28px" />
 					<Bone w="100%" h="20px" />
 					<Bone w="90%" h="20px" />
@@ -114,7 +121,7 @@ function HomeSkeleton() {
 
 export function B2LoadingSkeleton({ kind }: { kind: SkeletonKind }) {
 	return (
-		<div role="status" aria-live="polite">
+		<div role="status" aria-live="polite" className="b2-skel">
 			<span className="b2-sr-only">Loading</span>
 			<div aria-hidden="true">
 				{kind === "home" ? <HomeSkeleton /> : <GuideSkeleton />}

@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useIsMobile } from "../../lib/b2/use-is-mobile";
 import { prefersReducedMotion } from "../../lib/motion/swipe";
 import {
 	SgdsAccordion,
@@ -118,6 +119,7 @@ export function BulletList({ items }: { items: string[] }) {
 export function SectionTitle({ children }: { children: ReactNode }) {
 	return (
 		<h2
+			className="b2-h3-section"
 			style={{
 				margin: 0,
 				fontSize: "20px",
@@ -378,24 +380,44 @@ export function GuideActions({
 	onNext?: () => void;
 }) {
 	const navigate = useB2Navigate();
+	// Mobile (Figma M2 5414:12113): full-width buttons, stacked, Next first.
+	// The DOM order changes too, so focus order matches what is seen.
+	const mobile = useIsMobile();
+	const backButton = back ? (
+		<SgdsButton
+			key="back"
+			variant="outline"
+			fullWidth={mobile}
+			onClick={() => navigate(back, "back")}
+		>
+			<SgdsIcon slot="leftIcon" name="arrow-left" />
+			Back
+		</SgdsButton>
+	) : null;
+	const nextButton = (
+		<SgdsButton
+			key="next"
+			variant="primary"
+			fullWidth={mobile}
+			onClick={() => {
+				if (onNext) onNext();
+				else if (next) navigate(next, "forward");
+			}}
+		>
+			<SgdsIcon slot="leftIcon" name="arrow-right" />
+			{nextLabel}
+		</SgdsButton>
+	);
 	return (
-		<div style={{ display: "flex", gap: "12px", paddingTop: "8px" }}>
-			{back ? (
-				<SgdsButton variant="outline" onClick={() => navigate(back, "back")}>
-					<SgdsIcon slot="leftIcon" name="arrow-left" />
-					Back
-				</SgdsButton>
-			) : null}
-			<SgdsButton
-				variant="primary"
-				onClick={() => {
-					if (onNext) onNext();
-					else if (next) navigate(next, "forward");
-				}}
-			>
-				<SgdsIcon slot="leftIcon" name="arrow-right" />
-				{nextLabel}
-			</SgdsButton>
+		<div
+			style={{
+				display: "flex",
+				flexDirection: mobile ? "column" : "row",
+				gap: "12px",
+				paddingTop: "8px",
+			}}
+		>
+			{mobile ? [nextButton, backButton] : [backButton, nextButton]}
 		</div>
 	);
 }
@@ -435,6 +457,7 @@ export function StatusTag({
 	);
 	return (
 		<span
+			className="b2-row-tag"
 			ref={hostRef}
 			style={{
 				display: "flex",
@@ -498,6 +521,7 @@ function RowText({
 	);
 	return (
 		<div
+			className="b2-row-text"
 			style={{
 				flex: "1 0 0",
 				minWidth: 0,
@@ -540,7 +564,10 @@ function RowAction({
 	title: string;
 }) {
 	return (
-		<div style={{ width: "152px", flexShrink: 0, display: "flex" }}>
+		<div
+			className={label ? "b2-row-action" : "b2-row-action b2-row-action-empty"}
+			style={{ width: "152px", flexShrink: 0, display: "flex" }}
+		>
 			{label ? (
 				<SgdsButton
 					variant="ghost"
@@ -577,7 +604,7 @@ export function ListRow({
 	statusHint?: string;
 }) {
 	return (
-		<div style={rowStyle(16)}>
+		<div className="b2-row" style={rowStyle(16)}>
 			<RowText title={title} detail={detail} weight={600} />
 			<StatusTag label={status} tone={tone} hint={statusHint} />
 			<RowAction label={action} onClick={onAction} title={title} />
@@ -601,7 +628,7 @@ export function SubStepRow({
 	onAction: () => void;
 }) {
 	return (
-		<div style={rowStyle(12)} data-b2-substep="">
+		<div className="b2-row" style={rowStyle(12)} data-b2-substep="">
 			<RowText title={title} detail={detail} weight={400} />
 			<StatusTag label={status} tone={tone} />
 			<RowAction label={action} onClick={onAction} title={title} />
@@ -703,7 +730,7 @@ export function AccordionRow({
 
 	return (
 		<>
-			<div style={rowStyle(16)}>
+			<div className="b2-row" style={rowStyle(16)}>
 				{/* Hide / Show sits right after the title (Jes, 19 Dec), so it
 				    reads as part of the step heading, not as the step's action. */}
 				<RowText
@@ -736,7 +763,10 @@ export function AccordionRow({
 				/>
 				<StatusTag label={status} tone={tone} />
 				{/* Empty action column keeps the tags lined up with the other rows. */}
-				<span style={{ width: "152px", flexShrink: 0 }} />
+				<span
+					className="b2-row-action b2-row-action-empty"
+					style={{ width: "152px", flexShrink: 0 }}
+				/>
 			</div>
 			<section
 				ref={wrapRef}
@@ -746,6 +776,7 @@ export function AccordionRow({
 			>
 				<div style={{ paddingBottom: "24px" }}>
 					<div
+						className="b2-substeps"
 						style={{
 							borderLeft: "3px solid var(--sgds-primary-color-default)",
 							paddingLeft: "29px",
