@@ -555,11 +555,31 @@ sgds-accordion-item.da-stage-previous.da-stage-selected {
 	flex-shrink: 0;
 	border: 0;
 	border-radius: 999px;
-	background: var(--sgds-btn-primary-brand-default-bg, var(--sgds-primary-color-default));
+	background: var(
+		--sgds-btn-primary-brand-default-bg,
+		var(--sgds-primary-color-default)
+	);
 	color: var(--sgds-color-fixed-light, #fff);
 	cursor: pointer;
 }
 .b2-composer-send:disabled {
 	opacity: 0.4;
 	cursor: not-allowed;
+}
+
+/* B2 Home card button (19 Dec 2026, Jes): on hover, the arrow moves right by
+   4px. Also on keyboard focus, so keyboard users get the same cue. Reduced
+   motion: the arrow stays put. */
+.da-arrow-nudge sgds-icon[slot="leftIcon"] {
+	transition: transform 200ms var(--ease-standard);
+}
+.da-arrow-nudge:hover sgds-icon[slot="leftIcon"],
+.da-arrow-nudge:focus-within sgds-icon[slot="leftIcon"] {
+	transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+	.da-arrow-nudge sgds-icon[slot="leftIcon"] {
+		transition: none;
+		transform: none !important;
+	}
 }

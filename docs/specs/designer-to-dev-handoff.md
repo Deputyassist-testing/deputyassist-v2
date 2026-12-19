@@ -1607,3 +1607,11 @@ Figma: Hairline / clipboard 5263:60615 (Medical report) and Hairline / family tr
 Guesses for Jes to confirm:
 - On load, each graphic plays one short pass on its own (about 3 seconds, under the 5 seconds of WCAG 2.2.2), then waits for the pointer. The clipboard turns back the top sheet to sheet 2, then lets it fall back. Figma does not say. Remove the intro if it distracts testers.
 - On touch screens the graphic answers a tap, as the engine does by default.
+
+## 19 Dec 2026 · Option B2: arrow nudge on the Home card button
+
+- Asked for by Jes (not drawn in Figma): on the purple card's button on B2 Home ("Start medical report", and the same button in the family tree state), the arrow icon moves right by 4px on hover and on keyboard focus. 200ms, `--ease-standard`. With reduced motion the arrow stays put.
+- Code: class `da-arrow-nudge` on the button (`app/b2/page.tsx`), styles at the end of `app/globals.css`.
+
+### Designer to update Figma
+- B2 Home card button: add the hover state (arrow 4px to the right) or an interaction note, as Figma shows no hover for it yet.

@@ -181,7 +181,11 @@ export default function YourApplicationPage() {
 							<p style={subtleStyle}>{next.text}</p>
 						</div>
 						<div>
-							<SgdsButton variant="primary" onClick={next.onClick}>
+							<SgdsButton
+								variant="primary"
+								className="da-arrow-nudge"
+								onClick={next.onClick}
+							>
 								<SgdsIcon slot="leftIcon" name="arrow-right" />
 								{next.button}
 							</SgdsButton>
