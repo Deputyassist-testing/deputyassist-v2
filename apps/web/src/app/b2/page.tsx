@@ -11,6 +11,7 @@ import {
 	B2Main,
 	useB2Navigate,
 } from "../../components/b2/b2-chrome";
+import { B2Hairline } from "../../components/b2/b2-hairline";
 import { useB2 } from "../../lib/b2/b2-state";
 import {
 	SgdsBadge,
@@ -80,7 +81,7 @@ export default function YourApplicationPage() {
 				text: "Tell us about the patient’s close family. The court will ask them to give consent.",
 				button: "Start relevant persons",
 				onClick: elsewhere,
-				graphic: "illustrations/hairline-family-tree.svg",
+				graphic: "family-tree" as const,
 			}
 		: {
 				caption: "Suggested first",
@@ -88,10 +89,8 @@ export default function YourApplicationPage() {
 				text: "It usually takes 4 to 12 weeks, plus waiting time. You can do the other three things while you wait.",
 				button: "Start medical report",
 				onClick: () => navigate(B2_ROUTES.part1, "forward"),
-				graphic: "illustrations/hairline-clipboard.svg",
+				graphic: "clipboard" as const,
 			};
-
-	const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 	return (
 		<B2Main>
@@ -188,15 +187,8 @@ export default function YourApplicationPage() {
 							</SgdsButton>
 						</div>
 					</div>
-					{/* Decorative Hairline graphic, 400 x 320, hidden from screen readers. */}
-					{/* biome-ignore lint/performance/noImgElement: static export, plain SVG */}
-					<img
-						src={`${basePath}/${next.graphic}`}
-						alt=""
-						width={400}
-						height={320}
-						style={{ flexShrink: 0 }}
-					/>
+					{/* Decorative moving Hairline graphic, 400 x 320, hidden from screen readers. */}
+					<B2Hairline name={next.graphic} />
 				</section>
 
 				<div

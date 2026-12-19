@@ -12,7 +12,8 @@
 			"!**/.next-*",
 			"!**/dist",
 			"!**/out",
-			"!**/node_modules"
+			"!**/node_modules",
+			"!apps/web/src/lib/b2/hairline"
 		]
 	},
 	"formatter": {
