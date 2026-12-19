@@ -5,14 +5,15 @@ import { usePathname, useRouter } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../../lib/motion/swipe";
-import { B2LoadingSkeleton, type SkeletonKind } from "./b2-loading";
 import {
 	SgdsButton,
 	SgdsDrawer,
 	SgdsFooter,
 	SgdsIcon,
 	SgdsIconButton,
+	SgdsLink,
 } from "../../lib/sgds/dynamic-components";
+import { B2LoadingSkeleton, type SkeletonKind } from "./b2-loading";
 
 /*
  * Chrome for the Option B2 screens (Figma section 5343:65410):
@@ -340,8 +341,14 @@ export function B2TopBar() {
 					aria-label="Main"
 					style={{ display: "flex", alignItems: "center", gap: "40px" }}
 				>
+					{/* The logo is the link to Your application (Jes, 19 Dec). There is
+					    no separate "Your application" tab in the top bar; step pages
+					    have a back link in B2StepProgress instead. */}
 					<Link
 						href={B2_ROUTES.home}
+						className="b2-logo-link"
+						aria-label="Deputyship guide, go to Your application"
+						aria-current={onHome ? "page" : undefined}
 						onClick={(event) => {
 							event.preventDefault();
 							navigate(B2_ROUTES.home, "home");
@@ -368,19 +375,6 @@ export function B2TopBar() {
 						>
 							Deputyship guide
 						</span>
-					</Link>
-					{/* Hover and focus styles: .b2-nav-link in globals.css */}
-					<Link
-						href={B2_ROUTES.home}
-						className="b2-nav-link b2-only-desktop"
-						aria-current={onHome ? "page" : undefined}
-						onClick={(event) => {
-							event.preventDefault();
-							navigate(B2_ROUTES.home, "home");
-						}}
-					>
-						<SgdsIcon name="house" size="md" />
-						Your application
 					</Link>
 				</nav>
 				<div
@@ -485,8 +479,26 @@ export function B2StepProgress({
 	label: string;
 	detail: string;
 }) {
+	const navigate = useB2Navigate();
 	return (
 		<div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+			{/* Back link to Your application, 24px above the bar (Figma
+			    "DA guided / Step progress" 5244:55494, 19 Dec). */}
+			<div style={{ marginBottom: "12px" }}>
+				<SgdsLink>
+					<a
+						href={B2_ROUTES.home}
+						className="da-no-external-icon"
+						onClick={(event) => {
+							event.preventDefault();
+							navigate(B2_ROUTES.home, "home");
+						}}
+					>
+						<SgdsIcon name="arrow-left" />
+						Your application
+					</a>
+				</SgdsLink>
+			</div>
 			<div
 				role="progressbar"
 				aria-label={label}

@@ -595,49 +595,15 @@ sgds-accordion-item.da-stage-previous.da-stage-selected {
 	--sgds-link-color-emphasis: var(--sgds-primary-color-emphasis);
 }
 
-/* "Your application" in the top bar. Rest: dark text, no bar. Hover and
-   keyboard focus: text turns purple and a light purple bar shows under it.
-   Current page: purple text and full purple bar; hover darkens it. */
-.b2-nav-link {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	height: 72px;
-	padding: 10px 16px;
-	box-sizing: border-box;
-	text-decoration: none;
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 600;
-	color: var(--sgds-color-default);
-	border-bottom: 4px solid transparent;
-	/* Keep the label centred: the bar's space is balanced at the top. */
-	border-top: 4px solid transparent;
-}
-.b2-nav-link:hover,
-.b2-nav-link:focus-visible {
+/* Logo: the link to Your application (19 Dec; replaces the top-bar tab).
+   Hover: the name turns purple. Keyboard focus: brand focus ring. */
+.b2-logo-link:hover .b2-logo-name {
 	color: var(--sgds-primary-color-default);
-	/* Light purple bar: lighter than the current page's full purple bar. */
-	border-bottom-color: var(--sgds-product-primary-300);
 }
-.b2-nav-link[aria-current="page"] {
-	color: var(--sgds-primary-color-default);
-	border-bottom-color: var(--sgds-primary-color-default);
-}
-.b2-nav-link[aria-current="page"]:hover {
-	color: var(--sgds-primary-color-emphasis);
-	border-bottom-color: var(--sgds-primary-color-emphasis);
-}
-.b2-nav-link:focus-visible {
+.b2-logo-link:focus-visible {
 	outline: var(--sgds-outline-focus);
-	outline-offset: -4px;
-}
-@media (prefers-reduced-motion: no-preference) {
-	.b2-nav-link {
-		transition:
-			color 120ms linear,
-			border-color 200ms cubic-bezier(0.2, 0, 0, 1);
-	}
+	outline-offset: 4px;
+	border-radius: 4px;
 }
 
 /* "Cannot start yet" tag with a tooltip: a plain button around the badge, so
