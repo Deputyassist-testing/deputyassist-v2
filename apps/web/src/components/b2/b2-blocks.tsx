@@ -472,11 +472,31 @@ function RowText({
 	title,
 	detail,
 	weight,
+	titleId,
+	titleExtra,
 }: {
 	title: string;
 	detail?: string;
 	weight: 400 | 600;
+	/** id on the title text, for aria-labelledby. */
+	titleId?: string;
+	/** Shown on the same line, right after the title (e.g. Hide / Show). */
+	titleExtra?: ReactNode;
 }) {
+	const titleText = (
+		<p
+			id={titleId}
+			style={{
+				margin: 0,
+				fontSize: "16px",
+				lineHeight: "24px",
+				fontWeight: weight,
+				color: "var(--sgds-color-default)",
+			}}
+		>
+			{title}
+		</p>
+	);
 	return (
 		<div
 			style={{
@@ -487,17 +507,14 @@ function RowText({
 				gap: "4px",
 			}}
 		>
-			<p
-				style={{
-					margin: 0,
-					fontSize: "16px",
-					lineHeight: "24px",
-					fontWeight: weight,
-					color: "var(--sgds-color-default)",
-				}}
-			>
-				{title}
-			</p>
+			{titleExtra ? (
+				<div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+					{titleText}
+					{titleExtra}
+				</div>
+			) : (
+				titleText
+			)}
 			{detail ? (
 				<p
 					style={{
@@ -688,36 +705,39 @@ export function AccordionRow({
 	return (
 		<>
 			<div style={rowStyle(16)}>
-				<div
-					id={titleId}
-					style={{ flex: "1 0 0", minWidth: 0, display: "flex" }}
-				>
-					<RowText title={title} detail={detail} weight={600} />
-				</div>
-				<StatusTag label={status} tone={tone} />
-				<div style={{ width: "152px", flexShrink: 0, display: "flex" }}>
-					{/* Native button: SGDS Button has no aria-expanded. Styled as the
-					    ghost brand button in Figma ("Toggle", 152 x 40). */}
-					<button
-						type="button"
-						className="b2-ghost-toggle"
-						aria-expanded={open}
-						aria-controls={contentId}
-						onClick={() => setOpen((value) => !value)}
-					>
-						{open ? "Hide" : "Show"}
-						<span
-							aria-hidden="true"
-							style={{
-								display: "flex",
-								transform: open ? "none" : "rotate(180deg)",
-								transition: `transform ${open ? 240 : 200}ms ${EASE_STANDARD}`,
-							}}
+				{/* Hide / Show sits right after the title (Jes, 19 Dec), so it
+				    reads as part of the step heading, not as the step's action. */}
+				<RowText
+					title={title}
+					detail={detail}
+					weight={600}
+					titleId={titleId}
+					titleExtra={
+						// Native button: SGDS Button has no aria-expanded.
+						<button
+							type="button"
+							className="b2-ghost-toggle"
+							aria-expanded={open}
+							aria-controls={contentId}
+							onClick={() => setOpen((value) => !value)}
 						>
-							<SgdsIcon name="chevron-up" size="md" />
-						</span>
-					</button>
-				</div>
+							{open ? "Hide" : "Show"}
+							<span
+								aria-hidden="true"
+								style={{
+									display: "flex",
+									transform: open ? "none" : "rotate(180deg)",
+									transition: `transform ${open ? 240 : 200}ms ${EASE_STANDARD}`,
+								}}
+							>
+								<SgdsIcon name="chevron-up" size="sm" />
+							</span>
+						</button>
+					}
+				/>
+				<StatusTag label={status} tone={tone} />
+				{/* Empty action column keeps the tags lined up with the other rows. */}
+				<span style={{ width: "152px", flexShrink: 0 }} />
 			</div>
 			<section
 				ref={wrapRef}

@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/2wi4ois6tn8xp.css","style"]
+:HL["/_next/static/chunks/0-q63w_8b9wog.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap","style"]
 5:[["children",{"s":"__PAGE__","h":160}]]
 4:[["children",{"s":{"n":"topic","t":"d","k":"care-services","s":["bank-accounts"]},"h":96,"c":"$Q5"}]]
 3:[["children",{"s":"choose","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"orders","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"check-if-it-fits","h":96,"c":"$Q2"}]]
-0:{"b":"TV4bXtQGKpfItKwfV93ap","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"aHFrizJ7DnbRFnmOlArO5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
