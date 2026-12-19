@@ -1580,3 +1580,15 @@ Guesses where Figma is silent (designer to confirm):
   close 200ms, content gone by 120ms.
 - [ ] Version A: the iFAMS PDF download (`/api/ifams-pdf`) is removed, as
   GitHub Pages cannot run server code. It is outside the medical report flow.
+
+## 19 Dec 2026 · Option B2: content centred with a 1168px max width
+
+Figma: page "[18 Dec] New design - A/B testing", Flow 1 (5343:65411) and Flow 2 (5343:65466), and the "DA guided / Top bar" component. Reference: SupportGoWhere.
+
+- Top bar: logo, nav, "Saved" and "Save and exit" now sit in a centred container, 1168px at most. The white bar and its bottom border still run full width.
+- Page content (Your application, medical report parts 1 to 4, status pages): centred column, 1168px at most.
+- Guide pages: the step progress uses the full 1168px. The 768px question column is centred under it (it used to be flush left).
+- Side gutter is now 32px (was 136px). At 1440px wide the pages look the same as before; on wider screens the content stays centred.
+- Not changed: SGDS masthead and footer.
+
+Guesses: none. Open question for Jes: on guide pages the centred 768px column no longer lines up with the logo and step progress on the left. Kept as in Figma for now.

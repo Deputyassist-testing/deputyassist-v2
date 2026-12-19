@@ -102,7 +102,9 @@ export function B2Main({ children }: { children: ReactNode }) {
 /* Top bar (DA guided / Top bar 5263:59739)                            */
 /* ------------------------------------------------------------------ */
 
-const PAGE_X = "136px";
+/** Side gutter. Content sits in a centred column, 1168px at most (Figma 19 Dec). */
+const PAGE_X = "32px";
+export const CONTENT_MAX = "1168px";
 
 export function B2TopBar() {
 	const pathname = usePathname();
@@ -115,93 +117,104 @@ export function B2TopBar() {
 			style={{
 				display: "flex",
 				alignItems: "center",
-				justifyContent: "space-between",
+				justifyContent: "center",
 				height: "72px",
 				padding: `0 ${PAGE_X}`,
 				backgroundColor: "var(--sgds-surface-default)",
 				borderBottom: "1px solid var(--sgds-border-color-muted)",
 			}}
 		>
-			<nav
-				aria-label="Main"
-				style={{ display: "flex", alignItems: "center", gap: "40px" }}
+			<div
+				style={{
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "space-between",
+					width: "100%",
+					maxWidth: CONTENT_MAX,
+					height: "100%",
+				}}
 			>
-				<Link
-					href={B2_ROUTES.home}
-					onClick={(event) => {
-						event.preventDefault();
-						navigate(B2_ROUTES.home, "home");
-					}}
-					style={{
-						display: "flex",
-						alignItems: "center",
-						gap: "8px",
-						textDecoration: "none",
-						color: "var(--sgds-color-default)",
-					}}
+				<nav
+					aria-label="Main"
+					style={{ display: "flex", alignItems: "center", gap: "40px" }}
 				>
-					<span
+					<Link
+						href={B2_ROUTES.home}
+						onClick={(event) => {
+							event.preventDefault();
+							navigate(B2_ROUTES.home, "home");
+						}}
 						style={{
-							color: "var(--sgds-primary-color-default)",
 							display: "flex",
+							alignItems: "center",
+							gap: "8px",
+							textDecoration: "none",
+							color: "var(--sgds-color-default)",
 						}}
 					>
-						<SgdsIcon name="star-ai" size="lg" />
-					</span>
-					<span
-						style={{ fontSize: "20px", lineHeight: "24px", fontWeight: 600 }}
+						<span
+							style={{
+								color: "var(--sgds-primary-color-default)",
+								display: "flex",
+							}}
+						>
+							<SgdsIcon name="star-ai" size="lg" />
+						</span>
+						<span
+							style={{ fontSize: "20px", lineHeight: "24px", fontWeight: 600 }}
+						>
+							DeputyAssist
+						</span>
+					</Link>
+					<Link
+						href={B2_ROUTES.home}
+						aria-current={onHome ? "page" : undefined}
+						onClick={(event) => {
+							event.preventDefault();
+							navigate(B2_ROUTES.home, "home");
+						}}
+						style={{
+							display: "flex",
+							alignItems: "center",
+							gap: "8px",
+							height: "72px",
+							padding: "10px 16px",
+							boxSizing: "border-box",
+							textDecoration: "none",
+							fontSize: "16px",
+							lineHeight: "24px",
+							fontWeight: 600,
+							color: onHome
+								? "var(--sgds-primary-color-default)"
+								: "var(--sgds-color-default)",
+							borderBottom: onHome
+								? "4px solid var(--sgds-primary-color-default)"
+								: "4px solid transparent",
+						}}
 					>
-						DeputyAssist
+						<SgdsIcon name="house" size="md" />
+						Your application
+					</Link>
+				</nav>
+				<div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+					<span
+						style={{
+							fontSize: "14px",
+							lineHeight: "20px",
+							color: "var(--sgds-color-subtle)",
+						}}
+					>
+						Saved 2:14pm
 					</span>
-				</Link>
-				<Link
-					href={B2_ROUTES.home}
-					aria-current={onHome ? "page" : undefined}
-					onClick={(event) => {
-						event.preventDefault();
-						navigate(B2_ROUTES.home, "home");
-					}}
-					style={{
-						display: "flex",
-						alignItems: "center",
-						gap: "8px",
-						height: "72px",
-						padding: "10px 16px",
-						boxSizing: "border-box",
-						textDecoration: "none",
-						fontSize: "16px",
-						lineHeight: "24px",
-						fontWeight: 600,
-						color: onHome
-							? "var(--sgds-primary-color-default)"
-							: "var(--sgds-color-default)",
-						borderBottom: onHome
-							? "4px solid var(--sgds-primary-color-default)"
-							: "4px solid transparent",
-					}}
-				>
-					<SgdsIcon name="house" size="md" />
-					Your application
-				</Link>
-			</nav>
-			<div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-				<span
-					style={{
-						fontSize: "14px",
-						lineHeight: "20px",
-						color: "var(--sgds-color-subtle)",
-					}}
-				>
-					Saved 2:14pm
-				</span>
-				<SgdsButton
-					variant="outline"
-					size="sm"
-					onClick={() => navigate(B2_ROUTES.saved, "forward")}
-				>
-					<SgdsIcon slot="leftIcon" name="save" />
-					Save and exit
-				</SgdsButton>
+					<SgdsButton
+						variant="outline"
+						size="sm"
+						onClick={() => navigate(B2_ROUTES.saved, "forward")}
+					>
+						<SgdsIcon slot="leftIcon" name="save" />
+						Save and exit
+					</SgdsButton>
+				</div>
 			</div>
 		</header>
 	);
@@ -271,6 +284,8 @@ export const pageMainStyle: CSSProperties = {
 	gap: "56px",
 	boxSizing: "border-box",
 	width: "100%",
+	maxWidth: `calc(${CONTENT_MAX} + 2 * ${PAGE_X})`,
+	margin: "0 auto",
 };
 
 /** Guide-style page: step progress, then a 768px column. */
@@ -298,6 +313,7 @@ export function B2GuidePage({
 						gap: "40px",
 						width: "768px",
 						maxWidth: "100%",
+						alignSelf: "center",
 					}}
 				>
 					{children}

@@ -100,7 +100,11 @@ export default function YourApplicationPage() {
 					display: "flex",
 					flexDirection: "column",
 					gap: "40px",
-					padding: "56px 136px 120px",
+					padding: "56px 32px 120px",
+					boxSizing: "border-box",
+					width: "100%",
+					maxWidth: "calc(1168px + 64px)",
+					margin: "0 auto",
 				}}
 			>
 				<div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
