@@ -32,6 +32,14 @@ type MedicalReportGuideContextValue = {
 	planUserMessage: string;
 	setPlanUserMessage: (message: string) => void;
 
+	/**
+	 * The user answered "My doctor will file it on iFAMS" at step 4. Your plan
+	 * then says there is nothing to do for the report now, instead of telling
+	 * them to see the doctor and come back.
+	 */
+	doctorWillFile: boolean;
+	setDoctorWillFile: (value: boolean) => void;
+
 	reportFiled: boolean;
 	markReportFiled: () => void;
 };
@@ -52,6 +60,7 @@ export function MedicalReportGuideProvider({
 	const [fileItYourselfStep, setFileItYourselfStep] = useState(1);
 	const [mayNotNeedDeputyStep, setMayNotNeedDeputyStep] = useState(1);
 	const [planUserMessage, setPlanUserMessage] = useState("Back to My plan");
+	const [doctorWillFile, setDoctorWillFile] = useState(false);
 	const [reportFiled, setReportFiled] = useState(false);
 
 	const contextValue = useMemo<MedicalReportGuideContextValue>(
@@ -77,6 +86,8 @@ export function MedicalReportGuideProvider({
 			setMayNotNeedDeputyStep,
 			planUserMessage,
 			setPlanUserMessage,
+			doctorWillFile,
+			setDoctorWillFile,
 			reportFiled,
 			markReportFiled: () => setReportFiled(true),
 		}),
@@ -87,6 +98,7 @@ export function MedicalReportGuideProvider({
 			fileItYourselfStep,
 			mayNotNeedDeputyStep,
 			planUserMessage,
+			doctorWillFile,
 			reportFiled,
 		],
 	);

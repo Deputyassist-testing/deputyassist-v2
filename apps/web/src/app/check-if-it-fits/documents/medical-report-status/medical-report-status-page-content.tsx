@@ -12,6 +12,7 @@ import { DocumentsShell } from "../../../../components/check-if-it-fits/document
 import { InfoIcon } from "../../../../components/check-if-it-fits/info-icon";
 import { useDocuments } from "../../../../lib/check-if-it-fits/documents-state";
 import { useMedicalReportGuide } from "../../../../lib/check-if-it-fits/medical-report-guide-state";
+import { UT_SCOPE_ON } from "../../../../lib/check-if-it-fits/ut-scope";
 import { SgdsAlert, SgdsButton } from "../../../../lib/sgds/dynamic-components";
 
 const linkRowStyle = {
@@ -48,7 +49,8 @@ export function MedicalReportStatusPageContent() {
 			progressLabel="Medical report"
 			progressValue={100}
 			medicalReportStatus="you-are-here"
-			ordersAndDocumentsStatus="done"
+			// UT build: nothing else is done, so the left menu stays at 0 of 4.
+			ordersAndDocumentsStatus={UT_SCOPE_ON ? "not-started" : "done"}
 		>
 			{/* Figma Documents Motion table: after "See status" the next screen
           dissolves in, 200ms. */}

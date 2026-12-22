@@ -159,6 +159,7 @@ export function PlanPageContent() {
 		guideStartedOn,
 		guideStep,
 		planUserMessage,
+		doctorWillFile,
 		reportFiled,
 	} = useMedicalReportGuide();
 	const { medicalReport } = useCheckIfItFits();
@@ -233,7 +234,9 @@ export function PlanPageContent() {
 						"You added the medical report (Form 61)."
 					: isDoctorPreparing
 						? "The doctor is preparing the report. After the visit, come back and tell us what the doctor said."
-						: "You started the guide. Next: see the doctor. After the visit, come back and tell us what the doctor said."
+						: doctorWillFile
+							? "Your doctor will file the report on iFAMS. You do not need to do anything for it now. You can check the status in My plan."
+							: "You started the guide. Next: see the doctor. After the visit, come back and tell us what the doctor said."
 			}
 			facts={
 				isDoctorPreparing || !guideStartedOn
@@ -241,7 +244,8 @@ export function PlanPageContent() {
 					: `Started ${guideStartedOn} · Time: Usually 4 to 12 weeks, plus waiting time`
 			}
 			button={{
-				label: reportFiled ? "Edit" : "Continue",
+				// "Edit" reopens step 4, to change what the doctor said.
+				label: reportFiled || doctorWillFile ? "Edit" : "Continue",
 				variant: "outline",
 				onClick: () =>
 					reportFiled
@@ -266,8 +270,9 @@ export function PlanPageContent() {
 			style={subtleAlertStyle}
 		>
 			<InfoIcon slot="icon" />
-			Select Continue on the medical report to go back to the guide, or tell us
-			what the doctor said. The report is valid for 6 months.
+			{doctorWillFile
+				? "Select Edit on the medical report to change what the doctor said. You need to submit and pay within six months of the report date."
+				: "Select Continue on the medical report to go back to the guide, or tell us what the doctor said. The report is valid for 6 months."}
 		</SgdsAlert>
 	) : (
 		<SgdsAlert
@@ -294,11 +299,13 @@ export function PlanPageContent() {
 						? // PLACEHOLDER — confirm against Figma: no S06b copy for after
 							// "Add report"; this is a stand-in.
 							"Your medical report is added. Start the other 3 things."
-						: isBackWhileWaiting
-							? "Your medical report is not filed yet. While you wait, start the other 3 things. You can go back to the guide any time."
-							: isDoctorPreparing
-								? "You said a doctor is preparing the medical report. While you wait, start the other 3 things."
-								: "You have 4 things to prepare. Start with the medical report. It takes the longest. Do the other 3 while you wait."
+						: isBackWhileWaiting && doctorWillFile
+							? "Your doctor will file the medical report on iFAMS. You do not need to do anything for it now. While you wait, start the other three things."
+							: isBackWhileWaiting
+								? "Your medical report is not filed yet. While you wait, start the other 3 things. You can go back to the guide any time."
+								: isDoctorPreparing
+									? "You said a doctor is preparing the medical report. While you wait, start the other 3 things."
+									: "You have 4 things to prepare. Start with the medical report. It takes the longest. Do the other 3 while you wait."
 			}
 			userMessage={isBackWhileWaiting ? planUserMessage : undefined}
 			progressSectionLabel="STEP 2 · PREPARE 4 THINGS"

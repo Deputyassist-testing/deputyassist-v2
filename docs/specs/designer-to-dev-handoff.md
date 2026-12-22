@@ -1749,9 +1749,19 @@ Asked for by Jes: after opening My plan, the page and the left menu said "2 of 4
 ### Guesses (check these)
 - [ ] "Start" on the rows opens Your plan (as "Continue" did), where each thing has its own Start button.
 
-### Designer to update Figma
-My plan in section 5347:65029 (screen 8), old → new:
-- "2 of 4 done. Add your documents while you wait for the medical report." → "0 of 4 done. Do the other 3 while you wait for the medical report." (guide not opened yet: "0 of 4 done. Start with the medical report. It takes the longest.")
-- To do now: "Orders and documents · Orders picked. 2 of 4 documents added. · In progress · Continue" → three rows, all "Not started · Start": "Your details and the patient’s details · About 5 minutes.", "Relevant persons · About 10 minutes.", "Orders and documents · About 20 minutes, plus finding documents." (guide not opened yet: also "Medical report · Usually 4 to 12 weeks, plus waiting time.")
-- "After you submit, the court sends David Tan a link to give consent." → "After you submit, the court sends them a link to give consent."
-- Left menu: "2 of 4 done", Your details and Relevant persons Done → "0 of 4 done", Not started.
+### Figma
+Done 22 Dec: My plan in section 5347:65029 (screen 8, 5347:64767) shows 0 of 4 done, the three "Not started" rows, and no sample name. Not drawn in Figma: My plan before the guide is opened ("0 of 4 done. Start with the medical report. It takes the longest.", with a Medical report row "Usually 4 to 12 weeks, plus waiting time. · Not started · Start").
+
+## 22 Dec 2026 · Version A (current layout): Your plan after "My doctor will file it on iFAMS"
+
+Asked for by Jes for A/B test mission 5: Your plan (S06b) still told people to see the doctor and come back, after they had said the doctor will file the report. Version B says "You do not need to do anything for it now". Both versions now give the same message.
+
+- `doctorWillFile` in `lib/check-if-it-fits/medical-report-guide-state.tsx`, set at step 4. Choosing another answer clears it. "Back to My plan" without an answer keeps the old S06b copy.
+- Reply: "Your doctor will file the medical report on iFAMS. You do not need to do anything for it now. While you wait, start the other three things."
+- Medical report card: "Your doctor will file the report on iFAMS. You do not need to do anything for it now. You can check the status in My plan." Button "Edit" (was "Continue") reopens step 4.
+- Alert: "Select Edit on the medical report to change what the doctor said. You need to submit and pay within six months of the report date."
+- Medical report status page: the left menu no longer marks Orders and documents as Done in the test.
+- Figma updated the same day: section 5347:65029, screen 7 (5347:64629).
+
+### Guesses (check these)
+- [ ] Button label "Edit", as on the card after a report is added.

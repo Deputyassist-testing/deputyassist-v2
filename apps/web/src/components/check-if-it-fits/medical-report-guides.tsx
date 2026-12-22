@@ -69,6 +69,8 @@ const PUBLIC_HOSPITALS = [
 	"Woodlands Hospital",
 ];
 
+const DOCTOR_WILL_FILE = "My doctor will file it on iFAMS";
+
 const GET_THE_REPORT_MESSAGE =
 	"Here is how to get the medical report (Form 61). It usually takes 4 to 12 weeks, plus waiting time. Go through the 4 steps one at a time.";
 
@@ -77,8 +79,12 @@ const GET_THE_REPORT_MESSAGE =
 /* ------------------------------------------------------------------ */
 
 export function GetTheReportGuide({ initialStep }: { initialStep: number }) {
-	const { setGuideStep, markGuideStarted, setPlanUserMessage } =
-		useMedicalReportGuide();
+	const {
+		setGuideStep,
+		markGuideStarted,
+		setPlanUserMessage,
+		setDoctorWillFile,
+	} = useMedicalReportGuide();
 	const goWorking = useWorkingNavigation();
 
 	// Opening the guide is what starts it (S06b then says "You started the
@@ -93,6 +99,7 @@ export function GetTheReportGuide({ initialStep }: { initialStep: number }) {
 	const doctorSaid = (label: string, href: string) => {
 		markGuideStarted();
 		setPlanUserMessage(label);
+		setDoctorWillFile(label === DOCTOR_WILL_FILE);
 		// The next guide depends on what the doctor said, so keep this turn above
 		// it. Going back to My plan is a hub, so it starts clean.
 		goWorking(href, { stack: href !== MEDICAL_REPORT_ROUTES.plan });
@@ -266,7 +273,7 @@ export function GetTheReportGuide({ initialStep }: { initialStep: number }) {
 									</p>
 									{[
 										{
-											label: "My doctor will file it on iFAMS",
+											label: DOCTOR_WILL_FILE,
 											href: MEDICAL_REPORT_ROUTES.plan,
 										},
 										{

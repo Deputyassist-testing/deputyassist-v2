@@ -267,7 +267,7 @@ export function utStepTwoContent(guideStarted: boolean): MyPlanContent {
 		nextStep: {
 			...base.nextStep,
 			text: guideStarted
-				? "0 of 4 done. Do the other 3 while you wait for the medical report."
+				? "0 of 4 done. Do the other three while you wait for the medical report."
 				: "0 of 4 done. Start with the medical report. It takes the longest.",
 		},
 		groups: [
