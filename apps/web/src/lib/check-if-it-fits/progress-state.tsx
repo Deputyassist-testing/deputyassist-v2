@@ -90,6 +90,15 @@ export function recordSubSteps(
 
 const STORAGE_KEY = "da-progress";
 
+/** Used by the UT start link /ut/a, so a participant starts with no progress. */
+export function resetProgress(): void {
+	try {
+		window.sessionStorage.removeItem(STORAGE_KEY);
+	} catch {
+		// Storage can be blocked. There is nothing saved to clear then.
+	}
+}
+
 /**
  * Pages that only review answers. Not a place to "pick up" from.
  * The step 2 summary (S09f, documents/ready) is not on this list: it is also

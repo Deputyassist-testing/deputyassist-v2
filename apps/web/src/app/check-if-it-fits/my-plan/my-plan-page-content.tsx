@@ -26,6 +26,7 @@ import {
 	planStateFrom,
 	STEP_NAMES,
 	stepsDoneText,
+	utStepTwoContent,
 } from "../../../lib/check-if-it-fits/my-pages-logic";
 import { UT_SCOPE_ON } from "../../../lib/check-if-it-fits/ut-scope";
 import { SgdsBadge, SgdsButton } from "../../../lib/sgds/dynamic-components";
@@ -49,7 +50,7 @@ const CHAT_ROUTE: Record<string, string> = {
 export function MyPlanPageContent() {
 	const router = useRouter();
 	const searchParams = useSearchParams();
-	const { reportFiled } = useMedicalReportGuide();
+	const { reportFiled, planStatus } = useMedicalReportGuide();
 	const { documents, hasContinuedDocuments } = useDocuments();
 	const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -61,7 +62,15 @@ export function MyPlanPageContent() {
 		// step 2, as in Figma screen 8 of the A/B flow (5347:65029).
 		startedPrepare: UT_SCOPE_ON || anyAdded || hasContinuedDocuments,
 	});
-	const content = myPlanContent(state);
+	// UT build: show what the participant has really done, not the Figma sample
+	// ("2 of 4 done"), so My plan matches Your plan. `?state=` still shows the
+	// sample frames.
+	const showRealProgress =
+		UT_SCOPE_ON && state === "step-2" && !searchParams.get("state");
+	const guideStarted = planStatus === "in-progress";
+	const content = showRealProgress
+		? utStepTwoContent(guideStarted)
+		: myPlanContent(state);
 	const submitted = state === "submitted";
 
 	// Opening a page from the left menu: focus goes to the page heading.
@@ -90,7 +99,16 @@ export function MyPlanPageContent() {
 		}
 	};
 
-	const { currentStep, prepare, apply } = leftNavFor(state);
+	const nav = leftNavFor(state);
+	const { currentStep, apply } = nav;
+	const prepare: PrepareStatuses | undefined = showRealProgress
+		? {
+				medicalReportStatus: guideStarted ? "not-filed-yet" : "not-started",
+				yourDetailsStatus: "not-started",
+				relevantPersonsStatus: "not-started",
+				ordersAndDocumentsStatus: "not-started",
+			}
+		: nav.prepare;
 
 	return (
 		<MyPageShell

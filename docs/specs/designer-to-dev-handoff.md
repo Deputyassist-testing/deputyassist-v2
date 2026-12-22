@@ -1737,3 +1737,21 @@ Figma: page "[18 Dec] New design - A/B testing", section 5343:65410, Frame 9 "Yo
 ### Guesses (check these)
 - [ ] "In progress" starts as soon as part 1 opens, even if the participant goes straight back. Figma shows only the part 3 example.
 - [ ] Part titles in the text come from the part page headings: "Start with the patient’s own doctor", "Get ready before the visit", "Go to the visits", "Find out who files the report".
+
+## 22 Dec 2026 · Version A (current layout): My plan shows the real progress in the test
+
+Asked for by Jes: after opening My plan, the page and the left menu said "2 of 4 done" (Your details and Relevant persons Done), while Your plan said "0 of 4 done". A/B test mission 3 sends participants to My plan, so both now say 0 of 4.
+
+- Only when `UT_SCOPE_ON` is true (`utStepTwoContent` in `lib/check-if-it-fits/my-pages-logic.ts`). The Figma sample is still there with `?state=step-2`, and comes back when the switch is off.
+- Medical report: "Not started" until the guide is opened, then "Not filed yet" with "See status", as before. The other three things are "Not started", in the left menu too.
+- `/ut/a` now clears the saved left-menu progress, as `/ut/b` does for version B.
+
+### Guesses (check these)
+- [ ] "Start" on the rows opens Your plan (as "Continue" did), where each thing has its own Start button.
+
+### Designer to update Figma
+My plan in section 5347:65029 (screen 8), old → new:
+- "2 of 4 done. Add your documents while you wait for the medical report." → "0 of 4 done. Do the other 3 while you wait for the medical report." (guide not opened yet: "0 of 4 done. Start with the medical report. It takes the longest.")
+- To do now: "Orders and documents · Orders picked. 2 of 4 documents added. · In progress · Continue" → three rows, all "Not started · Start": "Your details and the patient’s details · About 5 minutes.", "Relevant persons · About 10 minutes.", "Orders and documents · About 20 minutes, plus finding documents." (guide not opened yet: also "Medical report · Usually 4 to 12 weeks, plus waiting time.")
+- "After you submit, the court sends David Tan a link to give consent." → "After you submit, the court sends them a link to give consent."
+- Left menu: "2 of 4 done", Your details and Relevant persons Done → "0 of 4 done", Not started.

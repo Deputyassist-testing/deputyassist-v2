@@ -237,6 +237,68 @@ export function myPlanContent(state: MyPlanState): MyPlanContent {
 	}
 }
 
+/**
+ * UT build (A/B test): My plan on step 2 with the participant's real progress.
+ * The Figma frame (step-2 above) is a sample with 2 of 4 things done. In the
+ * test nothing but the medical report guide can be opened, so the other three
+ * are always "Not started", as on Your plan (S06a / S06b). Row texts and times
+ * are the ones on Your plan.
+ */
+export function utStepTwoContent(guideStarted: boolean): MyPlanContent {
+	const base = myPlanContent("step-2");
+	const notStarted = (title: string, text: string): PlanRow => ({
+		title,
+		text,
+		tag: "Not started",
+		tone: "neutral",
+		action: "start",
+	});
+	const otherThree = [
+		notStarted("Your details and the patient’s details", "About 5 minutes."),
+		notStarted("Relevant persons", "About 10 minutes."),
+		notStarted(
+			"Orders and documents",
+			"About 20 minutes, plus finding documents.",
+		),
+	];
+	const waitingOn = base.groups.filter((g) => g.heading === "Waiting on");
+	return {
+		...base,
+		nextStep: {
+			...base.nextStep,
+			text: guideStarted
+				? "0 of 4 done. Do the other 3 while you wait for the medical report."
+				: "0 of 4 done. Start with the medical report. It takes the longest.",
+		},
+		groups: [
+			...(guideStarted ? waitingOn : []),
+			{
+				heading: "To do now",
+				rows: guideStarted
+					? otherThree
+					: [
+							notStarted(
+								"Medical report",
+								"Usually 4 to 12 weeks, plus waiting time.",
+							),
+							...otherThree,
+						],
+			},
+			{
+				heading: "Later, on iFAMS",
+				rows: [
+					{
+						title: "Consent from relevant persons",
+						text: "After you submit, the court sends them a link to give consent.",
+						tag: "Later",
+						tone: "neutral",
+					},
+				],
+			},
+		],
+	};
+}
+
 /** "1 of 4 steps done" — counts steps, not the 4 things in step 2. */
 export function stepsDoneText(done: number): string {
 	return `${done} of 4 steps done`;
