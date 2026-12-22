@@ -13,7 +13,7 @@ import { B2_ROUTES, B2GuidePage } from "../../../../components/b2/b2-chrome";
 
 export default function Part2Page() {
 	return (
-		<B2GuidePage>
+		<B2GuidePage part={2}>
 			<GuideHeading
 				caption="Part 2 of 4"
 				title="Get ready before the visit"

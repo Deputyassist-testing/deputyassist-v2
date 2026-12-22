@@ -13,7 +13,7 @@ import {
 	useB2Navigate,
 } from "../../components/b2/b2-chrome";
 import { B2Hairline } from "../../components/b2/b2-hairline";
-import { useB2 } from "../../lib/b2/b2-state";
+import { MEDICAL_REPORT_PART_TITLES, useB2 } from "../../lib/b2/b2-state";
 import {
 	SgdsBadge,
 	SgdsButton,
@@ -22,7 +22,8 @@ import {
 
 /*
  * Your application (Figma Flow 1 5343:65411; after "My doctor will file it",
- * Flow 7 5343:65673). Status tags (SGDS Badge, outlined) replace the status
+ * Flow 7 5343:65673; after opening a part and coming back, Frame 9
+ * 5394:10702 "Continue where you left off"). Status tags (SGDS Badge, outlined) replace the status
  * text; steps 3 and 4 show "Cannot start yet" with no action.
  *
  * Buttons Figma does not take anywhere in this flow (Review, Start on the
@@ -75,12 +76,21 @@ const CANNOT_START_HINT =
 	"You can start this step after you complete steps 1 and 2.";
 
 export default function YourApplicationPage() {
-	const { ready, doctorWillFile } = useB2();
+	const { ready, doctorWillFile, lastPart } = useB2();
 	const mobile = useIsMobile();
 	const navigate = useB2Navigate();
 	const elsewhere = () => navigate(B2_ROUTES.notInThisTest, "forward");
 
 	if (!ready) return null;
+
+	// Frame 9: a part was opened and the doctor's answer is not in yet.
+	const inProgress = !doctorWillFile && lastPart !== null ? lastPart : null;
+	const continueMedicalReport = () => {
+		if (inProgress) navigate(B2_ROUTES[`part${inProgress}`], "forward");
+	};
+	const inProgressDetail = inProgress
+		? `Part ${inProgress} of 4: ${MEDICAL_REPORT_PART_TITLES[inProgress]}`
+		: "";
 
 	const next = doctorWillFile
 		? {
@@ -91,14 +101,23 @@ export default function YourApplicationPage() {
 				onClick: elsewhere,
 				graphic: "family-tree" as const,
 			}
-		: {
-				caption: "Suggested first",
-				title: "Get the medical report",
-				text: "It usually takes 4 to 12 weeks, plus waiting time. You can do the other three things while you wait.",
-				button: "Start medical report",
-				onClick: () => navigate(B2_ROUTES.part1, "forward"),
-				graphic: "clipboard" as const,
-			};
+		: inProgress
+			? {
+					caption: "Continue where you left off",
+					title: "Get the medical report",
+					text: `You are on part ${inProgress} of 4: ${MEDICAL_REPORT_PART_TITLES[inProgress]}. We saved your answers.`,
+					button: "Continue medical report",
+					onClick: continueMedicalReport,
+					graphic: "clipboard" as const,
+				}
+			: {
+					caption: "Suggested first",
+					title: "Get the medical report",
+					text: "It usually takes 4 to 12 weeks, plus waiting time. You can do the other three things while you wait.",
+					button: "Start medical report",
+					onClick: () => navigate(B2_ROUTES.part1, "forward"),
+					graphic: "clipboard" as const,
+				};
 
 	return (
 		<B2Main>
@@ -254,6 +273,15 @@ export default function YourApplicationPage() {
 											tone="warning"
 											action="Review"
 											onAction={() => navigate(B2_ROUTES.status, "forward")}
+										/>
+									) : inProgress ? (
+										<SubStepRow
+											title="Medical report (Form 61)"
+											detail={inProgressDetail}
+											status="In progress"
+											tone="primary"
+											action="Continue"
+											onAction={continueMedicalReport}
 										/>
 									) : (
 										<SubStepRow

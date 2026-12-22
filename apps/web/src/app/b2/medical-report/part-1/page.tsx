@@ -30,7 +30,7 @@ const HOSPITALS = [
 
 export default function Part1Page() {
 	return (
-		<B2GuidePage>
+		<B2GuidePage part={1}>
 			<GuideHeading
 				caption="Part 1 of 4"
 				title="Start with the patient’s own doctor"

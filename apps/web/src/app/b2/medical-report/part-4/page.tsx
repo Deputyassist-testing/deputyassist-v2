@@ -49,7 +49,7 @@ export default function Part4Page() {
 	};
 
 	return (
-		<B2GuidePage>
+		<B2GuidePage part={4}>
 			<GuideHeading
 				caption="Part 4 of 4"
 				title="Find out who files the report"

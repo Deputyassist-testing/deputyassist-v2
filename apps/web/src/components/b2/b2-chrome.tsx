@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { type MedicalReportPart, useB2 } from "../../lib/b2/b2-state";
 import { prefersReducedMotion } from "../../lib/motion/swipe";
 import {
 	SgdsButton,
@@ -557,10 +558,18 @@ export const pageMainStyle: CSSProperties = {
 export function B2GuidePage({
 	children,
 	progress = true,
+	part,
 }: {
 	children: ReactNode;
 	progress?: boolean;
+	/** Medical report part shown here. Remembered for "Continue" (Frame 9). */
+	part?: MedicalReportPart;
 }) {
+	const { ready, setLastPart } = useB2();
+	useEffect(() => {
+		if (ready && part) setLastPart(part);
+	}, [ready, part, setLastPart]);
+
 	return (
 		<B2Main>
 			<main className="b2-page-main" style={pageMainStyle}>

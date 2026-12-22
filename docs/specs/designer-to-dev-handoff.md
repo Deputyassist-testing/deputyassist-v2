@@ -1708,3 +1708,32 @@ Figma: section "Mobile · Option B2 · 390" 5414:12096 — M1 Your application 5
 ## 19 Dec 2026 · Option B2: round Ask button on mobile
 
 Asked for by Jes: below 768px the "Ask Deputyship guide" button is a round SGDS icon button (star-ai, outline, brand, size lg, 56 x 56, fully rounded), 20px from the right. Its accessible name is still "Ask Deputyship guide". Desktop keeps the labelled button.
+
+## 21 Dec 2026 · Version A (current layout): only the test screens can be opened
+
+Asked for by Jes: in the UT, version A participants must not reach screens outside "Get the medical report", either from a button or when the flow ends. Same idea as version B's "not in this test" page.
+
+- Screens in the test (`lib/check-if-it-fits/ut-scope.ts`): S06a / S06b Your plan (`medical-report-guide/plan`), the medical report guide steps 1 to 4 (`medical-report-guide/get-the-report/*`), P1 My plan (`my-plan`) and S09d Medical report status (`documents/medical-report-status`, for task 6; it only opens from "See status" on My plan).
+- Taken out on Jes's request (21 Dec): File the report yourself steps 1 to 4. So version A has no "doctor gives the report to you" screens; task 7 needs to match.
+- Every other screen under `/check-if-it-fits` (Check if it fits, including step 1 in the left menu, your details, relevant persons, orders, documents, My documents, file it yourself, Add report upload, "may not need a deputy", apply) opens the new page "This part is not in this test" (`/check-if-it-fits/not-in-this-test`) instead. This covers the Start buttons, the left menu, My documents and the end of the flow. A guard in the check-if-it-fits layout (`components/check-if-it-fits/ut-scope-guard.tsx`) swaps the screen; nothing of the blocked screen is drawn.
+- The page uses version B's copy: "This part is not in this test" / "In this test, you can only try getting the medical report. Go back to carry on." / Go back. Top bar: version A's logo and the "Saved 2:14pm" badge, no Save and exit. Go back returns to the screen the participant came from (or to Your plan if the page was opened straight from a link).
+- To open every screen again, set `UT_SCOPE_ON` to `false` in `ut-scope.ts`.
+
+### Guesses (check these)
+- [ ] "Add report" upload and "may not need a deputy" (part 4 "the patient can still make their own decisions") are out of the test, to match version B.
+- [ ] Top bar on the page: logo and Saved badge only.
+
+### Designer to update Figma
+- Add a "This part is not in this test" frame for version A to section 5347:65029 (Figma has none for either version).
+
+## 21 Dec 2026 · Option B2: medical report "In progress" (Frame 9)
+
+Figma: page "[18 Dec] New design - A/B testing", section 5343:65410, Frame 9 "Your application, medical report in progress (part 3)" 5394:10702. Needed for A/B test task 3 (stop, come back, which part?).
+
+- B2 state remembers the medical report part opened last (`lastPart` in `lib/b2/b2-state.tsx`, set by `B2GuidePage part={n}` on parts 1 to 4). /ut/b clears it.
+- Once a part has been opened, and until "My doctor will file it" is chosen on part 4, Your application shows Frame 9: card caption "Continue where you left off", title "Get the medical report", "You are on part n of 4: <part title>. We saved your answers.", button "Continue medical report"; Medical report row detail "Part n of 4: <part title>", tag "In progress" (primary, outlined), action "Continue". Both open part n.
+- "My doctor will file it" still wins: Your application shows Flow 7 (Pending, Relevant persons suggested next).
+
+### Guesses (check these)
+- [ ] "In progress" starts as soon as part 1 opens, even if the participant goes straight back. Figma shows only the part 3 example.
+- [ ] Part titles in the text come from the part page headings: "Start with the patient’s own doctor", "Get ready before the visit", "Go to the visits", "Find out who files the report".

@@ -27,6 +27,7 @@ import {
 	STEP_NAMES,
 	stepsDoneText,
 } from "../../../lib/check-if-it-fits/my-pages-logic";
+import { UT_SCOPE_ON } from "../../../lib/check-if-it-fits/ut-scope";
 import { SgdsBadge, SgdsButton } from "../../../lib/sgds/dynamic-components";
 
 const STEP_BADGE: Record<AllStepsStatus, "success" | "warning" | "neutral"> = {
@@ -56,7 +57,9 @@ export function MyPlanPageContent() {
 	const state = planStateFrom({
 		override: searchParams.get("state"),
 		reportFiled,
-		startedPrepare: anyAdded || hasContinuedDocuments,
+		// UT build: the test starts in step 2 (Your plan), so My plan opens at
+		// step 2, as in Figma screen 8 of the A/B flow (5347:65029).
+		startedPrepare: UT_SCOPE_ON || anyAdded || hasContinuedDocuments,
 	});
 	const content = myPlanContent(state);
 	const submitted = state === "submitted";

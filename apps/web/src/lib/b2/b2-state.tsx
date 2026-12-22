@@ -19,6 +19,9 @@ import {
  * - `doctorWillFile`: set by Continue on Part 4 with "My doctor will file it
  *   on iFAMS". Your application then shows Flow 7 (medical report Pending,
  *   Relevant persons suggested next) instead of Flow 1.
+ * - `lastPart`: the medical report part (1 to 4) opened last. Once set,
+ *   Your application shows Frame 9 (5394:10702): "Continue where you left
+ *   off", Medical report "In progress", Continue opens that part.
  * - the Ask Deputyship guide chat (open or closed, and its messages).
  *
  * Kept in sessionStorage so a refresh on GitHub Pages does not lose it.
@@ -31,8 +34,19 @@ export type NewChatMessage =
 
 export type ChatMessage = NewChatMessage & { id: number };
 
+export type MedicalReportPart = 1 | 2 | 3 | 4;
+
+/** Part titles, as on the part pages and Frame 9. */
+export const MEDICAL_REPORT_PART_TITLES: Record<MedicalReportPart, string> = {
+	1: "Start with the patient’s own doctor",
+	2: "Get ready before the visit",
+	3: "Go to the visits",
+	4: "Find out who files the report",
+};
+
 type B2Stored = {
 	doctorWillFile: boolean;
+	lastPart: MedicalReportPart | null;
 	chatOpen: boolean;
 	messages: ChatMessage[];
 };
@@ -40,6 +54,7 @@ type B2Stored = {
 const STORAGE_KEY = "da-ut-b2";
 const EMPTY: B2Stored = {
 	doctorWillFile: false,
+	lastPart: null,
 	chatOpen: false,
 	messages: [],
 };
@@ -65,6 +80,7 @@ function readStored(): B2Stored {
 type B2ContextValue = B2Stored & {
 	ready: boolean;
 	setDoctorWillFile: (value: boolean) => void;
+	setLastPart: (part: MedicalReportPart) => void;
 	setChatOpen: (value: boolean) => void;
 	addMessage: (message: NewChatMessage) => void;
 	clearFollowUps: () => void;
@@ -92,6 +108,11 @@ export function B2Provider({ children }: { children: ReactNode }) {
 
 	const setDoctorWillFile = useCallback(
 		(value: boolean) => setState((s) => ({ ...s, doctorWillFile: value })),
+		[],
+	);
+	const setLastPart = useCallback(
+		(part: MedicalReportPart) =>
+			setState((s) => (s.lastPart === part ? s : { ...s, lastPart: part })),
 		[],
 	);
 	const setChatOpen = useCallback(
@@ -122,11 +143,20 @@ export function B2Provider({ children }: { children: ReactNode }) {
 			...state,
 			ready,
 			setDoctorWillFile,
+			setLastPart,
 			setChatOpen,
 			addMessage,
 			clearFollowUps,
 		}),
-		[state, ready, setDoctorWillFile, setChatOpen, addMessage, clearFollowUps],
+		[
+			state,
+			ready,
+			setDoctorWillFile,
+			setLastPart,
+			setChatOpen,
+			addMessage,
+			clearFollowUps,
+		],
 	);
 
 	return <B2Context.Provider value={value}>{children}</B2Context.Provider>;

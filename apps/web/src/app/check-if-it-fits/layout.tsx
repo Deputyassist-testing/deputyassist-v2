@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import "../globals.css";
 import { IfamsFormDataSync } from "../../components/check-if-it-fits/ifams-form-data-sync";
+import { UtScopeGuard } from "../../components/check-if-it-fits/ut-scope-guard";
 import { ApplyProvider } from "../../lib/check-if-it-fits/apply-state";
 import { CheckIfItFitsProvider } from "../../lib/check-if-it-fits/check-if-it-fits-state";
 import { DocumentsProvider } from "../../lib/check-if-it-fits/documents-state";
@@ -39,7 +40,7 @@ export default function CheckIfItFitsLayout({
 									<ApplyProvider>
 										<ProgressProvider>
 											<IfamsFormDataSync />
-											{children}
+											<UtScopeGuard>{children}</UtScopeGuard>
 										</ProgressProvider>
 									</ApplyProvider>
 								</OrdersProvider>
